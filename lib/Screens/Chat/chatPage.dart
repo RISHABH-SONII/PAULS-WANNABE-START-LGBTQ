@@ -1,0 +1,542 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
+import 'package:flutter/material.dart';
+import 'package:nb_utils/nb_utils.dart';
+import 'package:ubuntu/Screens/Information.dart';
+import 'package:ubuntu/Screens/reportUser.dart';
+import 'package:ubuntu/app_controller.dart';
+import 'package:ubuntu/components/copole.dart';
+import 'package:ubuntu/components/copole2.dart';
+import 'package:ubuntu/models/message_model.dart';
+import 'package:ubuntu/models/user_model.dart';
+import 'package:ubuntu/network/network_utils.dart';
+import 'package:ubuntu/network/rest_apis.dart';
+import 'package:ubuntu/utils/colors.dart';
+import 'package:ubuntu/utils/common.dart';
+import 'package:image_picker/image_picker.dart';
+
+import 'package:permission_handler/permission_handler.dart';
+import 'package:easy_localization/easy_localization.dart' as el;
+import 'package:http/http.dart' as http;
+import 'package:path/path.dart' as pathd;
+import 'package:get/get.dart';
+import 'package:ubuntu/utils/model_keys.dart';
+import 'package:ubuntu/utils/snackbar.dart';
+
+import '../Calling/dial.dart';
+
+class ChatPage extends StatefulWidget {
+  final User sender;
+  final User second;
+  final Room? room;
+
+  ChatPage({required this.sender, required this.second, this.room});
+  @override
+  _ChatPageState createState() => _ChatPageState();
+}
+
+class _ChatPageState extends State<ChatPage> {
+  bool isBlocked = false;
+  final TextEditingController _textController = new TextEditingController();
+  bool _isWritting = false;
+  final _scaffoldKey = GlobalKey<ScaffoldState>();
+  final AppController appController = Get.find<AppController>();
+  File f_conten = File('');
+  // Ads _ads = new Ads();
+
+  @override
+  void initState() {
+    super.initState();
+    print("INIT");
+    createroom();
+    checkblock();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
+  createroom() async {
+    var req = {"counterpart": widget.second.iid};
+    if (widget.room != null) {
+      appController.room.value = widget.room;
+      appController.messages.value = [widget.room!.lastMessage!];
+      //appController.messages.clear();
+
+      appController.getMessages();
+      appController.readmessage();
+    } else {
+      createRoom(req).then((res) async {
+        if (res.room != null) {
+          appController.room.value = res.room;
+          appController.getMessages();
+          appController.readmessage();
+        }
+      });
+    }
+  }
+
+  var blockedBy;
+  checkblock() {
+    // chatReference.doc('blocked').snapshots().listen((onData) {
+    //   if (true) {
+    //     // (onData.data != null) {
+    //     blockedBy = onData.get('blockedBy');
+    //     if (onData.get('isBlocked')) {
+    //       isBlocked = true;
+    //     } else {
+    //       isBlocked = false;
+    //     }
+    //     if (mounted) setState(() {});
+    //   }
+    //   // print(onData.data['blockedBy']);
+    // });
+  }
+
+  generateMessages(List<Message> snapshot) {
+    return snapshot.map<Widget>((doc) {
+      return Container(
+        margin: const EdgeInsets.symmetric(vertical: 10.0),
+        child: new Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: doc.type == "Call"
+                ? [
+                    Text("${getmesssageDate(doc.createdAt)} : " +
+                        "by ${doc.author == widget.sender.iid ? "You" : widget.second.name}")
+                  ]
+                : doc.author!.iid != widget.sender.iid
+                    ? [
+                        ReceiverMessageWidget(
+                          message: doc,
+                          second: widget.second,
+                          sender: widget.sender,
+                        )
+                      ]
+                    : [
+                        SenderMessageWidget(
+                          message: doc,
+                        )
+                      ]),
+      );
+    }).toList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      var istyping =
+          appController.typinrooms.contains(appController.room.value!.id);
+      return Scaffold(
+        key: _scaffoldKey,
+        backgroundColor: Colors.white,
+        appBar: AppBar(
+            backgroundColor: white,
+            elevation: 0,
+            title: InkWell(
+              onTap: () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) =>
+                            Info(widget.second, widget.sender, null, null)));
+              },
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(widget.second.name!),
+                  Text(
+                    istyping
+                        ? "Typing..."
+                        : appController.onlineUsers.any(
+                                (element) => element.id == widget.second.iid)
+                            ? "Online"
+                            : "Last seen ${getmesssageDate(widget.second.lastOnline.toString())}",
+                    style: TextStyle(
+                        fontSize: 12,
+                        color: istyping ? greenColor : Colors.black),
+                  ),
+                ],
+              ),
+            ),
+            leading: IconButton(
+              icon: Icon(Icons.arrow_back_ios),
+              color: Colors.black,
+              onPressed: () => Navigator.pop(context),
+            ),
+            actions: <Widget>[
+              IconButton(
+                  icon: Icon(
+                    Icons.call,
+                    color: blackColor,
+                  ),
+                  onPressed: () {
+                    onJoin("AudioCall");
+                  }),
+              IconButton(
+                  icon: Icon(Icons.video_call, color: blackColor),
+                  onPressed: () {
+                    onJoin("VideoCall");
+                  }),
+              PopupMenuButton(itemBuilder: (ct) {
+                return [
+                  PopupMenuItem(
+                    value: 'value1',
+                    child: InkWell(
+                      onTap: () => showDialog(
+                          barrierDismissible: true,
+                          context: context,
+                          builder: (context) => ReportUser(
+                                currentUser: widget.sender,
+                                seconduser: widget.second,
+                              )).then((value) => Navigator.pop(ct)),
+                      child: Container(
+                          width: 100,
+                          height: 30,
+                          child: Text(
+                            el.tr("Report"),
+                          )),
+                    ),
+                  ),
+                  PopupMenuItem(
+                    height: 30,
+                    value: 'value2',
+                    child: InkWell(
+                      child: Text(isBlocked ? "Unblock user" : "Block user"),
+                      onTap: () {
+                        Navigator.pop(ct);
+                        showDialog(
+                          context: context,
+                          builder: (BuildContext ctx) {
+                            return AlertDialog(
+                              backgroundColor: whiteColor,
+                              title: Text(isBlocked ? 'Unblock' : 'Block'),
+                              content: Text('Do you want to ').tr(args: [
+                                "${isBlocked ? 'Unblock' : 'Block'}",
+                                "${widget.second.name}"
+                              ]),
+                              actions: <Widget>[
+                                TextButton(
+                                  onPressed: () =>
+                                      Navigator.of(context).pop(false),
+                                  child: Text(el.tr('No')),
+                                ),
+                                TextButton(
+                                  onPressed: () async {
+                                    Navigator.pop(ctx);
+                                    // if (isBlocked &&
+                                    //     blockedBy == widget.sender.id) {
+                                    //   chatReference.doc('blocked').set({
+                                    //     'isBlocked': !isBlocked,
+                                    //     'blockedBy': widget.sender.id,
+                                    //   }, SetOptions(merge: true));
+                                    // } else if (!isBlocked) {
+                                    //   chatReference.doc('blocked').set({
+                                    //     'isBlocked': !isBlocked,
+                                    //     'blockedBy': widget.sender.id,
+                                    //   }, SetOptions(merge: true));
+                                    // } else {
+                                    //   CustomSnackbar.snackbar(
+                                    //       "You can't unblock".tr().toString(),
+                                    //       context);
+                                    // }
+                                  },
+                                  child: Text(el.tr('Yes')),
+                                ),
+                              ],
+                            );
+                          },
+                        );
+                      },
+                    ),
+                  )
+                ];
+              })
+            ]),
+        body: GestureDetector(
+          onTap: () => FocusScope.of(context).unfocus(),
+          child: Scaffold(
+            backgroundColor: white,
+            body: Container(
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(50),
+                      topRight: Radius.circular(50)),
+                  color: Colors.white),
+              padding: EdgeInsets.all(5),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: <Widget>[
+                  (!appController.messageloading.value == true)
+                      ? appController.messages.isNotEmpty
+                          ? Expanded(
+                              child: ListView(
+                                reverse: true,
+                                children:
+                                    generateMessages(appController.messages),
+                              ),
+                            )
+                          : startNewDiscussion()
+                      : Container(
+                          height: 15,
+                          width: 15,
+                          child: CircularProgressIndicator(
+                            valueColor: AlwaysStoppedAnimation(primaryColor),
+                            strokeWidth: 2,
+                          ),
+                        ),
+                  Divider(height: 1.0),
+                  Container(
+                    alignment: Alignment.bottomCenter,
+                    decoration:
+                        BoxDecoration(color: Theme.of(context).cardColor),
+                    child: isBlocked
+                        ? Text(el.tr("Sorry You can't send message!"))
+                        : _buildTextComposer(),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    });
+  }
+
+  Widget getDefaultSendButton() {
+    return IconButton(
+      icon: Transform.rotate(
+        angle: -pi / 9,
+        child: Icon(
+          Icons.send,
+          size: 25,
+        ),
+      ),
+      color: primaryColor,
+      onPressed: _isWritting
+          ? () {
+              if (f_conten.path.isNotEmpty) {
+                uploadFile(f_conten, onfinish: (user) {
+                  _sendText(_textController.text.trimRight(), 'image',
+                          user["shieldedID"])
+                      .then((d) {
+                    setState(() {
+                      f_conten = File('');
+                      _isWritting = _textController.text.trim().length > 0;
+                    });
+                  });
+                });
+              } else
+                _sendText(_textController.text.trimRight(), null, null);
+            }
+          : null,
+    );
+  }
+
+  Widget _buildTextComposer() {
+    return IconTheme(
+        data: IconThemeData(color: _isWritting ? black : secondryColor),
+        child: Container(
+          color: whiteColor,
+          margin: const EdgeInsets.symmetric(horizontal: 8.0),
+          child: Column(
+            children: [
+              if (f_conten.path.isNotEmpty)
+                Card(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  elevation: 1,
+                  child: Stack(
+                    children: [
+                      Container(
+                          height: 100,
+                          decoration: BoxDecoration(
+                            color: white,
+                          ),
+                          child: Image.file(
+                            f_conten,
+                            fit: BoxFit.contain,
+                          ).withWidth(155)),
+                      Positioned(
+                        top: -10,
+                        right: -10,
+                        child: IconButton(
+                          icon: Icon(Icons.close, color: Colors.red),
+                          onPressed: () {
+                            setState(() {
+                              f_conten = File('');
+                              _isWritting =
+                                  _textController.text.trim().length > 0;
+                            });
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              Row(
+                children: <Widget>[
+                  Container(
+                    color: whiteColor,
+                    margin: EdgeInsets.symmetric(horizontal: 4.0),
+                    child: IconButton(
+                        icon: Icon(
+                          Icons.photo_camera,
+                          color: black,
+                        ),
+                        onPressed: () async {
+                          getImageMessage(ImageSource.gallery, context, false,
+                              callback: (image) async {
+                            setState(() {
+                              f_conten = image!;
+                              _isWritting = true;
+                            });
+                          });
+                        }),
+                  ),
+                  new Flexible(
+                    child: new TextField(
+                      controller: _textController,
+                      maxLines: 15,
+                      minLines: 1,
+                      autofocus: false,
+                      onChanged: (String messageText) {
+                        setState(() {
+                          _isWritting = messageText.trim().length > 0;
+                        });
+                        istyping({
+                          "room": {
+                            "_id": appController.room.value!.id,
+                          },
+                          "isTyping": true
+                        });
+                      },
+                      decoration: new InputDecoration.collapsed(
+                          floatingLabelBehavior: FloatingLabelBehavior.auto,
+                          hintText: el.tr("Send a message...")),
+                    ),
+                  ),
+                  Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 4.0),
+                    child: getDefaultSendButton(),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ));
+  }
+
+  Future<Null> _sendText(String text, String? type, String? file) async {
+    _textController.clear();
+    var req = {
+      'sender_id': widget.sender.id,
+      'receiver_id': widget.second.id,
+      'fileID': file,
+      'type': type ?? 'text',
+      "roomID": appController.room.value!.id,
+      "authorID": widget.sender.iid,
+      "content": text,
+      "contentType": 'text',
+    };
+    sendmessage(req).then((res) async {
+      if (res.message != null) {
+        setState(() {
+          _isWritting = false;
+        });
+        appController.messages.insert(0, res.message!);
+        appController.typinrooms
+            .removeWhere((element) => element == appController.room.value!.id);
+        appController.getMatches();
+
+        // createroom();
+      }
+    });
+  }
+
+  Future<void> onJoin(callType) async {
+    if (!isBlocked) {
+      await handleCameraAndMic(callType);
+
+      var res = await getMeetingRoom({
+        "startedAsCall": true,
+        "caller": widget.sender.iid,
+        "callee": widget.second.iid,
+        "callToGroup": false,
+        "group": appController.room.value!.id,
+        "callType": callType,
+      });
+
+      appController.meeting.value = res;
+
+      await postCall(
+          {"roomID": appController.room.value!.id, "meetingID": res.id});
+      appController.callanswer.value = "calling";
+
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) =>
+              DialCall(receiver: widget.second, callType: callType),
+        ),
+      );
+    } else {
+      CustomSnackbar.snackbar(el.tr("Blocked !"), context);
+    }
+  }
+}
+
+Future uploadFile(File? image, {onfinish}) async {
+  var user = {};
+  String fileExtension = pathd.extension(image!.path).toLowerCase();
+  if (!image.existsSync()) {
+    toast("Image is not available", print: true);
+    return;
+  }
+  String path = "";
+  if (isImage(fileExtension)) {
+    path = "image";
+  } else if (isVideo(fileExtension)) {
+    path = "video";
+  } else {
+    toast("Unsupported file type: $fileExtension");
+  }
+  http.MultipartRequest multiPartRequest =
+      await getMultiPartRequest('upload/${path}');
+  multiPartRequest.files
+      .add(await http.MultipartFile.fromPath(path, image.path));
+  multiPartRequest.headers.addAll(buildHeaderTokens());
+  await sendMultiPartRequest(
+    multiPartRequest,
+    onSuccess: (data) async {
+      if (data != null) {
+        if ((data as String).isJson()) {
+          data = json.decode(data) as Map<String, dynamic>?;
+          user["shieldedID"] = "${data[path]["_id"]}";
+        }
+      }
+    },
+    onError: (error) {
+      toast(error.toString(), print: true);
+    },
+  ).catchError((e) {
+    toast(e.toString(), print: true);
+  });
+
+  if (onfinish != null) {
+    onfinish(user);
+  }
+}
+
+Future<void> handleCameraAndMic(callType) async {
+  if (callType == 'VideoCall') {
+    await [
+      Permission.camera,
+      Permission.microphone,
+    ].request();
+  } else {
+    await Permission.microphone.request();
+  }
+}
