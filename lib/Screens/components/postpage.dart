@@ -251,10 +251,12 @@ class _GridGalleryState extends State<GridGallery> {
                               decoration: BoxDecoration(
                                 color: white,
                               ),
+                              alignment: Alignment.center,
                               child: Stack(
                                 children: <Widget>[
                                   CachedNetworkImage(
                                     height: MediaQuery.of(context).size.height * .2,
+                                    width: double.infinity,
                                     fit: BoxFit.cover,
                                     imageUrl: thecorectUrl,
                                     placeholder: (context, url) => loadingImage(),
@@ -262,33 +264,32 @@ class _GridGalleryState extends State<GridGallery> {
                                   ).paddingAll(4),
                                   if (isVideo)
                                     Container(
+                                      alignment: Alignment.center,
                                       decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(4),
                                       ),
-                                      child: Center(
-                                        child: Column(
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          children: [
-                                            IconButton(
-                                              icon: Icon(
-                                                Icons.play_arrow,
-                                                color: Colors.white,
-                                                size: 25,
-                                              ),
-                                              onPressed: () async {
-                                                showDialog(
-                                                    barrierDismissible: false,
-                                                    context: context,
-                                                    builder: (context) {
-                                                      return PostInformation(
-                                                          play: true,
-                                                          isVideo: isVideo,
-                                                          mediaId: thelist[index]);
-                                                    });
-                                              },
-                                            )
-                                          ],
-                                        ),
+                                      child: Column(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        children: [
+                                          IconButton(
+                                            icon: Icon(
+                                              Icons.play_arrow,
+                                              color: Colors.white,
+                                              size: 25,
+                                            ),
+                                            onPressed: () async {
+                                              showDialog(
+                                                  barrierDismissible: false,
+                                                  context: context,
+                                                  builder: (context) {
+                                                    return PostInformation(
+                                                        play: true,
+                                                        isVideo: isVideo,
+                                                        mediaId: thelist[index]);
+                                                  });
+                                            },
+                                          )
+                                        ],
                                       ),
                                     ),
                                   if (_showOverlays[index])

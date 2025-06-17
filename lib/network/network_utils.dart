@@ -176,7 +176,8 @@ Future<MultipartRequest> getMultiPartRequest(String endPoint, {String? baseUrl})
 Future<void> sendMultiPartRequest(MultipartRequest multiPartRequest,
     {Function(dynamic)? onSuccess,
       Function(dynamic)? onError,
-      Function(int bytes, int totalBytes)? onProgress}) async {
+      Function(int bytes, int totalBytes)? onProgress}) async
+{
   final client = http.Client();
   try {
     // Calculate boundary and total bytes

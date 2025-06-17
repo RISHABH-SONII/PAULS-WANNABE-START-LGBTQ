@@ -24,15 +24,13 @@ import 'package:ubuntu/utils/utls.dart';
 
 class PostCreation extends StatefulWidget {
   final User currentUser;
-
   PostCreation(this.currentUser);
 
   @override
   PostCreationState createState() => PostCreationState();
 }
 
-class PostCreationState extends State<PostCreation>
-    with SingleTickerProviderStateMixin {
+class PostCreationState extends State<PostCreation> with SingleTickerProviderStateMixin {
   bool _isBlurred = true;
   late TabController _tabController;
 
@@ -88,7 +86,8 @@ class PostCreationState extends State<PostCreation>
                               update_id: update_id,
                               onfinish: onfinish,
                               isprofile: isprofile,
-                              isVideoparam: isVideoparam);
+                              isVideoparam: isVideoparam,
+                          );
                         }
                       }),
               insetAnimationCurve: Curves.decelerate,
@@ -98,6 +97,8 @@ class PostCreationState extends State<PostCreation>
 
   Future uploadFile(File? image,
       {delete_id, update_id, onfinish, isprofile = null, isVideoparam}) async {
+    appStore.setLoading(true);
+
     var user = {
       "delete_id": delete_id,
       "update_id": update_id,

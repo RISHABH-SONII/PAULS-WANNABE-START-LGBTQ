@@ -352,7 +352,7 @@ class _SinglePaymentState extends State<SinglePayment> {
                               ],
                             )
                           : Container(
-                              height: MediaQuery.of(context).size.width * .8,
+                              height: MediaQuery.of(context).size.width * .4,
                               child: Center(
                                 child: Text("No active product found!!".tr().toString()),
                               ),
@@ -510,7 +510,19 @@ class _SinglePaymentState extends State<SinglePayment> {
       //initial selected of products
       products.forEach((element) {});
 
-      selectedProduct = (products.length > 0 ? products[0] : null)!;
+      //initial selected of products
+      products.forEach((element) {});
+      if (products.isNotEmpty) {
+        selectedProduct = products[0];
+      } else {
+        // Handle the case where there are no products
+        // Maybe show an error message or return early
+        setState(() {
+          _isLoading = false;
+        });
+        return;
+      }
+      // selectedProduct = (products.length > 0 ? products[0] : null)!;
     }
   }
 
