@@ -10,12 +10,14 @@ var defaultPrimaryColor = Color.fromARGB(255, 0, 0, 0);
 // const DOMAIN_URL = 'https://inquietude.adidome.com';
 //TODO Commented by Imran
 //const DOMAIN_URL = 'http://159.65.25.56:4000';
-const DOMAIN_URL = 'http://159.65.25.56:5000';
+// const DOMAIN_URL = 'http://159.65.25.56:5000';
+const DOMAIN_URL = 'http://159.65.25.56:8000';
 // const debug_host = 'http://192.168.12.1';
 // const debug_host = 'https://inquietude.adidome.com';
 //TODO Commented by Imran
 //const debug_host = 'http://159.65.25.56:4000';
-const debug_host = 'http://159.65.25.56:5000';
+// const debug_host = 'http://159.65.25.56:5000';
+const debug_host = 'http://159.65.25.56:8000';
 
 const BASE_URL = '${kReleaseMode ? DOMAIN_URL : debug_host}/api/';
 const ONESIGNAL_APP_ID = '10b5b12c-1fbb-48e4-9199-b2a4baacc94d';

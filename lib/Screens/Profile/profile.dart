@@ -309,7 +309,7 @@ class ProfileState extends State<Profile> {
                           child: "asset/icons/ic_ranking.png"
                               .iconImage2(size: 30, color: black),
                           onPressed: () async {
-                            commonLaunchUrl(DOMAIN_URL);
+                            // commonLaunchUrl(DOMAIN_URL);
 
                             Navigator.push(context,
                                 CupertinoPageRoute(builder: (context) => MySecrets()));
@@ -318,7 +318,7 @@ class ProfileState extends State<Profile> {
                         Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Text(
-                            "My Secrets".tr().toString(),
+                            "My Wallet".tr().toString(),
                             style: boldTextStyle(color: blackColor),
                           ),
                         ),

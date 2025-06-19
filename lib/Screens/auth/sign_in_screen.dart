@@ -118,7 +118,7 @@ class _SignInScreenState extends State<SignInScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Welcome to OnlyFans...".tr().toString(),
+                "Welcome to p0rn st@r wannabe...".tr().toString(),
                 style: boldTextStyle(
                   size: 18,
                   color: white,

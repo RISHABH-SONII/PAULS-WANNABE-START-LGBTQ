@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter_paypal_checkout/flutter_paypal_checkout.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:ubuntu/Screens/Information.dart';
 import 'package:ubuntu/Screens/reportUser.dart';
@@ -125,6 +126,177 @@ class _ChatPageState extends State<ChatPage> {
 
   @override
   Widget build(BuildContext context) {
+    _showCurrencyDialog(BuildContext context){
+      final TextEditingController amountController = TextEditingController();
+      final List<String> currencies = ['USD', 'EUR', 'JPY', 'GBP'];
+      String selectedCurrency = currencies[0];
+      showDialog(
+          context: context,
+          builder: (context) {
+            return AlertDialog(
+              title: Text('Enter Amount'),
+              content: StatefulBuilder(
+                builder: (context, setState) {
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      TextField(
+                        controller: amountController,
+                        keyboardType: TextInputType.number,
+                        decoration: InputDecoration(
+                          labelText: 'Amount',
+                          border: OutlineInputBorder(),
+                        ),
+                      ),
+                      SizedBox(height: 16),
+                      DropdownButtonFormField<String>(
+                        value: selectedCurrency,
+                        decoration: InputDecoration(
+                          labelText: 'Currency',
+                          border: OutlineInputBorder(),
+                        ),
+                        items: currencies.map((currency) {
+                          return DropdownMenuItem(
+                            value: currency,
+                            child: Text(currency),
+                          );
+                        }).toList(),
+                        onChanged: (value) {
+                          if (value != null) {
+                            setState(() {
+                              selectedCurrency = value;
+                            });
+                          }
+                        },
+                      ),
+                    ],
+                  );
+                },
+              ),
+              actions: [
+                TextButton(
+                  child: Text('Cancel'),
+                  onPressed: () => Navigator.pop(context),
+                ),
+                ElevatedButton(
+                  child: Text('Submit'),
+                  onPressed: () {
+                    final amount = amountController.text;
+                    if (amount.isEmpty) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Amount is required')),
+                      );
+                      return;
+                    }
+                    // Build dynamic JSON transaction
+                    final transaction = {
+                      "amount": {
+                        "total": amount,
+                        "currency": selectedCurrency,
+                        "details": {
+                          "subtotal": amount,
+                          "shipping": "0",
+                          "shipping_discount": 0
+                        }
+                      },
+                      "description": "Peek access",
+                      "item_list": {
+                        "items": [
+                          {
+                            "name": "Peek Access",
+                            "quantity": 1,
+                            "price": amount,
+                            "currency": selectedCurrency
+                          }
+                        ],
+                        "shipping_address": {
+                          "recipient_name": "Raman Singh",
+                          "line1": "Delhi",
+                          "line2": "",
+                          "city": "Delhi",
+                          "country_code": "IN",
+                          "postal_code": "11001",
+                          "phone": "+00000000",
+                          "state": "Texas"
+                        }
+                      }
+                    };
+
+                    Navigator.pop(context);
+
+                    print("Transaction Json : ${transaction}");
+
+                    Navigator.of(context).push(MaterialPageRoute(
+                      builder: (BuildContext context) => PaypalCheckout(
+                        sandboxMode: true,
+                        clientId:
+                        "ATgQIC48zU9YSw8bkbo_dQ6FgoZilRg7xDK0eJFXofwUF0sFAUjCkbTWaZkYM7gD2bALBY0gUfnho9Za",
+                        secretKey:
+                        "EE14nX17oICVyUgn0nsIjJB2bB9BkUzmExVWivgNPjdcKjF5Uk0fEbCFcdjRnglvgyOv6-cd7d4SqGo6",
+                        returnURL: "com.porn.star.wannabe://paypal/return",
+                        cancelURL: "com.porn.star.wannabe://paypal/return",
+                        transactions: [transaction],
+/*
+                      const [
+                        {
+                          "amount": {
+                            "total": "1.00",
+                            "currency": "GBP",
+                            "details": {
+                              "subtotal": "1.00",
+                              "shipping": "0",
+                              "shipping_discount": 0
+                            }
+                          },
+                          "description": "Peek access",
+                          "item_list": {
+                            "items": [
+                              {
+                                "name": "Peek Access",
+                                "quantity": 1,
+                                "price": "1.00",
+                                "currency": "GBP"
+                              }
+                            ],
+                            "shipping_address": {
+                              "recipient_name": "Raman Singh",
+                              "line1": "Delhi",
+                              "line2": "",
+                              "city": "Delhi",
+                              "country_code": "IN",
+                              "postal_code": "11001",
+                              "phone": "+00000000",
+                              "state": "Texas"
+                            }
+                          }
+                        }
+                      ],
+*/
+                        note: "PAYMENT_NOTE",
+                        onSuccess: (Map params) async {
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar
+                            (content: Text(params.toString())));
+                          print("onSuccess: $params");
+                        },
+                        onError: (error) {
+                          print("onError: $error");
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar
+                            (content: Text(error.toString())));
+                          Navigator.pop(context);
+                        },
+                        onCancel: () {
+                          print('cancelled:');
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar
+                            (content: Text("cancelled")));
+                        },
+                      ),
+                    ));
+                  },
+                ),
+              ],
+            );
+          }
+      );}
     return Obx(() {
       var istyping =
           appController.typinrooms.contains(appController.room.value!.id);
@@ -166,6 +338,11 @@ class _ChatPageState extends State<ChatPage> {
               onPressed: () => Navigator.pop(context),
             ),
             actions: <Widget>[
+              GestureDetector(
+                  onTap: () {
+                    _showCurrencyDialog(context);
+                  },
+                  child: Image.asset("asset/icons/giftbox.png",/*height: 16,width: 16,*/)),
               IconButton(
                   icon: Icon(
                     Icons.call,

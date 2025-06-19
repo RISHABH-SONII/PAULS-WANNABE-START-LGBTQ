@@ -158,7 +158,6 @@ class TabbarState extends State<Tabbar> with SingleTickerProviderStateMixin {
     getusers(userId: currentUser!.id)
         .then((event) {
           var data = event.data;
-
           if (data != null) {
             var LikedUser = data['LikedUser'],
                 DislikedUser = data['DislikedUser'];
