@@ -312,7 +312,7 @@ class ProfileState extends State<Profile> {
                             // commonLaunchUrl(DOMAIN_URL);
 
                             Navigator.push(context,
-                                CupertinoPageRoute(builder: (context) => MySecrets()));
+                                CupertinoPageRoute(builder: (context) => MyWallet()));
                           },
                         ),
                         Padding(

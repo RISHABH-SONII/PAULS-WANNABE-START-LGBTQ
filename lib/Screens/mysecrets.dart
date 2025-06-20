@@ -9,21 +9,32 @@ import 'package:ubuntu/network/rest_apis.dart';
 import 'package:ubuntu/Screens/Tab.dart';
 import 'package:ubuntu/utils/colors.dart';
 import 'package:ubuntu/utils/model_keys.dart';
+import 'package:ubuntu/utils/string_extensions.dart';
 import 'package:ubuntu/utils/utls.dart';
 
-class MySecrets extends StatefulWidget {
+class MyWallet extends StatefulWidget {
   @override
-  _MySecretsState createState() => _MySecretsState();
+  _MyWalletState createState() => _MyWalletState();
 }
 
-class _MySecretsState extends State<MySecrets> {
+class _MyWalletState extends State<MyWallet> with SingleTickerProviderStateMixin{
+  bool _isBlurred = true;
+  late TabController _tabController;
   List<User> _leaderboardData = [];
-  bool isloading = true;
+  bool isloading = false;
 
   @override
   void initState() {
     super.initState();
-    _fetchLeaderboardData();
+    _tabController = TabController(length: 2, vsync: this);
+    _tabController.addListener(_handleTabSelection);
+    // _fetchLeaderboardData();
+  }
+
+  void _handleTabSelection() {
+    setState(() {
+      _isBlurred = true;
+    });
   }
 
   Future<void> _fetchLeaderboardData() async {
@@ -45,109 +56,137 @@ class _MySecretsState extends State<MySecrets> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("My Secrets"),
+        title: Text("My Wallet"),
         centerTitle: true,
+        bottom: TabBar(
+          controller: _tabController,
+          indicatorColor: primaryColor,
+          tabs: [
+            Tab(
+              icon: Icon(Icons.credit_card),
+              text: "Credit",
+            ),
+            Tab(
+              icon: Icon(Icons.account_balance),
+              text: "Debit",
+            ),
+          ],
+        ),
       ),
       body: isloading
           ? Center(
               child: CircularProgressIndicator(
               color: primaryColor,
             ))
-          : _leaderboardData.isEmpty
-              ? Center(
-                  child: Container(
-                    padding: EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: const Color.fromARGB(255, 255, 255, 255),
-                      borderRadius: BorderRadius.circular(15),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black12,
-                          blurRadius: 10,
-                          offset: Offset(0, 5),
-                        ),
-                      ],
-                    ),
-                    width: 300,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Image.asset(
-                          "asset/icons/ic_swipe_tab.png",
-                          width: 80,
-                          height: 80,
-                          errorBuilder: (context, error, stackTrace) =>
-                              Icon(Icons.error),
-                        ),
-                        SizedBox(height: 20),
-                        Text(
-                          'No Orders Yet!',
-                          style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        SizedBox(height: 10),
-                        Text(
-                          'You have had no views. Add and update pix regularly for better '
-                              'monetization. No porn they are for DM\'s only',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Colors.grey[700],
-                          ),
-                        ),
-                        20.height,
-                        ElevatedButton(
-                          onPressed: () {
-                            Navigator.pushReplacement(
-                              context,
-                              CupertinoPageRoute(
-                                builder: (context) => Tabbar(null, null),
-                              ),
-                            );
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: primaryColor,
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 30, vertical: 15),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                          ),
-                          child: Text(
-                            'Swipe',
-                            style: TextStyle(
-                              color: whiteColor,
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                )
-              : GridView.builder(
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2, // 2 cards per row
-                    crossAxisSpacing: 16,
-                    mainAxisSpacing: 16,
-                    childAspectRatio: 1.5, // Adjust the aspect ratio as needed
-                  ),
-                  itemCount: _leaderboardData.length,
-                  itemBuilder: (context, index) {
-                    return TopPlayerCard(
-                      player: _leaderboardData[index],
-                      rank: index + 1,
-                    );
-                  },
-                ),
+          : Stack(
+        children: [
+          TabBarView(
+            controller: _tabController,
+            children: [
+              Text("Tab1"),
+              Text("Tab2"),
+            ],
+          )
+        ],
+      )
     );
   }
 }
+
+// this code is written in isLoading false state
+
+// _leaderboardData.isEmpty
+// ? Center(
+// child: Container(
+// padding: EdgeInsets.all(20),
+// decoration: BoxDecoration(
+// color: const Color.fromARGB(255, 255, 255, 255),
+// borderRadius: BorderRadius.circular(15),
+// boxShadow: [
+// BoxShadow(
+// color: Colors.black12,
+// blurRadius: 10,
+// offset: Offset(0, 5),
+// ),
+// ],
+// ),
+// width: 300,
+// child: Column(
+// mainAxisSize: MainAxisSize.min,
+// children: [
+// Image.asset(
+// "asset/icons/ic_swipe_tab.png",
+// width: 80,
+// height: 80,
+// errorBuilder: (context, error, stackTrace) =>
+// Icon(Icons.error),
+// ),
+// SizedBox(height: 20),
+// Text(
+// 'No Orders Yet!',
+// style: TextStyle(
+// fontSize: 22,
+// fontWeight: FontWeight.bold,
+// ),
+// ),
+// SizedBox(height: 10),
+// Text(
+// 'You have had no views. Add and update pix regularly for better '
+// 'monetization. No porn they are for DM\'s only',
+// textAlign: TextAlign.center,
+// style: TextStyle(
+// fontSize: 14,
+// color: Colors.grey[700],
+// ),
+// ),
+// 20.height,
+// ElevatedButton(
+// onPressed: () {
+// Navigator.pushReplacement(
+// context,
+// CupertinoPageRoute(
+// builder: (context) => Tabbar(null, null),
+// ),
+// );
+// },
+// style: ElevatedButton.styleFrom(
+// backgroundColor: primaryColor,
+// padding: EdgeInsets.symmetric(
+// horizontal: 30, vertical: 15),
+// shape: RoundedRectangleBorder(
+// borderRadius: BorderRadius.circular(10),
+// ),
+// ),
+// child: Text(
+// 'Swipe',
+// style: TextStyle(
+// color: whiteColor,
+// fontSize: 16,
+// fontWeight: FontWeight.bold,
+// ),
+// ),
+// ),
+// ],
+// ),
+// ),
+// )
+//     : GridView.builder(
+// shrinkWrap: true,
+// physics: NeverScrollableScrollPhysics(),
+// gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+// crossAxisCount: 2, // 2 cards per row
+// crossAxisSpacing: 16,
+// mainAxisSpacing: 16,
+// childAspectRatio: 1.5, // Adjust the aspect ratio as needed
+// ),
+// itemCount: _leaderboardData.length,
+// itemBuilder: (context, index) {
+// return TopPlayerCard(
+// player: _leaderboardData[index],
+// rank: index + 1,
+// );
+// },
+// ),
 
 class TopPlayerCard extends StatelessWidget {
   final User player;
