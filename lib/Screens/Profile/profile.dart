@@ -342,7 +342,7 @@ class ProfileState extends State<Profile> {
                           child: Container(
                             decoration: boxDecorationDefault(color: blackColor),
                             child: Image.asset(
-                              "asset/applogo.jpg",
+                              "asset/loginImg.jpg",
                               fit: BoxFit.fill,
                             ),
                           )

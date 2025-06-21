@@ -47,7 +47,7 @@ class _WelcomeState extends State<Welcome> {
                         contentPadding: EdgeInsets.only(
                             bottom: 8, left: 8, right: 8, top: 35),
                         title: Text(
-                          "Welcome to Porn Star Wannabe \n– the irreverent, unapologetic, and outrageously cheeky app for influencers, exhibitionists, and digital flirts. Before you unleash your saucy side, there are a few non-negotiables you need to know. We’re a fun-first platform, but we’ve still got boundaries—because no one likes a creep."
+                          "Welcome to\nPr@wn St@r W@nn@be \n– the irreverent, unapologetic, and outrageously cheeky app for influencers, exhibitionists, and digital flirts. Before you unleash your saucy side, there are a few non-negotiables you need to know. We’re a fun-first platform, but we’ve still got boundaries—because no one likes a creep."
                               .tr()
                               .toString(),
                           style: TextStyle(

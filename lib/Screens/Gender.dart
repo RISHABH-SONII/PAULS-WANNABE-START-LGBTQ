@@ -42,17 +42,19 @@ class _GenderState extends State<Gender> {
           ),
           100.height,
           Text(
-            "You must click the requirements to become a member of Porn Star Wannabe... Any attempt to "
+            "You must click the requirements to become a member of Pr@wn St@r W@nn@be... Any attempt to "
                     "circumvent out very specific requirements will contravene out terms of service and result in immediate termination of your membership."
                 .tr()
                 .toString(),
             style: TextStyle(fontSize: 14),
-          ).paddingOnly(top: 200, left: 50, right: 50),
+          ).paddingOnly(top: 200, left: 50, right: 50,bottom: 50),
+          // SizedBox(height: 20,),
           Center(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
+                SizedBox(height: 40,),
                 OutlinedButton(
                   child: Container(
                     height: MediaQuery.of(context).size.height * .065,

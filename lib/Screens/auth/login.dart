@@ -243,7 +243,7 @@ class Login extends StatelessWidget {
                 width: double.infinity,
                 padding: EdgeInsets.symmetric(horizontal: 25),
                 child: Image.asset(
-                  'asset/applogo.jpg',
+                  "asset/loginImg.jpg",
                   fit: BoxFit.contain,
                 ),
               ),

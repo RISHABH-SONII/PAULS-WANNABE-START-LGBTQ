@@ -120,7 +120,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               height: 8,
             ),
             Text(
-              "Welcome to Porn Star Wannabe...".tr().toString(),
+              "Welcome to\nPr@wn St@r W@nn@be...".tr().toString(),
               style: boldTextStyle(
                 size: 23,
                 color: white,
