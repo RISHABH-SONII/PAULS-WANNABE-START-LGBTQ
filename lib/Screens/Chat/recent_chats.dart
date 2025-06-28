@@ -69,10 +69,11 @@ class RecentChats extends StatelessWidget {
                                         child: ClipRRect(
                                           borderRadius:
                                               BorderRadius.circular(90),
-                                          child: CachedNetworkImage(
+                                          child: (theOther.imageUrl?.isNotEmpty ?? false)
+                                          ? CachedNetworkImage(
                                             fit: BoxFit.cover,
                                             imageUrl: imageUrl(
-                                                    theOther.imageUrl![0]) ??
+                                                    theOther.imageUrl!.first) ??
                                                 '',
                                             useOldImageOnUrlChange: true,
                                             placeholder: (context, url) =>
@@ -80,7 +81,8 @@ class RecentChats extends StatelessWidget {
                                             errorWidget:
                                                 (context, url, error) =>
                                                     errorImage(),
-                                          ),
+                                          )
+                                          : Icon(Icons.person, size: 30),
                                         ),
                                       ),
                                       Positioned(

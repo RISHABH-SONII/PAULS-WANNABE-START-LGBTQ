@@ -22,10 +22,16 @@ class Matches extends StatelessWidget {
     return SizedBox(child: Obx(() {
       final matches = appController.newMatches; // Use reactive matches list
 
+      // Debug print to check matches data
+      print('Matches count: ${matches.length}');
+      matches.forEach((match) {
+        print('Match: ${match.id}, People count: ${match.people?.length ?? 0}');
+      });
+
       return Column(
         children: <Widget>[
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: MainAxisAlignment.start,
             children: <Widget>[
               Row(
                 children: [
@@ -38,7 +44,7 @@ class Matches extends StatelessWidget {
                       letterSpacing: 1.0,
                     ),
                   ),
-                  if (matches.length > 0)
+                  if (matches.isNotEmpty)
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8.0, vertical: 2.0),
@@ -57,6 +63,7 @@ class Matches extends StatelessWidget {
                     ).paddingOnly(left: 6),
                 ],
               ),
+              SizedBox(width: 220),
               GestureDetector(
                 child: Icon(
                   Icons.more_horiz,
@@ -64,15 +71,37 @@ class Matches extends StatelessWidget {
                 onTap: () {},
               ),
             ],
-          ).paddingOnly(left: 14),
+          ).paddingOnly(left: 14, right: 14),
           Container(
-              height: 90,
+              height: 100,
               child: matches.length > 0
                   ? ListView.builder(
                       padding: EdgeInsets.only(left: 10.0),
                       scrollDirection: Axis.horizontal,
                       itemCount: matches.length,
                       itemBuilder: (BuildContext context, int index) {
+
+                        final people = matches[index].people;
+
+                        if (people.length <= 1) {
+                          return const SizedBox(); // Skip this item if there's no second person
+                        }
+
+                        final secondPerson = people[1];
+                        final imageUrlList = secondPerson.imageUrl;
+                        final hasImage = imageUrlList != null && imageUrlList.isNotEmpty;
+
+                        print("___${hasImage ? imageUrl(imageUrlList[0]) : 'No image'}");
+
+                        // final match = matches[index];
+                        //
+                        // //Skip if people list is invalid
+                        // if (match.people == null || match.people!.length < 2) {
+                        //   return SizedBox();
+                        // }
+                        //
+                        // final otherPerson = match.people![1];
+
                         return GestureDetector(
                           onTap: () => Navigator.push(
                             context,
@@ -92,18 +121,15 @@ class Matches extends StatelessWidget {
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(90),
                                   child: CachedNetworkImage(
-                                    imageUrl: imageUrl(matches[index]
-                                            .people[1]
-                                            .imageUrl![0]) ??
-                                        '',
-                                    useOldImageOnUrlChange: true,
-                                    placeholder: (context, url) =>
-                                        CupertinoActivityIndicator(
-                                      radius: 15,
-                                    ),
-                                    errorWidget: (context, url, error) =>
-                                        Icon(Icons.error),
-                                  ),
+                                          imageUrl: hasImage ? imageUrl(imageUrlList[0]) ?? '' : '',
+                                          useOldImageOnUrlChange: true,
+                                          placeholder: (context, url) =>
+                                              CupertinoActivityIndicator(
+                                            radius: 15,
+                                          ),
+                                          errorWidget: (context, url, error) =>
+                                              Icon(Icons.error),
+                                        ),
                                 ),
                               ),
                               SizedBox(height: 6.0),

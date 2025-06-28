@@ -24,6 +24,7 @@ class Info extends StatelessWidget {
 
   final GlobalKey<SwipeStackState>? swipeKey;
   final bool? isMatchedWithUser;
+
   Info(this.user, this.currentUser, this.swipeKey, this.isMatchedWithUser);
 
   @override
@@ -31,7 +32,8 @@ class Info extends StatelessWidget {
     bool isMe = user.id == currentUser.id;
     var _isBlurred = (Rks.items["accesses"]["privates"] == null) ||
         (!Rks.items["accesses"]["privates"].contains(user.iid));
-    print("LENGTH : ${user.imageUrl!.length}");
+    // print("LENGTH : ${user.imageUrl!.length}");
+    print("LENGTH : ${user.images!.length}");
     return Scaffold(
       backgroundColor: Colors.white,
       body: Container(
@@ -47,19 +49,26 @@ class Info extends StatelessWidget {
                   Container(
                       height: 500,
                       width: MediaQuery.of(context).size.width,
-                      child: user.imageUrl != null && user.imageUrl!.isNotEmpty
+                      // user.images!.length
+                      //           child: user.imageUrl != null && user.imageUrl!.isNotEmpty
+                      child: user.images != null && user.images!.isNotEmpty
                           ? Swiper(
                               key: UniqueKey(),
                               physics: ScrollPhysics(),
                               controller: SwiperController(),
                               itemBuilder: (BuildContext context, int index2) {
-                                if (user.imageUrl == null || user.imageUrl!.isEmpty) {
+                                // if (user.imageUrl == null || user.imageUrl!.isEmpty) {
+                                //   return SizedBox.shrink(); // or fallback UI
+                                // }
+                                if (user.images == null ||
+                                    user.images!.isEmpty) {
                                   return SizedBox.shrink(); // or fallback UI
                                 }
                                 return Hero(
                                   tag: "abc",
                                   child: CachedNetworkImage(
-                                    imageUrl: imageUrl(user.imageUrl![index2])!,
+                                    // imageUrl: imageUrl(user.imageUrl![index2])!,
+                                    imageUrl: imageUrl(user.images![index2])!,
                                     fit: BoxFit.cover,
                                     useOldImageOnUrlChange: true,
                                     placeholder: (context, url) =>
@@ -73,11 +82,14 @@ class Info extends StatelessWidget {
                               },
                               indicatorLayout: PageIndicatorLayout.COLOR,
                               autoplay: false,
-                              itemCount: user.imageUrl!.length,
+                              // itemCount: user.imageUrl!.length,
+                              itemCount: user.images!.length,
                               pagination: SwiperPagination(
                                 builder: DotSwiperPaginationBuilder(
-                                  size: 6.0, // default dot size
-                                  activeSize: 8.0, // slightly larger for the active dot
+                                  size: 6.0,
+                                  // default dot size
+                                  activeSize: 8.0,
+                                  // slightly larger for the active dot
                                   color: Colors.grey,
                                   activeColor: Colors.white,
                                 ),
@@ -87,38 +99,39 @@ class Info extends StatelessWidget {
                           : SizedBox.shrink()),
 
                   // Swiper(
-                  //   key: UniqueKey(),
-                  //   physics: ScrollPhysics(),
-                  //   itemBuilder: (BuildContext context, int index2) {
-                  //     return Hero(
-                  //       tag: "abc",
-                  //       child: CachedNetworkImage(
-                  //         imageUrl: imageUrl(user.imageUrl![index2])!,
-                  //         fit: BoxFit.cover,
-                  //         useOldImageOnUrlChange: true,
-                  //         placeholder: (context, url) =>
-                  //             CupertinoActivityIndicator(
-                  //           radius: 20,
-                  //         ),
-                  //         errorWidget: (context, url, error) =>
-                  //             Icon(Icons.error),
-                  //       ),
-                  //     );
-                  //   },
-                  //   itemCount: user.imageUrl!.length,
-                  //   pagination: new SwiperPagination(
-                  //       alignment: Alignment.bottomCenter,
-                  //       builder: DotSwiperPaginationBuilder(
-                  //           activeSize: 13,
-                  //           color: secondryColor,
-                  //           activeColor: primaryColor)),
-                  //   control: new SwiperControl(
-                  //     color: primaryColor,
-                  //     disableColor: secondryColor,
-                  //   ),
-                  //   loop: false,
-                  // ),
-                  // ),
+                //   key: UniqueKey(),
+                //   physics: ScrollPhysics(),
+                //   itemBuilder: (BuildContext context, int index2) {
+                //     return Hero(
+                //       tag: "abc",
+                //       child: CachedNetworkImage(
+                //         imageUrl: imageUrl(user.imageUrl![index2])!,
+                //         fit: BoxFit.cover,
+                //         useOldImageOnUrlChange: true,
+                //         placeholder: (context, url) =>
+                //             CupertinoActivityIndicator(
+                //           radius: 20,
+                //         ),
+                //         errorWidget: (context, url, error) =>
+                //             Icon(Icons.error),
+                //       ),
+                //     );
+                //   },
+                //   itemCount: user.imageUrl!.length,
+                //   pagination: new SwiperPagination(
+                //       alignment: Alignment.bottomCenter,
+                //       builder: DotSwiperPaginationBuilder(
+                //           activeSize: 13,
+                //           color: secondryColor,
+                //           activeColor: primaryColor)),
+                //   control: new SwiperControl(
+                //     color: primaryColor,
+                //     disableColor: secondryColor,
+                //   ),
+                //   loop: false,
+                // ),
+                // ),
+
                   Align(
                     alignment: Alignment.bottomCenter,
                     child: Container(
@@ -183,10 +196,11 @@ class Info extends StatelessWidget {
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(20),
                                       side: BorderSide(
-                                          width: 0, color: primaryColor.withOpacity(0.3)),
+                                          width: 0,
+                                          color: primaryColor.withOpacity(0.3)),
                                     ),
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 12, vertical: 8),
                                   );
                                 }).toList() ??
                                 [],
@@ -211,7 +225,9 @@ class Info extends StatelessWidget {
                   Text(
                     "${user.about}",
                     style: TextStyle(
-                        color: blackColor, fontSize: 16, fontWeight: FontWeight.normal),
+                        color: blackColor,
+                        fontSize: 16,
+                        fontWeight: FontWeight.normal),
                   ).paddingSymmetric(horizontal: 16),
                   20.height,
                   if (user.privates!.length > 0)
@@ -222,11 +238,14 @@ class Info extends StatelessWidget {
                             list: [
                               TextSpan(
                                 text: "See all",
-                                style: secondaryTextStyle(color: primaryColor, size: 14),
-                                recognizer: TapGestureRecognizer()..onTap = () {},
+                                style: secondaryTextStyle(
+                                    color: primaryColor, size: 14),
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () {},
                               ),
                               TextSpan(
-                                  text: " for £1", style: secondaryTextStyle(size: 14)),
+                                  text: " for £1",
+                                  style: secondaryTextStyle(size: 14)),
                             ],
                           ).center(),
                         GridGalleryPublic(
@@ -251,7 +270,8 @@ class Info extends StatelessWidget {
                                 child: Text(
                                   "REPORT ${user.name}".toUpperCase(),
                                   textAlign: TextAlign.center,
-                                  style: TextStyle(fontSize: 15, color: primaryColor),
+                                  style: TextStyle(
+                                      fontSize: 15, color: primaryColor),
                                 ),
                               )),
                         )
@@ -300,18 +320,18 @@ class Info extends StatelessWidget {
                   )
                 : isMe
                     ? Align(
-                            alignment: Alignment.bottomRight,
-                            child: FloatingActionButton(
-                                backgroundColor: Colors.white,
-                                child: Icon(
-                                  Icons.edit,
-                                  color: primaryColor,
-                                ),
-                                onPressed: () => Navigator.pushReplacement(
-                                    context,
-                                    CupertinoPageRoute(
-                                        builder: (context) => EditProfile(user)))))
-                        .paddingAll(18)
+                        alignment: Alignment.bottomRight,
+                        child: FloatingActionButton(
+                            backgroundColor: Colors.white,
+                            child: Icon(
+                              Icons.edit,
+                              color: primaryColor,
+                            ),
+                            onPressed: () => Navigator.pushReplacement(
+                                context,
+                                CupertinoPageRoute(
+                                    builder: (context) =>
+                                        EditProfile(user))))).paddingAll(18)
                     : Align(
                         alignment: Alignment.bottomRight,
                         child: FloatingActionButton(
