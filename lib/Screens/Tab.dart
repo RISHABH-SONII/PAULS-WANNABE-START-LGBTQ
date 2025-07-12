@@ -159,15 +159,24 @@ class TabbarState extends State<Tabbar> with SingleTickerProviderStateMixin {
         .then((event) {
           var data = event.data;
           if (data != null) {
-            var LikedUser = data['LikedUser'],
-                DislikedUser = data['DislikedUser'];
+            var LikedUser = data['LikedUser'];
+             var DislikedUser = data['DislikedUser'];
 
-            LikedUser.forEach((element) async {
-              checkedUser.add(userD.User.fromJson(element));
-            });
-            DislikedUser.forEach((element) async {
-              checkedUser.add(userD.User.fromJson(element));
-            });
+             if(LikedUser is List){
+               for (var element in LikedUser) {
+                 if (element is Map<String, dynamic>) {
+                   checkedUser.add(userD.User.fromJson(element));
+                 }
+               }
+             }
+
+             if(DislikedUser is List){
+               for (var element in DislikedUser) {
+                 if (element is Map<String, dynamic>) {
+                   checkedUser.add(userD.User.fromJson(element));
+                 }
+               }
+             }
           }
         })
         .then((v) async {})

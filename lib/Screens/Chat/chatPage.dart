@@ -1,10 +1,13 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_paypal_checkout/flutter_paypal_checkout.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:ubuntu/Screens/Information.dart';
+import 'package:ubuntu/Screens/Payment/build_transection_json.dart';
+import 'package:ubuntu/Screens/Payment/paymentFormScreen/paymentFormScreen.dart';
 import 'package:ubuntu/Screens/reportUser.dart';
 import 'package:ubuntu/app_controller.dart';
 import 'package:ubuntu/components/copole.dart';
@@ -24,6 +27,7 @@ import 'package:path/path.dart' as pathd;
 import 'package:get/get.dart';
 import 'package:ubuntu/utils/model_keys.dart';
 import 'package:ubuntu/utils/snackbar.dart';
+import 'package:video_thumbnail/video_thumbnail.dart';
 
 import '../Calling/dial.dart';
 
@@ -33,6 +37,7 @@ class ChatPage extends StatefulWidget {
   final Room? room;
 
   ChatPage({required this.sender, required this.second, this.room});
+
   @override
   _ChatPageState createState() => _ChatPageState();
 }
@@ -44,6 +49,7 @@ class _ChatPageState extends State<ChatPage> {
   final _scaffoldKey = GlobalKey<ScaffoldState>();
   final AppController appController = Get.find<AppController>();
   File f_conten = File('');
+
   // Ads _ads = new Ads();
 
   @override
@@ -57,15 +63,21 @@ class _ChatPageState extends State<ChatPage> {
   @override
   void dispose() {
     super.dispose();
+    appController.messages.clear();
+    appController.room.value = null;
   }
 
   createroom() async {
+    print("Creating/loading room between:");
+    print("User 1: ${widget.sender.iid} (${widget.sender.name})");
+    print("User 2: ${widget.second.iid} (${widget.second.name})");
+    appController.messages.clear();
     var req = {"counterpart": widget.second.iid};
     if (widget.room != null) {
       appController.room.value = widget.room;
-      appController.messages.value = [widget.room!.lastMessage!];
-      //appController.messages.clear();
-
+      if(widget.room!.lastMessage != null){
+        appController.messages.value = [widget.room!.lastMessage!];
+      }
       appController.getMessages();
       appController.readmessage();
     } else {
@@ -80,6 +92,7 @@ class _ChatPageState extends State<ChatPage> {
   }
 
   var blockedBy;
+
   checkblock() {
     // chatReference.doc('blocked').snapshots().listen((onData) {
     //   if (true) {
@@ -124,10 +137,20 @@ class _ChatPageState extends State<ChatPage> {
     }).toList();
   }
 
+  bool isImageFile(String path) {
+    if (path.isEmpty) return false;
+    final ext = path.toLowerCase();
+    return ext.endsWith('.png') ||
+        ext.endsWith('.jpg') ||
+        ext.endsWith('.jpeg') ||
+        ext.endsWith('.webp');
+  }
+
   @override
   Widget build(BuildContext context) {
-    _showCurrencyDialog(BuildContext context){
+    _showCurrencyDialog(BuildContext context) {
       final TextEditingController amountController = TextEditingController();
+      final contextType = "gift";
       final List<String> currencies = ['USD', 'EUR', 'JPY', 'GBP'];
       String selectedCurrency = currencies[0];
       showDialog(
@@ -188,118 +211,45 @@ class _ChatPageState extends State<ChatPage> {
                       );
                       return;
                     }
+                    print("receivers user name ::: ${widget.second.name}");
                     // Build dynamic JSON transaction
-                    final transaction = {
-                      "amount": {
-                        "total": amount,
-                        "currency": selectedCurrency,
-                        "details": {
-                          "subtotal": amount,
-                          "shipping": "0",
-                          "shipping_discount": 0
-                        }
+                    final transaction = TransactionBuilder.buildTransaction(
+                      contextType: 'gift',
+                      amount: amountController.text,
+                      selectedCurrency: selectedCurrency,
+                      currentUser: {
+                        'id': widget.sender.id,
+                        'name': widget.sender.name,
                       },
-                      "description": "Peek access",
-                      "item_list": {
-                        "items": [
-                          {
-                            "name": "Peek Access",
-                            "quantity": 1,
-                            "price": amount,
-                            "currency": selectedCurrency
-                          }
-                        ],
-                        "shipping_address": {
-                          "recipient_name": "Raman Singh",
-                          "line1": "Delhi",
-                          "line2": "",
-                          "city": "Delhi",
-                          "country_code": "IN",
-                          "postal_code": "11001",
-                          "phone": "+00000000",
-                          "state": "Texas"
-                        }
-                      }
-                    };
+                      receiverUser: {
+                        'id': widget.second.id,
+                        'name': widget.second.name,
+                      },
+                      chatRoomId: appController.room.value?.id,
+                    );
 
                     Navigator.pop(context);
 
                     print("Transaction Json : ${transaction}");
 
                     Navigator.of(context).push(MaterialPageRoute(
-                      builder: (BuildContext context) => PaypalCheckout(
-                        sandboxMode: true,
-                        clientId:
-                        "ATgQIC48zU9YSw8bkbo_dQ6FgoZilRg7xDK0eJFXofwUF0sFAUjCkbTWaZkYM7gD2bALBY0gUfnho9Za",
-                        secretKey:
-                        "EE14nX17oICVyUgn0nsIjJB2bB9BkUzmExVWivgNPjdcKjF5Uk0fEbCFcdjRnglvgyOv6-cd7d4SqGo6",
-                        returnURL: "com.porn.star.wannabe://paypal/return",
-                        cancelURL: "com.porn.star.wannabe://paypal/return",
-                        transactions: [transaction],
-/*
-                      const [
-                        {
-                          "amount": {
-                            "total": "1.00",
-                            "currency": "GBP",
-                            "details": {
-                              "subtotal": "1.00",
-                              "shipping": "0",
-                              "shipping_discount": 0
-                            }
-                          },
-                          "description": "Peek access",
-                          "item_list": {
-                            "items": [
-                              {
-                                "name": "Peek Access",
-                                "quantity": 1,
-                                "price": "1.00",
-                                "currency": "GBP"
-                              }
-                            ],
-                            "shipping_address": {
-                              "recipient_name": "Raman Singh",
-                              "line1": "Delhi",
-                              "line2": "",
-                              "city": "Delhi",
-                              "country_code": "IN",
-                              "postal_code": "11001",
-                              "phone": "+00000000",
-                              "state": "Texas"
-                            }
-                          }
-                        }
-                      ],
-*/
-                        note: "PAYMENT_NOTE",
-                        onSuccess: (Map params) async {
-                          ScaffoldMessenger.of(context).showSnackBar(SnackBar
-                            (content: Text(params.toString())));
-                          print("onSuccess: $params");
-                        },
-                        onError: (error) {
-                          print("onError: $error");
-                          ScaffoldMessenger.of(context).showSnackBar(SnackBar
-                            (content: Text(error.toString())));
-                          Navigator.pop(context);
-                        },
-                        onCancel: () {
-                          print('cancelled:');
-                          ScaffoldMessenger.of(context).showSnackBar(SnackBar
-                            (content: Text("cancelled")));
-                        },
+                      builder: (BuildContext context) => PaymentFormScreen(
+                        transaction: transaction, // if you need this later
                       ),
                     ));
                   },
                 ),
               ],
             );
-          }
-      );}
+          });
+    }
+
     return Obx(() {
-      var istyping =
+      // var istyping =
+      //     appController.typinrooms.contains(appController.room.value!.id);
+      var istyping = appController.room.value != null &&
           appController.typinrooms.contains(appController.room.value!.id);
+
       return Scaffold(
         key: _scaffoldKey,
         backgroundColor: Colors.white,
@@ -342,7 +292,9 @@ class _ChatPageState extends State<ChatPage> {
                   onTap: () {
                     _showCurrencyDialog(context);
                   },
-                  child: Image.asset("asset/icons/giftbox.png",/*height: 16,width: 16,*/)),
+                  child: Image.asset(
+                    "asset/icons/giftbox.png", /*height: 16,width: 16,*/
+                  )),
               IconButton(
                   icon: Icon(
                     Icons.call,
@@ -494,8 +446,12 @@ class _ChatPageState extends State<ChatPage> {
       onPressed: _isWritting
           ? () {
               if (f_conten.path.isNotEmpty) {
+                final fileType = f_conten.path.endsWith(".mp4") ||
+                        f_conten.path.endsWith(".mov")
+                    ? 'video'
+                    : 'image';
                 uploadFile(f_conten, onfinish: (user) {
-                  _sendText(_textController.text.trimRight(), 'image',
+                  _sendText(_textController.text.trimRight(), fileType,
                           user["shieldedID"])
                       .then((d) {
                     setState(() {
@@ -512,6 +468,7 @@ class _ChatPageState extends State<ChatPage> {
   }
 
   Widget _buildTextComposer() {
+    bool _isPickingMedia = false;
     return IconTheme(
         data: IconThemeData(color: _isWritting ? black : secondryColor),
         child: Container(
@@ -528,14 +485,23 @@ class _ChatPageState extends State<ChatPage> {
                   child: Stack(
                     children: [
                       Container(
-                          height: 100,
-                          decoration: BoxDecoration(
-                            color: white,
-                          ),
-                          child: Image.file(
-                            f_conten,
-                            fit: BoxFit.contain,
-                          ).withWidth(155)),
+                        height: 100,
+                        decoration: BoxDecoration(
+                          color: white,
+                        ),
+                        child: isImageFile(f_conten.path)
+                            ? Image.file(
+                                f_conten,
+                                fit: BoxFit.contain,
+                              ).withWidth(155)
+                            : Center(
+                                child: Icon(
+                                  Icons.videocam,
+                                  size: 50,
+                                  color: Colors.grey,
+                                ),
+                              ),
+                      ),
                       Positioned(
                         top: -10,
                         right: -10,
@@ -554,45 +520,108 @@ class _ChatPageState extends State<ChatPage> {
                   ),
                 ),
               Row(
-                children: <Widget>[
-                  Container(
-                    color: whiteColor,
-                    margin: EdgeInsets.symmetric(horizontal: 4.0),
-                    child: IconButton(
-                        icon: Icon(
-                          Icons.photo_camera,
-                          color: black,
+                children: [
+                  Expanded(
+                    child: Row(
+                      children: <Widget>[
+                        // Container(
+                        //   color: whiteColor,
+                        //   margin: EdgeInsets.symmetric(horizontal: 4.0),
+                        //   child: IconButton(
+                        //       icon: Icon(
+                        //         Icons.photo_camera,
+                        //         color: black,
+                        //       ),
+                        //       onPressed: () async {
+                        //         // getImageMessage(ImageSource.gallery, context, false,
+                        //         //     callback: (image) async {
+                        //         //       setState(() {
+                        //         //         f_conten = image!;
+                        //         //         _isWritting = true;
+                        //         //       });
+                        //         //     });
+                        //       }),
+                        // ),
+                        new Flexible(
+                          child: new TextField(
+                            controller: _textController,
+                            maxLines: 15,
+                            minLines: 1,
+                            autofocus: false,
+                            onChanged: (String messageText) {
+                              setState(() {
+                                _isWritting = messageText.trim().length > 0;
+                              });
+                              istyping({
+                                "room": {
+                                  "_id": appController.room.value!.id,
+                                },
+                                "isTyping": true
+                              });
+                            },
+                            decoration: new InputDecoration.collapsed(
+                                floatingLabelBehavior: FloatingLabelBehavior.auto,
+                                hintText: el.tr("Send a message...")),
+                          ),
                         ),
-                        onPressed: () async {
-                          getImageMessage(ImageSource.gallery, context, false,
-                              callback: (image) async {
-                            setState(() {
-                              f_conten = image!;
-                              _isWritting = true;
-                            });
-                          });
-                        }),
-                  ),
-                  new Flexible(
-                    child: new TextField(
-                      controller: _textController,
-                      maxLines: 15,
-                      minLines: 1,
-                      autofocus: false,
-                      onChanged: (String messageText) {
-                        setState(() {
-                          _isWritting = messageText.trim().length > 0;
-                        });
-                        istyping({
-                          "room": {
-                            "_id": appController.room.value!.id,
-                          },
-                          "isTyping": true
-                        });
-                      },
-                      decoration: new InputDecoration.collapsed(
-                          floatingLabelBehavior: FloatingLabelBehavior.auto,
-                          hintText: el.tr("Send a message...")),
+                        IconButton(
+                            icon: Icon(
+                              Icons.attach_file_rounded,
+                              color: black,
+                            ),
+                            onPressed: () async {
+                              if (_isPickingMedia) return;
+                              setState(() => _isPickingMedia = true);
+
+                              try {
+                                await getImageMessage(
+                                  ImageSource.gallery,
+                                  context,
+                                  false,
+                                  callback: (file, type) {
+                                    setState(() {
+                                      f_conten = file;
+                                      _isWritting = true;
+                                    });
+                                  },
+                                );
+                              } catch (e) {
+                                print("Media picking failed: $e");
+                              } finally {
+                                setState(() => _isPickingMedia = false);
+                              }
+                            }
+
+                        ),
+                        IconButton(
+                            icon: Icon(
+                              Icons.photo_camera,
+                              color: black,
+                            ),
+                            onPressed: () async {
+                              if (_isPickingMedia) return;
+                              setState(() => _isPickingMedia = true);
+
+                              try {
+                                await getImageMessage(
+                                  ImageSource.camera,
+                                  context,
+                                  false,
+                                  callback: (file, type) {
+                                    setState(() {
+                                      f_conten = file;
+                                      _isWritting = true;
+                                    });
+                                  },
+                                );
+                              } catch (e) {
+                                print("Media picking failed: $e");
+                              } finally {
+                                setState(() => _isPickingMedia = false);
+                              }
+                            },
+                        ),
+                      ],
                     ),
                   ),
                   Container(
@@ -608,29 +637,44 @@ class _ChatPageState extends State<ChatPage> {
 
   Future<Null> _sendText(String text, String? type, String? file) async {
     _textController.clear();
-    var req = {
-      'sender_id': widget.sender.id,
-      'receiver_id': widget.second.id,
-      'fileID': file,
-      'type': type ?? 'text',
-      "roomID": appController.room.value!.id,
-      "authorID": widget.sender.iid,
-      "content": text,
-      "contentType": 'text',
-    };
-    sendmessage(req).then((res) async {
-      if (res.message != null) {
-        setState(() {
-          _isWritting = false;
-        });
-        appController.messages.insert(0, res.message!);
-        appController.typinrooms
-            .removeWhere((element) => element == appController.room.value!.id);
-        appController.getMatches();
 
-        // createroom();
-      }
-    });
+    // ADD DEBUG PRINTS HERE
+    print("==========================================");
+    print("Sending to room: ${appController.room.value!.id}");
+    print("Current user: ${widget.sender.iid} (${widget.sender.name})");
+    print("Recipient: ${widget.second.iid} (${widget.second.name})");
+    print("Message content: $text");
+    print("Message type: ${type ?? 'text'}");
+    print("File ID: ${file ?? 'none'}");
+    print("==========================================");
+
+    if(appController.room.value != null){
+      var req = {
+        'sender_id': widget.sender.id,
+        'receiver_id': widget.second.id,
+        'fileID': file,
+        'type': type ?? 'text',
+        "roomID": appController.room.value!.id,
+        "authorID": widget.sender.iid,
+        "content": text,
+        "contentType": 'text',
+      };
+      sendmessage(req).then((res) async {
+        print("API Response:");
+        print(res.toJson());
+        if (res.message != null) {
+          setState(() {
+            _isWritting = false;
+          });
+          appController.messages.insert(0, res.message!);
+          appController.typinrooms
+              .removeWhere((element) => element == appController.room.value!.id);
+          appController.getMatches();
+
+          // createroom();
+        }
+      });
+    }
   }
 
   Future<void> onJoin(callType) async {
@@ -715,5 +759,20 @@ Future<void> handleCameraAndMic(callType) async {
     ].request();
   } else {
     await Permission.microphone.request();
+  }
+}
+
+Future<Uint8List?> getVideoThumbnail(String videoUrl) async {
+  try {
+    final uint8list = await VideoThumbnail.thumbnailData(
+      video: videoUrl,
+      imageFormat: ImageFormat.PNG,
+      maxWidth: 300, // customize thumbnail width
+      quality: 75,
+    );
+    return uint8list;
+  } catch (e) {
+    print("Thumbnail error: $e");
+    return null;
   }
 }

@@ -720,7 +720,7 @@ class _SettingsState extends State<Settings> {
                 ElevatedButton(
                   style: ButtonStyle(
                     backgroundColor:
-                        WidgetStateProperty.all(Colors.white), // Set background color
+                        MaterialStateProperty.all(Colors.white), // Set background color
                   ),
                   child: Text(
                     "Confirm".tr().toString(),

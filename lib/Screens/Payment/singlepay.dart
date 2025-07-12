@@ -8,11 +8,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_paypal_checkout/flutter_paypal_checkout.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
-//import 'package:flutter_swiper/flutter_swiper.dart';
 import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
 import 'package:in_app_purchase_storekit/store_kit_wrappers.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:rflutter_alert/rflutter_alert.dart';
+import 'package:ubuntu/Screens/Payment/build_transection_json.dart';
+import 'package:ubuntu/Screens/Payment/paymentFormScreen/paymentFormScreen.dart';
 import 'package:ubuntu/components/back_widget.dart';
 import 'package:ubuntu/models/user_model.dart';
 import 'package:ubuntu/utils/colors.dart';
@@ -119,75 +120,57 @@ class _SinglePaymentState extends State<SinglePayment> {
   @override
   Widget build(BuildContext context) {
     Rks.context = context;
-    _showCurrencyDialog(BuildContext context, String package, String currency) {
+    _showCurrencyDialog(BuildContext context, String tokenQuantity ,String amount, String currency) {
       String selectedCurrency = currency;
-      String selectedPackage = package;
-      final transaction = {
-        "amount": {
-          "total": selectedPackage,
-          "currency": selectedCurrency,
-          "details": {
-            "subtotal": selectedPackage,
-            "shipping": "0",
-            "shipping_discount": 0
-          }
+      String selectedPackageAmount = amount;
+      final transaction = TransactionBuilder.buildTransaction(
+        contextType: 'token',
+        amount: selectedPackageAmount,
+        selectedCurrency: selectedCurrency,
+        currentUser: {
+          'id': widget.user.id,
+          'name': widget.user.name,
         },
-        "description": "Peek access",
-        "item_list": {
-          "items": [
-            {
-              "name": "Peek Access",
-              "quantity": 1,
-              "price": selectedPackage,
-              "currency": selectedCurrency
-            }
-          ],
-          "shipping_address": {
-            "recipient_name": "Raman Singh",
-            "line1": "Delhi",
-            "line2": "",
-            "city": "Delhi",
-            "country_code": "IN",
-            "postal_code": "11001",
-            "phone": "+00000000",
-            "state": "Texas"
-          }
-        }
-      };
-
-      // Navigator.pop(context);
+        tokens: int.tryParse(tokenQuantity) ?? 0,
+      );
 
       print("Transaction Json : ${transaction}");
 
       Navigator.of(context).push(MaterialPageRoute(
-        builder: (BuildContext context) => PaypalCheckout(
-          sandboxMode: true,
-          clientId:
-              "ATgQIC48zU9YSw8bkbo_dQ6FgoZilRg7xDK0eJFXofwUF0sFAUjCkbTWaZkYM7gD2bALBY0gUfnho9Za",
-          secretKey:
-              "EE14nX17oICVyUgn0nsIjJB2bB9BkUzmExVWivgNPjdcKjF5Uk0fEbCFcdjRnglvgyOv6-cd7d4SqGo6",
-          returnURL: "com.porn.star.wannabe://paypal/return",
-          cancelURL: "com.porn.star.wannabe://paypal/return",
-          transactions: [transaction],
-          note: "PAYMENT_NOTE",
-          onSuccess: (Map params) async {
-            ScaffoldMessenger.of(context)
-                .showSnackBar(SnackBar(content: Text(params.toString())));
-            print("onSuccess: $params");
-          },
-          onError: (error) {
-            print("onError: $error");
-            ScaffoldMessenger.of(context)
-                .showSnackBar(SnackBar(content: Text(error.toString())));
-            Navigator.pop(context);
-          },
-          onCancel: () {
-            print('cancelled:');
-            ScaffoldMessenger.of(context)
-                .showSnackBar(SnackBar(content: Text("cancelled")));
-          },
+        builder: (BuildContext context) => PaymentFormScreen(
+          transaction: transaction, // if you need this later
         ),
       ));
+
+      // Navigator.of(context).push(MaterialPageRoute(
+      //   builder: (BuildContext context) => PaypalCheckout(
+      //     sandboxMode: true,
+      //     clientId:
+      //         "ATgQIC48zU9YSw8bkbo_dQ6FgoZilRg7xDK0eJFXofwUF0sFAUjCkbTWaZkYM7gD2bALBY0gUfnho9Za",
+      //     secretKey:
+      //         "EE14nX17oICVyUgn0nsIjJB2bB9BkUzmExVWivgNPjdcKjF5Uk0fEbCFcdjRnglvgyOv6-cd7d4SqGo6",
+      //     returnURL: "com.porn.star.wannabe://paypal/return",
+      //     cancelURL: "com.porn.star.wannabe://paypal/return",
+      //     transactions: [transaction],
+      //     note: "PAYMENT_NOTE",
+      //     onSuccess: (Map params) async {
+      //       ScaffoldMessenger.of(context)
+      //           .showSnackBar(SnackBar(content: Text(params.toString())));
+      //       print("onSuccess: $params");
+      //     },
+      //     onError: (error) {
+      //       print("onError: $error");
+      //       ScaffoldMessenger.of(context )
+      //           .showSnackBar(SnackBar(content: Text(error.toString())));
+      //       Navigator.pop(context);
+      //     },
+      //     onCancel: () {
+      //       print('cancelled:');
+      //       ScaffoldMessenger.of(context)
+      //           .showSnackBar(SnackBar(content: Text("cancelled")));
+      //     },
+      //   ),
+      // ));
     }
 
     return Scaffold(
@@ -252,7 +235,7 @@ class _SinglePaymentState extends State<SinglePayment> {
                   ),
                   InkWell(
                     onTap: () {
-                      _showCurrencyDialog(context, "1.0", "EUR");
+                      _showCurrencyDialog(context,"1","1.0", "EUR");
                     },
                     child: Container(
                       alignment: Alignment.center,
@@ -277,7 +260,7 @@ class _SinglePaymentState extends State<SinglePayment> {
                   ),
                   InkWell(
                     onTap: () {
-                      _showCurrencyDialog(context, "10.0", "EUR");
+                      _showCurrencyDialog(context,"11" ,"10.0", "EUR");
                     },
                     child: Container(
                       alignment: Alignment.center,
@@ -302,7 +285,7 @@ class _SinglePaymentState extends State<SinglePayment> {
                   ),
                   InkWell(
                     onTap: () {
-                      _showCurrencyDialog(context, "20.0", "EUR");
+                      _showCurrencyDialog(context,"25" ,"20.0", "EUR");
                     },
                     child: Container(
                       alignment: Alignment.center,

@@ -913,109 +913,130 @@ Future<double> getFileSizeInMB(File file) async {
     return -1;
   }
 }
-//
 
-// Future getMedia2(ImageSource imageSource, context, isProfilePicture,
-//     {callback, cropcircle = false}) async
-// {
+// Future getImageMessage(ImageSource imageSource, context, isProfilePicture,
+//     {callback, cropcircle = false}) async {
 //   ImagePicker imagePicker = ImagePicker();
-//
 //   try {
-//     var images = await imagePicker.pickMultipleMedia();
+//     var image = await imagePicker.pickImage(source: imageSource);
+//     if (image != null) {
+//       CroppedFile? croppedFile = await ImageCropper().cropImage(
+//         sourcePath: image.path,
+//         cropStyle: cropcircle ? CropStyle.circle : CropStyle.rectangle,
+//         aspectRatioPresets: [CropAspectRatioPreset.square],
+//         uiSettings: [
+//           AndroidUiSettings(
+//               toolbarTitle: 'Crop',
+//               toolbarColor: black,
+//               toolbarWidgetColor: Colors.white,
+//               initAspectRatio: CropAspectRatioPreset.original,
+//               lockAspectRatio: false),
+//           IOSUiSettings(
+//             minimumAspectRatio: 1.0,
+//             title: 'Crop',
+//           )
+//         ],
+//       );
 //
-//     for (XFile image in images) {
-//       if (image.path.isNotEmpty) {
-//         final File croppedToFileImage = File(image.path);
-//
-//         ///Commented by Imran
-//         // try {
-//         //   String localPath = await findLocalPath();
-//         //   await FFmpegKit.execute(
-//         //       '-i "${croppedToFileImage.path}" -y $localPath${Platform.pathSeparator}sound.wav');
-//         //   await FFmpegKit.execute(
-//         //       '-i "${croppedToFileImage.path}" -y -ss 00:00:1.000 -vframes 1 "$localPath${Platform.pathSeparator}thumbNail.png"');
-//         //
-//         //   Rks.postdescriptor!["thumbNail"] =
-//         //       "$localPath${Platform.pathSeparator}thumbNail.png";
-//         // } catch (e) {
-//         //   Get.back(); // Close the loader if FF mpeg fails
-//         //   CommonUI.showToast(
-//         //       msg:
-//         //           "An error occurred while processing the video. Please try again.");
-//         // }
-//         Rks.postdescriptor!["f_type"] = "video";
-//         Rks.postdescriptor!["f_conten"] = croppedToFileImage;
-//         Rks.postdescriptor!["go"] = "go";
-//
-//         // await describeit(context);
-//
-//         await callback(croppedToFileImage);
+//       if (croppedFile != null) {
+//         callback(File(croppedFile.path));
 //       }
 //     }
-//
-//     Navigator.pop(context);
 //   } catch (e) {
 //     Navigator.pop(context);
 //   }
 // }
 
-// Future getImage2(ImageSource imageSource, context, isProfilePicture,
-//     {callback}) async
-// {
-//   final ImagePicker imagePicker = ImagePicker();
-//   try {
-//     final List<XFile> pickedFiles = await imagePicker.pickMultiImage();
-//
-//     if (pickedFiles.isNotEmpty) {
-//       for (XFile xFile in pickedFiles) {
-//         File file = File(xFile.path);
-//
-//         Rks.postdescriptor!["f_type"] = "image";
-//         Rks.postdescriptor!["f_conten"] = file;
-//         Rks.postdescriptor!["go"] = "go";
-//         // await describeit(context);
-//
-//         callback(Rks.postdescriptor!["f_conten"]);
-//
-//         await callback(file);
-//       }
-//     }
-//     Navigator.pop(context);
-//   } catch (e) {
-//     print('Error processing multiple images: $e');
-//     Navigator.pop(context);
-//   }
-// }
+Future getImageMessage(ImageSource source, BuildContext context, bool isProfilePicture,
+    {required Function(File file, String type) callback, bool cropcircle = false}) async {
+  final picker = ImagePicker();
 
-Future getImageMessage(ImageSource imageSource, context, isProfilePicture,
-    {callback, cropcircle = false}) async {
-  ImagePicker imagePicker = ImagePicker();
   try {
-    var image = await imagePicker.pickImage(source: imageSource);
-    if (image != null) {
-      CroppedFile? croppedFile = await ImageCropper().cropImage(
-        sourcePath: image.path,
-        cropStyle: cropcircle ? CropStyle.circle : CropStyle.rectangle,
-        aspectRatioPresets: [CropAspectRatioPreset.square],
-        uiSettings: [
-          AndroidUiSettings(
+    if (source == ImageSource.gallery) {
+      final picked = await showModalBottomSheet<XFile?>(
+        context: context,
+        builder: (_) => SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                leading: Icon(Icons.image),
+                title: Text('Pick Image'),
+                onTap: () async {
+                  final file = await picker.pickImage(source: ImageSource.gallery);
+                  Navigator.pop(_, file);
+                },
+              ),
+              ListTile(
+                leading: Icon(Icons.videocam),
+                title: Text('Pick Video'),
+                onTap: () async {
+                  final file = await picker.pickVideo(source: ImageSource.gallery);
+                  Navigator.pop(_, file);
+                },
+              ),
+            ],
+          ),
+        ),
+      );
+
+      if (picked != null) {
+        if (picked.path.endsWith(".mp4") || picked.path.endsWith(".mov")) {
+          callback(File(picked.path), 'video');
+        } else {
+          CroppedFile? croppedFile = await ImageCropper().cropImage(
+            sourcePath: picked.path,
+            cropStyle: cropcircle ? CropStyle.circle : CropStyle.rectangle,
+            aspectRatioPresets: [CropAspectRatioPreset.square],
+            uiSettings: [
+              AndroidUiSettings(
+                toolbarTitle: 'Crop',
+                toolbarColor: black,
+                toolbarWidgetColor: Colors.white,
+              ),
+              IOSUiSettings(
+                minimumAspectRatio: 1.0,
+                title: 'Crop',
+              )
+            ],
+          );
+
+          if (croppedFile != null) {
+            callback(File(croppedFile.path), 'image');
+          }
+        }
+      }
+    } else {
+      // For camera
+      final image = await picker.pickImage(source: source);
+      if (image != null) {
+        CroppedFile? croppedFile = await ImageCropper().cropImage(
+          sourcePath: image.path,
+          cropStyle: cropcircle ? CropStyle.circle : CropStyle.rectangle,
+          aspectRatioPresets: [CropAspectRatioPreset.square],
+          uiSettings: [
+            AndroidUiSettings(
               toolbarTitle: 'Crop',
               toolbarColor: black,
               toolbarWidgetColor: Colors.white,
-              initAspectRatio: CropAspectRatioPreset.original,
-              lockAspectRatio: false),
-          IOSUiSettings(
-            minimumAspectRatio: 1.0,
-            title: 'Crop',
-          )
-        ],
-      );
+            ),
+            IOSUiSettings(
+              minimumAspectRatio: 1.0,
+              title: 'Crop',
+            )
+          ],
+        );
 
-      if (croppedFile != null) {
-        callback(File(croppedFile.path));
+        if (croppedFile != null) {
+          callback(File(croppedFile.path), 'image');
+        }
       }
     }
   } catch (e) {
+    print("Media pick error: $e");
     Navigator.pop(context);
   }
 }
+
+
+

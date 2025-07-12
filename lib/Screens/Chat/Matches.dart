@@ -83,24 +83,20 @@ class Matches extends StatelessWidget {
 
                         final people = matches[index].people;
 
-                        if (people.length <= 1) {
-                          return const SizedBox(); // Skip this item if there's no second person
-                        }
+                        // Skip if invalid
+                        if (people == null || people.length < 2) return const SizedBox();
 
-                        final secondPerson = people[1];
+                        final secondPerson = people.firstWhere(
+                              (user) => user.id != currentUser.id,
+                          orElse: () => people[1], // fallback to first if logic fails
+                        );
+                        print('Second person in match $index: ${secondPerson.name} (${secondPerson.id})');
+
                         final imageUrlList = secondPerson.imageUrl;
+                        final secondPersonNameList = secondPerson.name;
                         final hasImage = imageUrlList != null && imageUrlList.isNotEmpty;
 
                         print("___${hasImage ? imageUrl(imageUrlList[0]) : 'No image'}");
-
-                        // final match = matches[index];
-                        //
-                        // //Skip if people list is invalid
-                        // if (match.people == null || match.people!.length < 2) {
-                        //   return SizedBox();
-                        // }
-                        //
-                        // final otherPerson = match.people![1];
 
                         return GestureDetector(
                           onTap: () => Navigator.push(
@@ -108,7 +104,7 @@ class Matches extends StatelessWidget {
                             CupertinoPageRoute(
                               builder: (_) => ChatPage(
                                 sender: currentUser,
-                                second: matches[index].people[1],
+                                second: secondPerson,
                                 room: matches[index],
                               ),
                             ),
@@ -134,7 +130,7 @@ class Matches extends StatelessWidget {
                               ),
                               SizedBox(height: 6.0),
                               Text(
-                                getEllipsisText(matches[index].people[1].name!,
+                                getEllipsisText(secondPersonNameList ?? "",
                                     maxLength: 10),
                                 style: TextStyle(
                                   color: blackColor,

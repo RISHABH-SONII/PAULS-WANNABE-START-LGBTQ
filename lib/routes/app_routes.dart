@@ -11,6 +11,7 @@ abstract class Routes {
 
   static const login = _Paths.login;
   static const splash = _Paths.home + _Paths.splash;
+  static const paymentformscreen = _Paths.paymentform;
   Routes._();
 }
 
@@ -19,6 +20,7 @@ abstract class _Paths {
   static const splash = '/splash';
   static const login = '/login';
   static const welcome = '/welcome';
+  static const paymentform = '/paymentform';
 
   static const tabbar = '/tabbar';
 }

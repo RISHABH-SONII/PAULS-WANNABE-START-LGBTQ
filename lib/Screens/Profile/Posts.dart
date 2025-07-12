@@ -97,8 +97,8 @@ class PostCreationState extends State<PostCreation> with SingleTickerProviderSta
 
   Future uploadFile(File? image,
       {delete_id, update_id, onfinish, isprofile = null, isVideoparam}) async {
-    appStore.setLoading(true);
 
+    appStore.setLoading(true);
     var user = {
       "delete_id": delete_id,
       "update_id": update_id,

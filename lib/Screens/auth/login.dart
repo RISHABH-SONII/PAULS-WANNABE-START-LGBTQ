@@ -265,9 +265,14 @@ class Login extends StatelessWidget {
           ),
         ),
       ),
-      onPopInvokedWithResult: (didP, op) {
-        _onWillPop(context);
+      onPopInvoked: (didPop,) {
+        if (didPop) {
+          _onWillPop(context);
+        }
       },
+      // onPopInvokedWithResult: (didP, op) {
+      //   _onWillPop(context);
+      // },
     );
   }
 

@@ -47,7 +47,7 @@ class SuperSecretFunPage extends StatelessWidget {
     },
     {
       'text': 'Makeup store',
-      'emoji': '☕',
+      'emoji': '💄',
       "url": "https://thenastycollectorsnastycollection.com/your-makeup-is-terrible/"
     },
     {

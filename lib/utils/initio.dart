@@ -45,11 +45,12 @@ void initSocket([AppStore? appStore]) {
 
     if (appController.messages.isEmpty ||
         appController.messages.first.id != message['_id']) {
-      appController.messages.insert(0, Message.fromJson(data['message']));
+      appController.messages.insert(0, Message.fromJson(message));
     }
-    if (appController.room.value != null &&
-        appController.room.value!.id == roomId &&
-        data["sender"] != appStore!.iid) {
+    final currentRoom = appController.room.value;
+    if (currentRoom != null &&
+        currentRoom.id == roomId &&
+        data["sender"] != appStore?.iid) {
       appController.readmessage();
     }
 
@@ -94,13 +95,20 @@ void initSocket([AppStore? appStore]) {
       "body": "Call in progress..."
     }, type: "call");
 
-    Map callInfo = {};
-    callInfo['caller'] = caller.iid;
-    callInfo['channel_id'] = data['meetingID'];
-    callInfo['callType'] = data['callType'] ?? "";
-    callInfo['senderName'] = "${caller.firstName} ${caller.lastName}";
-    callInfo['senderPicture'] = imageUrl(caller.imageUrl![0]);
-    callInfo['callerobj'] = caller;
+    Map callInfo = {
+      'caller': caller.iid,
+      'channel_id': data['meetingID'],
+      'callType': data['callType'] ?? "",
+      'senderName': "${caller.firstName} ${caller.lastName}",
+      'senderPicture': imageUrl(caller.imageUrl?[0]),
+      'callerobj': caller,
+    };
+    // callInfo['caller'] = caller.iid;
+    // callInfo['channel_id'] = data['meetingID'];
+    // callInfo['callType'] = data['callType'] ?? "";
+    // callInfo['senderName'] = "${caller.firstName} ${caller.lastName}";
+    // callInfo['senderPicture'] = imageUrl(caller.imageUrl![0]);
+    // callInfo['callerobj'] = caller;
 
     gt.Get.to(() => Incoming(callInfo));
   });
@@ -119,18 +127,21 @@ void initSocket([AppStore? appStore]) {
           dato['type'] ?? 'answer',
         );
 
-        await appController.peerConnection!.setRemoteDescription(description);
+        await appController.peerConnection?.setRemoteDescription(description);
 
         if (data['candidates'] != null) {
           for (var candidate in data['candidates']) {
-            await appController.peerConnection!.addCandidate(RTCIceCandidate(
-              candidate['candidate'],
-              candidate['sdpMid'],
-              candidate['sdpMlineIndex'],
-            ));
+            await appController.peerConnection?.addCandidate(
+              RTCIceCandidate(
+                candidate['candidate'],
+                candidate['sdpMid'],
+                candidate['sdpMlineIndex'],
+              ),
+            );
           }
         }
-        while ((await appController.peerConnection!.getStats()).length < 3) {
+        //TODO check logic
+        while ((await appController.peerConnection?.getStats())!.length < 3) {
           await Future.delayed(Duration(seconds: 2));
         }
         //4---> initiation de rouge 2
@@ -153,11 +164,11 @@ void initSocket([AppStore? appStore]) {
           dato['type'] ?? 'answer',
         );
 
-        await appController.peerConnection!.setRemoteDescription(description);
+        await appController.peerConnection?.setRemoteDescription(description);
 
         if (data['candidates'] != null) {
           for (var candidate in data['candidates']) {
-            await appController.peerConnection!.addCandidate(RTCIceCandidate(
+            await appController.peerConnection?.addCandidate(RTCIceCandidate(
               candidate['candidate'],
               candidate['sdpMid'],
               candidate['sdpMlineIndex'],
@@ -173,7 +184,7 @@ void initSocket([AppStore? appStore]) {
   socket.on('answer', (data) {
     myprint2("ttttt ${data['answer']}");
 
-    if (appController.meeting.value!.id == data['meetingID']) {
+    if (appController.meeting.value?.id == data['meetingID']) {
       appController.callanswer.value = data['answer'];
     }
   });
@@ -185,15 +196,15 @@ void initSocket([AppStore? appStore]) {
     Rks.context = Rks.context ?? gt.Get.context;
     Rks.logger.t(" '$currentRoute' ${Rks.context}");
 
-    if (currentRoute == "/Incoming") {
+    if (currentRoute == "/Incoming" || currentRoute == "/Incomdddding") {
       Navigator.pushReplacement(Rks.context!,
           MaterialPageRoute(builder: (context) => Tabbar(null, false)));
     }
 
-    if (currentRoute == "/Incomdddding") {
-      Navigator.pushReplacement(Rks.context!,
-          MaterialPageRoute(builder: (context) => Tabbar(null, false)));
-    }
+    // if (currentRoute == "/Incomdddding") {
+    //   Navigator.pushReplacement(Rks.context!,
+    //       MaterialPageRoute(builder: (context) => Tabbar(null, false)));
+    // }
   });
 
   // 🎯 Suppression de l'utilisateur (déconnexion)
@@ -211,37 +222,48 @@ void initSocket([AppStore? appStore]) {
   });
 
   socket.on('typing', (data) {
-    if (appController.room.value != null &&
-        appController.room.value!.id == data!['roomID']) {
-      if (data['isTyping']) {
-        Rks.typingTimer?.cancel();
-        Rks.typingTimer = Timer(Duration(seconds: 10), () {
-          appController.typinrooms
-              .removeWhere((element) => element == data['roomID']);
-        });
-      } else {
-        Rks.typingTimer?.cancel();
+    try{
+      final currentRoom = appController.room.value;
+      if(data != null && data is Map && data['roomID'] != null && currentRoom?.id == data['roomID'])
+        // if (appController.room.value != null &&
+        //     appController.room.value!.id == data!['roomID'])
+          {
+        if (data['isTyping'] == true) {
+          Rks.typingTimer?.cancel();
+          Rks.typingTimer = Timer(Duration(seconds: 10), () {
+            appController.typinrooms
+                .removeWhere((element) => element == data['roomID']);
+          });
+        } else {
+          Rks.typingTimer?.cancel();
+        }
+        appController.typinrooms.add(data['roomID']);
       }
-      appController.typinrooms.add(data['roomID']);
+    }catch(e,stacktrace){
+      myprint("Error in typing event: $e");
+      myprint(stacktrace);
     }
   });
 
   socket.on('haveread', (data) {
-    if (data['haveRead']) {
+    if (data['haveRead'] == true) {
       appController.matches.forEach((element) {
-        if (element.id == data!['roomID']) {
-          element.lastMessage!.isRead = true;
+        if (element.id == data['roomID']) {
+          element.lastMessage?.isRead = true;
         }
       });
       appController.matches.refresh();
     }
-    if (appController.room.value != null &&
-        appController.room.value!.id == data!['roomID']) {
-      appController.messages.forEach((element) {
+    // if (appController.room.value != null &&
+    //     appController.room.value!.id == data!['roomID'])
+    final currentRoom = appController.room.value;
+    if(data != null && data is Map && data['roomID'] != null && currentRoom != null && currentRoom.id == data['roomID'])
+    {
+      for(var element in appController.messages){
         element.isRead = true;
-      });
+      }
       appController.messages.refresh();
-      appController.room.value!.lastMessage!.isRead = true;
+      currentRoom.lastMessage?.isRead = true;
       appController.room.refresh();
     }
   });

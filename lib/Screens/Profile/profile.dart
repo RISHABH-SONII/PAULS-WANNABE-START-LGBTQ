@@ -306,7 +306,7 @@ class ProfileState extends State<Profile> {
                           heroTag: UniqueKey(),
                           splashColor: secondryColor,
                           backgroundColor: Colors.white,
-                          child: "asset/icons/ic_ranking.png"
+                          child: "asset/icons/wallet_icon.png"
                               .iconImage2(size: 30, color: black),
                           onPressed: () async {
                             // commonLaunchUrl(DOMAIN_URL);

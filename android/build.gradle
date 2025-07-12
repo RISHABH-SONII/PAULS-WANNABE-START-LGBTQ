@@ -6,8 +6,9 @@ buildscript {
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:7.4.0'
-         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version" 
+//        classpath 'com.android.tools.build:gradle:7.4.0'
+         classpath 'com.android.tools.build:gradle:8.3.0'
+         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
     }
 }
 
@@ -21,10 +22,27 @@ allprojects {
 
 rootProject.buildDir = '../build'
 subprojects {
-    project.buildDir = "${rootProject.buildDir}/${project.name}"
-}
-subprojects {
+    project.plugins.whenPluginAdded { plugin ->
+        if (plugin.class.name.contains("Kotlin")) {
+            project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+                kotlinOptions {
+                    jvmTarget = "17"
+                }
+            }
+        }
+    }
     afterEvaluate { project ->
+        if (project.hasProperty('android')) {
+            project.android {
+                if (namespace == null) {
+                    namespace project.group
+                }
+                compileOptions {
+                    sourceCompatibility JavaVersion.VERSION_17
+                    targetCompatibility JavaVersion.VERSION_17
+                }
+            }
+        }
         if (project.plugins.hasPlugin("com.android.application") ||
                 project.plugins.hasPlugin("com.android.library")) {
             project.android {
@@ -34,6 +52,11 @@ subprojects {
         }
     }
 }
+
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+
 subprojects {
     project.evaluationDependsOn(':app')
 }

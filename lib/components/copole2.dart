@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
@@ -16,6 +17,7 @@ import 'package:animate_do/animate_do.dart';
 import 'package:ubuntu/utils/colors.dart';
 import 'package:ubuntu/utils/common.dart';
 import 'package:ubuntu/utils/utls.dart';
+import 'package:ubuntu/utils/videoPlayer.dart';
 
 Widget likeIt(
     {type = "like",
@@ -215,7 +217,7 @@ class _SenderMessageWidgetState extends State<SenderMessageWidget> {
                               Container(
                                   padding: EdgeInsets.all(8),
                                   decoration: BoxDecoration(
-                                    color: Colors.blue,
+                                    color: Colors.grey,
                                     borderRadius: BorderRadius.only(
                                       topLeft: Radius.circular(12),
                                       topRight: Radius.circular(0),
@@ -228,26 +230,55 @@ class _SenderMessageWidgetState extends State<SenderMessageWidget> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       InkWell(
-                                        child: CachedNetworkImage(
+                                        child: message.type == 'video' ?
+                                        FutureBuilder<Uint8List?>(
+                                          future: getVideoThumbnail(videoUrl(message.file).toString()),
+                                          builder: (context, snapshot) {
+                                            if (snapshot.connectionState == ConnectionState.waiting) {
+                                              return Container(
+                                                height: 200,
+                                                child: Center(child: CircularProgressIndicator()),
+                                              );
+                                            } else if (snapshot.hasData) {
+                                              return Stack(
+                                                alignment: Alignment.center,
+                                                children: [
+                                                  Image.memory(
+                                                    snapshot.data!,
+                                                    width: double.infinity,
+                                                    height: 400,
+                                                    fit: BoxFit.fill,
+                                                  ),
+                                                  Icon(Icons.play_circle_fill, size: 48, color: Colors.black87),
+                                                ],
+                                              );
+                                            } else {
+                                              return Center(child: Icon(Icons.videocam));
+                                            }
+                                          },
+                                        ) : CachedNetworkImage(
                                           imageUrl: imageUrl(message.file)!,
                                           fit: BoxFit.contain,
                                           width: double.infinity,
                                           height: 300,
-                                          placeholder: (context, url) =>
-                                              CircularProgressIndicator(),
-                                          errorWidget: (context, url, error) =>
-                                              Icon(Icons.error),
+                                          placeholder: (context, url) => CircularProgressIndicator(),
+                                          errorWidget: (context, url, error) => Icon(Icons.error),
                                         ),
                                         onTap: () {
                                           setState(() {
                                             _isTapped =
                                                 !_isTapped; // Toggle the tapped state
                                           });
-                                          Navigator.of(context)
-                                              .push(CupertinoPageRoute(
-                                            builder: (context) => LargeImage(
-                                                imageUrl(message.file)!),
-                                          ));
+                                          if (message.type == 'video') {
+                                            print("image Url issue ::: ${videoUrl(message.file)}");
+                                            Navigator.of(context).push(MaterialPageRoute(
+                                              builder: (_) => VideoPlayerScreen(videoUrl: videoUrl(message.file)!),
+                                            ));
+                                          } else {
+                                            Navigator.of(context).push(CupertinoPageRoute(
+                                              builder: (context) => LargeImage(imageUrl(message.file)!),
+                                            ));
+                                          }
                                         },
                                       ),
                                       SizedBox(height: 4),
@@ -447,26 +478,42 @@ class _ReceiverMessageWidgetState extends State<ReceiverMessageWidget> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       InkWell(
-                                        child: CachedNetworkImage(
+                                        child: message.type == 'video'
+                                            ? Stack(
+                                          alignment: Alignment.center,
+                                          children: [
+                                            Container(
+                                              height: 300,
+                                              width: double.infinity,
+                                              color: Colors.black12,
+                                              child: Icon(Icons.videocam, size: 70, color: Colors.grey),
+                                            ),
+                                            Icon(Icons.play_circle_fill, size: 60, color: Colors.white),
+                                          ],
+                                        )
+                                            : CachedNetworkImage(
                                           imageUrl: imageUrl(message.file)!,
                                           fit: BoxFit.contain,
                                           width: double.infinity,
                                           height: 300,
-                                          placeholder: (context, url) =>
-                                              CircularProgressIndicator(),
-                                          errorWidget: (context, url, error) =>
-                                              Icon(Icons.error),
+                                          placeholder: (context, url) => CircularProgressIndicator(),
+                                          errorWidget: (context, url, error) => Icon(Icons.error),
                                         ),
                                         onTap: () {
                                           setState(() {
                                             _isTapped =
                                                 !_isTapped; // Toggle the tapped state
                                           });
-                                          Navigator.of(context)
-                                              .push(CupertinoPageRoute(
-                                            builder: (context) => LargeImage(
-                                                imageUrl(message.file)!),
-                                          ));
+
+                                          if (message.type == 'video') {
+                                            Navigator.of(context).push(MaterialPageRoute(
+                                              builder: (_) => VideoPlayerScreen(videoUrl: imageUrl(message.file)!),
+                                            ));
+                                          } else {
+                                            Navigator.of(context).push(CupertinoPageRoute(
+                                              builder: (context) => LargeImage(imageUrl(message.file)!),
+                                            ));
+                                          }
                                         },
                                       ),
                                       SizedBox(height: 4),

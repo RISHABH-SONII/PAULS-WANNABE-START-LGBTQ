@@ -7,11 +7,11 @@ Widget YRoundedButton(
     void Function()? onPressed}) {
   return ElevatedButton(
     style: ButtonStyle(
-      backgroundColor: WidgetStateProperty.all<Color>(color),
-      foregroundColor: WidgetStateProperty.all<Color>(Colors.white),
-      minimumSize: WidgetStateProperty.all<Size>(const Size.fromHeight(50)),
-      elevation: WidgetStateProperty.all<double>(0),
-      shape: WidgetStateProperty.all(const RoundedRectangleBorder(
+      backgroundColor: MaterialStateProperty.all<Color>(color),
+      foregroundColor: MaterialStateProperty.all<Color>(Colors.white),
+      minimumSize: MaterialStateProperty.all<Size>(const Size.fromHeight(50)),
+      elevation: MaterialStateProperty.all<double>(0),
+      shape: MaterialStateProperty.all(const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(12)),
       )),
     ),
@@ -27,9 +27,9 @@ Widget YMaterialRoundedButton(
     {Color color = Colors.yellow, textColor = Colors.black}) {
   return ElevatedButton(
     style: ButtonStyle(
-      foregroundColor: WidgetStateProperty.all<Color>(Colors.lime),
-      backgroundColor: WidgetStateProperty.all<Color>(color),
-      shape: WidgetStateProperty.all(RoundedRectangleBorder(
+      foregroundColor: MaterialStateProperty.all<Color>(Colors.lime),
+      backgroundColor: MaterialStateProperty.all<Color>(color),
+      shape: MaterialStateProperty.all(RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(20)),
       )),
     ),

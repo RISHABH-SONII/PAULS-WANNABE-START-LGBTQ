@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import 'package:ubuntu/Screens/Payment/paymentFormScreen/paymentFormBinding.dart';
+import 'package:ubuntu/Screens/Payment/paymentFormScreen/paymentFormScreen.dart';
 
 import 'package:ubuntu/Screens/Splash.dart';
 import 'package:ubuntu/Screens/Tab.dart';
@@ -14,6 +16,13 @@ class AppPages {
   static const initial = Routes.home;
 
   static final routes = [
+    GetPage(
+      preventDuplicates: true,
+      name: _Paths.paymentform,
+      page: () => PaymentFormScreen(transaction: {}),
+      title: null,
+      binding: Paymentformbinding(),
+    ),
     GetPage(
       preventDuplicates: true,
       name: _Paths.home,
