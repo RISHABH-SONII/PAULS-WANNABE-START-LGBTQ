@@ -31,7 +31,10 @@ class SignUpScreen extends StatefulWidget {
   final String? otpCode;
 
   SignUpScreen(
-      {this.phoneNumber, this.isOTPLogin = false, this.otpCode, this.verificationId});
+      {this.phoneNumber,
+      this.isOTPLogin = false,
+      this.otpCode,
+      this.verificationId});
 
   @override
   _SignUpScreenState createState() => _SignUpScreenState();
@@ -166,8 +169,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
               textStyle: primaryTextStyle(color: Colors.white),
               nextFocus: lNameFocus,
               errorThisFieldRequired: "required",
-              suffix:
-                  ic_profile2.iconImage(padding: 3, color: primaryColor).paddingAll(14),
+              suffix: ic_profile2
+                  .iconImage(padding: 3, color: primaryColor)
+                  .paddingAll(14),
               decoration: inputDecoration2(context, labelText: "Firstname"),
             ),
             16.height,
@@ -179,8 +183,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
               focus: lNameFocus,
               errorThisFieldRequired: "required",
               decoration: inputDecoration2(context, labelText: "Lastname"),
-              suffix:
-                  ic_profile2.iconImage(padding: 3, color: primaryColor).paddingAll(14),
+              suffix: ic_profile2
+                  .iconImage(padding: 3, color: primaryColor)
+                  .paddingAll(14),
             ),
             16.height,
             AppTextField(
@@ -192,8 +197,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
               errorThisFieldRequired: "required",
               nextFocus: passwordFocus,
               decoration: inputDecoration2(context, labelText: "Email address"),
-              suffix:
-                  ic_message.iconImage(padding: 3, color: primaryColor).paddingAll(14),
+              suffix: ic_message
+                  .iconImage(padding: 3, color: primaryColor)
+                  .paddingAll(14),
             ),
             16.height,
             AppTextField(
@@ -201,10 +207,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
               controller: passwordCont,
               focus: passwordFocus,
               textStyle: primaryTextStyle(color: Colors.white),
-              readOnly: widget.isOTPLogin.validate() ? widget.isOTPLogin : false,
-              suffixPasswordVisibleWidget: ic_show.iconImage(padding: 10).paddingAll(14),
-              suffixPasswordInvisibleWidget:
-                  ic_hide.iconImage(padding: 3, color: primaryColor).paddingAll(14),
+              readOnly:
+                  widget.isOTPLogin.validate() ? widget.isOTPLogin : false,
+              suffixPasswordVisibleWidget:
+                  ic_show.iconImage(padding: 10).paddingAll(14),
+              suffixPasswordInvisibleWidget: ic_hide
+                  .iconImage(padding: 3, color: primaryColor)
+                  .paddingAll(14),
               errorThisFieldRequired: "required",
               decoration: inputDecoration2(context, labelText: "Password"),
               onFieldSubmitted: (s) {
@@ -215,7 +224,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
             AppTextField(
               textFieldType: TextFieldType.PHONE,
               textStyle: primaryTextStyle(color: Colors.white),
-              readOnly: widget.isOTPLogin.validate() ? widget.isOTPLogin : false,
+              readOnly:
+                  widget.isOTPLogin.validate() ? widget.isOTPLogin : false,
               errorThisFieldRequired: "required",
               decoration: inputDecoration2(
                 context,
@@ -223,8 +233,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 prefixIcon: Padding(
                   padding: const EdgeInsets.only(left: 10),
                   child: Row(
-                    mainAxisSize:
-                        MainAxisSize.min, // Ensure it doesn't take too much space
+                    mainAxisSize: MainAxisSize
+                        .min, // Ensure it doesn't take too much space
                     children: [
                       CountryCodePicker(
                         textStyle: primaryTextStyle(color: Colors.white),
@@ -268,9 +278,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       style: TextStyle(color: whiteColor),
                     ),
                     onTap: () {
-                      RessetPass(
-                              {"email": emailCont.text, "phone": phoneNumController.text})
-                          .launch(context);
+                      RessetPass({
+                        "email": emailCont.text,
+                        "phone": phoneNumController.text
+                      }).launch(context);
                     },
                   ),
                 ],
@@ -415,7 +426,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
     double circlesize = MediaQuery.of(context).size.height;
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
       statusBarColor: Colors.transparent, // Make status bar transparent
-      statusBarIconBrightness: appStore.isDarkMode ? Brightness.dark : Brightness.light,
+      statusBarIconBrightness:
+          appStore.isDarkMode ? Brightness.dark : Brightness.light,
     ));
 
     return Scaffold(
@@ -453,7 +465,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
               _buildTopWidget(),
               Form(
                 key: formKey,
-                autovalidateMode: AutovalidateMode.disabled, // Disable auto validation
+                autovalidateMode: AutovalidateMode.disabled,
+                // Disable auto validation
                 child: SingleChildScrollView(
                   padding: EdgeInsets.fromLTRB(36, 1, 36, 1),
                   child: Column(
@@ -467,7 +480,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
               ),
             ],
           ),
-          Observer(builder: (_) => LoaderWidget().center().visible(appStore.isLoading)),
+          Observer(
+              builder: (_) =>
+                  LoaderWidget().center().visible(appStore.isLoading)),
         ],
       ),
     );
@@ -489,10 +504,10 @@ class RandomLogoStack extends StatelessWidget {
 
     List<Widget> logos = List.generate(numberOfLogos, (index) {
       // Générer des positions aléatoires
-      double randomLeft =
-          random.nextDouble() * (MediaQuery.of(context).size.width - circleSize);
-      double randomTop =
-          random.nextDouble() * (MediaQuery.of(context).size.height - circleSize);
+      double randomLeft = random.nextDouble() *
+          (MediaQuery.of(context).size.width - circleSize);
+      double randomTop = random.nextDouble() *
+          (MediaQuery.of(context).size.height - circleSize);
 
       double randomRotation = random.nextDouble() * 2 * pi;
 

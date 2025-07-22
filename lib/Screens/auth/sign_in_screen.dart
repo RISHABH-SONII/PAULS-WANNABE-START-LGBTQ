@@ -31,7 +31,10 @@ class SignInScreen extends StatefulWidget {
   final String? otpCode;
 
   SignInScreen(
-      {this.phoneNumber, this.isOTPLogin = false, this.otpCode, this.verificationId});
+      {this.phoneNumber,
+      this.isOTPLogin = false,
+      this.otpCode,
+      this.verificationId});
 
   @override
   _SignInScreenState createState() => _SignInScreenState();
@@ -54,7 +57,8 @@ class _SignInScreenState extends State<SignInScreen> {
   }
 
   void init() async {
-    passwordCont.text = widget.phoneNumber != null ? widget.phoneNumber.toString() : "";
+    passwordCont.text =
+        widget.phoneNumber != null ? widget.phoneNumber.toString() : "";
   }
 
   @override
@@ -170,7 +174,8 @@ class _SignInScreenState extends State<SignInScreen> {
             ),
             22.height,
             AppTextField(
-              textStyle: primaryTextStyle(color: Colors.white) // From nb_utils
+              textStyle: primaryTextStyle(color: Colors.white)
+              // From nb_utils
               ,
               textFieldType: TextFieldType.EMAIL,
               controller: emailCont,
@@ -179,19 +184,24 @@ class _SignInScreenState extends State<SignInScreen> {
               errorThisFieldRequired: "required",
               nextFocus: passwordFocus,
               decoration: inputDecoration2(context, labelText: "Email address"),
-              suffix:
-                  ic_message.iconImage(padding: 3, color: primaryColor).paddingAll(14),
+              suffix: ic_message
+                  .iconImage(padding: 3, color: primaryColor)
+                  .paddingAll(14),
             ),
             16.height,
             AppTextField(
               textFieldType: TextFieldType.PASSWORD,
-              textStyle: primaryTextStyle(color: Colors.white), // From nb_utils
+              textStyle: primaryTextStyle(color: Colors.white),
+              // From nb_utils
               controller: passwordCont,
               focus: passwordFocus,
-              readOnly: widget.isOTPLogin.validate() ? widget.isOTPLogin : false,
-              suffixPasswordVisibleWidget: ic_show.iconImage(padding: 10).paddingAll(14),
-              suffixPasswordInvisibleWidget:
-                  ic_hide.iconImage(padding: 3, color: primaryColor).paddingAll(14),
+              readOnly:
+                  widget.isOTPLogin.validate() ? widget.isOTPLogin : false,
+              suffixPasswordVisibleWidget:
+                  ic_show.iconImage(padding: 10).paddingAll(14),
+              suffixPasswordInvisibleWidget: ic_hide
+                  .iconImage(padding: 3, color: primaryColor)
+                  .paddingAll(14),
               errorThisFieldRequired: "required",
               decoration: inputDecoration2(context, labelText: "Password"),
               onFieldSubmitted: (s) {
@@ -357,7 +367,8 @@ class _SignInScreenState extends State<SignInScreen> {
     double circlesize = MediaQuery.of(context).size.height;
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
       statusBarColor: Colors.transparent, // Make status bar transparent
-      statusBarIconBrightness: appStore.isDarkMode ? Brightness.dark : Brightness.light,
+      statusBarIconBrightness:
+          appStore.isDarkMode ? Brightness.dark : Brightness.light,
     ));
 
     return Scaffold(
@@ -396,7 +407,8 @@ class _SignInScreenState extends State<SignInScreen> {
               _buildTopWidget(),
               Form(
                 key: formKey,
-                autovalidateMode: AutovalidateMode.disabled, // Disable auto validation
+                autovalidateMode: AutovalidateMode.disabled,
+                // Disable auto validation
                 child: SingleChildScrollView(
                   padding: EdgeInsets.fromLTRB(36, 1, 36, 1),
                   child: Column(
@@ -411,7 +423,9 @@ class _SignInScreenState extends State<SignInScreen> {
               ),
             ],
           ),
-          Observer(builder: (_) => LoaderWidget().center().visible(appStore.isLoading)),
+          Observer(
+              builder: (_) =>
+                  LoaderWidget().center().visible(appStore.isLoading)),
         ],
       ),
     );
@@ -433,10 +447,10 @@ class RandomLogoStack extends StatelessWidget {
 
     List<Widget> logos = List.generate(numberOfLogos, (index) {
       // Générer des positions aléatoires
-      double randomLeft =
-          random.nextDouble() * (MediaQuery.of(context).size.width - circleSize);
-      double randomTop =
-          random.nextDouble() * (MediaQuery.of(context).size.height - circleSize);
+      double randomLeft = random.nextDouble() *
+          (MediaQuery.of(context).size.width - circleSize);
+      double randomTop = random.nextDouble() *
+          (MediaQuery.of(context).size.height - circleSize);
 
       double randomRotation = random.nextDouble() * 2 * pi;
 

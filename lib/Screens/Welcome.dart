@@ -24,15 +24,14 @@ class _WelcomeState extends State<Welcome> {
           backgroundColor: black,
           body: SingleChildScrollView(
             child: Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 30, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 10),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   ListTile(
-                    contentPadding: EdgeInsets.only(
-                        bottom: 8, left: 8, right: 8, top: 8),
+                    contentPadding:
+                        EdgeInsets.only(bottom: 8, left: 8, right: 8, top: 8),
                     title: Text(
                       "Welcome to\nPr@wn St@r W@nn@be \n– the irreverent, unapologetic, and outrageously cheeky app for influencers, exhibitionists, and digital flirts. Before you unleash your saucy side, there are a few non-negotiables you need to know. We’re a fun-first platform, but we’ve still got boundaries—because no one likes a creep."
                           .tr()
@@ -162,8 +161,7 @@ class _WelcomeState extends State<Welcome> {
                             style: TextStyle(color: white, fontSize: 17)),
                         BulletPoint("Set clear boundaries",
                             style: TextStyle(color: white, fontSize: 17)),
-                        BulletPoint(
-                            "Keep access respectful and intentional",
+                        BulletPoint("Keep access respectful and intentional",
                             style: TextStyle(color: white, fontSize: 17)),
                         Text(
                           "Once you unlock someone’s album, enjoy the view—but don’t message them weird stuff. Violators will be booted.",
@@ -297,26 +295,34 @@ class _WelcomeState extends State<Welcome> {
                     subtitle: RichText(
                       text: TextSpan(
                         children: [
-                          WidgetSpan(child: Padding(
+                          WidgetSpan(
+                              child: Padding(
                             padding: const EdgeInsets.only(bottom: 4.0),
-                            child: Text("Questions? Complaints? Or just want to say something cheeky?",style: TextStyle(color: white, fontSize: 17)),
+                            child: Text(
+                                "Questions? Complaints? Or just want to say something cheeky?",
+                                style: TextStyle(color: white, fontSize: 17)),
                           )),
                           TextSpan(
                             text: "Email:",
                             style: TextStyle(color: white, fontSize: 17),
                           ),
                           TextSpan(
-                            recognizer: TapGestureRecognizer()..onTap = ()  async {
-                              final Uri email = Uri.parse("mailto:pornstarwannabedating@gmail.com");
-                              if(await canLaunchUrl(email)){
-                                await launchUrl(email, mode: LaunchMode.externalApplication);
-                              }
-                              else {
-                                print("Could not launch email app");
-                              }
-                            },
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () async {
+                                final Uri email = Uri.parse(
+                                    "mailto:pornstarwannabedating@gmail.com");
+                                if (await canLaunchUrl(email)) {
+                                  await launchUrl(email,
+                                      mode: LaunchMode.externalApplication);
+                                } else {
+                                  print("Could not launch email app");
+                                }
+                              },
                             text: "Pornstarwannabedating@gmail.com",
-                            style: TextStyle(color: deepSkyBlue, fontSize: 17,overflow: TextOverflow.clip),
+                            style: TextStyle(
+                                color: deepSkyBlue,
+                                fontSize: 17,
+                                overflow: TextOverflow.clip),
                           )
                         ],
                       ),
@@ -365,8 +371,7 @@ class _WelcomeState extends State<Welcome> {
                                       primaryColor,
                                       primaryColor
                                     ])),
-                            height:
-                                MediaQuery.of(context).size.height * .065,
+                            height: MediaQuery.of(context).size.height * .065,
                             width: MediaQuery.of(context).size.width * .75,
                             child: Center(
                                 child: Text(

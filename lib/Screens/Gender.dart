@@ -9,6 +9,7 @@ import 'package:ubuntu/utils/snackbar.dart';
 
 class Gender extends StatefulWidget {
   final Map<String, dynamic> userData;
+
   Gender(this.userData);
 
   @override
@@ -17,13 +18,17 @@ class Gender extends StatefulWidget {
 
 class _GenderState extends State<Gender> {
   bool maleMan = false;
-  // bool cis = false;
   bool femaleWomen = false;
-  // bool testes = false;
   bool transMan = false;
   bool transWomen = false;
   bool select = false;
+
+  // bool male = false;
+  // bool cis = false;
+  // bool testes = false;
+  // bool select = false;
   final _scaffoldKey = GlobalKey<ScaffoldState>();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -47,14 +52,16 @@ class _GenderState extends State<Gender> {
                 .tr()
                 .toString(),
             style: TextStyle(fontSize: 14),
-          ).paddingOnly(top: 200, left: 50, right: 50,bottom: 50),
+          ).paddingOnly(top: 200, left: 50, right: 50, bottom: 50),
           // SizedBox(height: 20,),
           Center(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
-                SizedBox(height: 40,),
+                SizedBox(
+                  height: 40,
+                ),
                 OutlinedButton(
                   child: Container(
                     height: MediaQuery.of(context).size.height * .065,
@@ -86,7 +93,8 @@ class _GenderState extends State<Gender> {
                         child: Text("FEMALE/WOMEN".tr().toString(),
                             style: TextStyle(
                                 fontSize: 20,
-                                color: femaleWomen ? primaryColor : secondryColor,
+                                color:
+                                    femaleWomen ? primaryColor : secondryColor,
                                 fontWeight: FontWeight.bold))),
                   ),
                   onPressed: () {
@@ -132,7 +140,8 @@ class _GenderState extends State<Gender> {
                         child: Text("TRANS-WOMEN".tr().toString(),
                             style: TextStyle(
                                 fontSize: 20,
-                                color: transWomen ? primaryColor : secondryColor,
+                                color:
+                                    transWomen ? primaryColor : secondryColor,
                                 fontWeight: FontWeight.bold))),
                   ),
                   onPressed: () {
@@ -225,7 +234,8 @@ class _GenderState extends State<Gender> {
                         Navigator.push(
                             context,
                             CupertinoPageRoute(
-                                builder: (context) => UserAbout(widget.userData)));
+                                builder: (context) =>
+                                    UserAbout(widget.userData)));
                         // ads.disable(ad1);
                       }
                     : () {
@@ -259,7 +269,10 @@ class _GenderState extends State<Gender> {
                       "CONTINUE".tr().toString(),
                       style: TextStyle(
                         fontSize: 15,
-                        color: (maleMan || femaleWomen || transMan || transWomen) ? white : secondryColor,
+                        color:
+                            (maleMan || femaleWomen || transMan || transWomen)
+                                ? white
+                                : secondryColor,
                         fontWeight: FontWeight.bold,
                       ),
                     ),

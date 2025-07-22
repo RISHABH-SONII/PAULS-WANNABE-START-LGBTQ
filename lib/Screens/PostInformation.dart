@@ -69,8 +69,8 @@ class _PostInformationState extends State<PostInformation> {
                   child: !widget.isVideo
                       ? CachedNetworkImage(
                           imageUrl: imageUrl(widget.mediaId)!,
-                          fit: BoxFit
-                              .contain, // Use 'contain' to fit the image within the screen
+                          fit: BoxFit.contain,
+                          // Use 'contain' to fit the image within the screen
                           width: MediaQuery.of(context).size.width,
                           height: MediaQuery.of(context).size.height,
                           useOldImageOnUrlChange: true,

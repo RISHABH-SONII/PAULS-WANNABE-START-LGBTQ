@@ -8,6 +8,7 @@ import 'package:easy_localization/easy_localization.dart';
 
 class SearchLocation extends StatefulWidget {
   final Map<String, dynamic> userData;
+
   SearchLocation(this.userData);
 
   @override

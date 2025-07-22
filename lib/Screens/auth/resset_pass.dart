@@ -148,7 +148,11 @@ class _RessetPassState extends State<RessetPass> {
     setState(() {
       appStore.setLoading(true);
     });
-    var request = {"password": pass, "repeatPassword": repass, "token": Rks.temptoken};
+    var request = {
+      "password": pass,
+      "repeatPassword": repass,
+      "token": Rks.temptoken
+    };
 
     await changeUserPassword(request).then((res) async {
       if (res.data["result"] == "ok") {
@@ -174,8 +178,8 @@ class _RessetPassState extends State<RessetPass> {
         builder: (_) {
           Future.delayed(Duration(seconds: 2), () async {
             Navigator.pop(context);
-            Navigator.pushReplacement(
-                context, MaterialPageRoute(builder: (context) => SignInScreen()));
+            Navigator.pushReplacement(context,
+                MaterialPageRoute(builder: (context) => SignInScreen()));
           });
 
           return Center(
@@ -189,7 +193,8 @@ class _RessetPassState extends State<RessetPass> {
                   child: Column(
                     children: <Widget>[
                       16.height,
-                      "asset/icons/ic_ok.png".iconImage2(size: 30, color: primaryColor),
+                      "asset/icons/ic_ok.png"
+                          .iconImage2(size: 30, color: primaryColor),
                       Text(
                         "changed\n Successfully".tr().toString(),
                         textAlign: TextAlign.center,
@@ -296,21 +301,25 @@ class _RessetPassState extends State<RessetPass> {
                               children: <Widget>[
                                 RichText(
                                   text: TextSpan(
-                                      text: "Enter the code sent to ".tr().toString(),
+                                      text: "Enter the code sent to "
+                                          .tr()
+                                          .toString(),
                                       children: [
                                         TextSpan(
                                             text: thething,
                                             style: TextStyle(
                                                 fontStyle: FontStyle.italic,
-                                                textBaseline: TextBaseline.alphabetic,
+                                                textBaseline:
+                                                    TextBaseline.alphabetic,
                                                 fontSize: 15)),
                                       ],
-                                      style:
-                                          TextStyle(color: Colors.black54, fontSize: 15)),
+                                      style: TextStyle(
+                                          color: Colors.black54, fontSize: 15)),
                                   textAlign: TextAlign.center,
                                 ),
                                 Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 50),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 50),
                                   child: PinCodeTextField(
                                     keyboardType: TextInputType.number,
                                     length: 6,
@@ -323,7 +332,8 @@ class _RessetPassState extends State<RessetPass> {
                                       fieldWidth: 35,
                                     ),
                                     //shape: PinCodeFieldShape.underline,
-                                    animationDuration: Duration(milliseconds: 300),
+                                    animationDuration:
+                                        Duration(milliseconds: 300),
                                     //fieldHeight: 50,
                                     //fieldWidth: 35,
                                     onChanged: (value) {
@@ -336,9 +346,11 @@ class _RessetPassState extends State<RessetPass> {
                                 RichText(
                                   textAlign: TextAlign.center,
                                   text: TextSpan(
-                                      text: "Didn't receive the code? ".tr().toString(),
-                                      style:
-                                          TextStyle(color: Colors.black54, fontSize: 15),
+                                      text: "Didn't receive the code? "
+                                          .tr()
+                                          .toString(),
+                                      style: TextStyle(
+                                          color: Colors.black54, fontSize: 15),
                                       children: [
                                         TextSpan(
                                           text: _isButtonEnabled
@@ -367,7 +379,8 @@ class _RessetPassState extends State<RessetPass> {
                                           style: TextStyle(
                                               color: darkOrchid,
                                               fontSize: 16,
-                                              decoration: TextDecoration.underline),
+                                              decoration:
+                                                  TextDecoration.underline),
                                           recognizer: TapGestureRecognizer()
                                             ..onTap = () {
                                               _timer!.cancel();
@@ -391,20 +404,28 @@ class _RessetPassState extends State<RessetPass> {
                                                 decoration: BoxDecoration(
                                                     shape: BoxShape.rectangle,
                                                     borderRadius:
-                                                        BorderRadius.circular(25),
+                                                        BorderRadius.circular(
+                                                            25),
                                                     gradient: LinearGradient(
-                                                        begin: Alignment.topRight,
-                                                        end: Alignment.bottomLeft,
+                                                        begin:
+                                                            Alignment.topRight,
+                                                        end: Alignment
+                                                            .bottomLeft,
                                                         colors: [
-                                                          primaryColor.withOpacity(.5),
-                                                          primaryColor.withOpacity(.8),
+                                                          primaryColor
+                                                              .withOpacity(.5),
+                                                          primaryColor
+                                                              .withOpacity(.8),
                                                           primaryColor,
                                                           primaryColor
                                                         ])),
-                                                height:
-                                                    MediaQuery.of(context).size.height *
-                                                        .065,
-                                                width: MediaQuery.of(context).size.width *
+                                                height: MediaQuery.of(context)
+                                                        .size
+                                                        .height *
+                                                    .065,
+                                                width: MediaQuery.of(context)
+                                                        .size
+                                                        .width *
                                                     .75,
                                                 child: Center(
                                                     child: Text(
@@ -412,7 +433,8 @@ class _RessetPassState extends State<RessetPass> {
                                                   style: TextStyle(
                                                       fontSize: 18,
                                                       color: textColor,
-                                                      fontWeight: FontWeight.bold),
+                                                      fontWeight:
+                                                          FontWeight.bold),
                                                 ))),
                                             onTap: () async {
                                               chekEnteredCode(code);
@@ -455,7 +477,9 @@ class _RessetPassState extends State<RessetPass> {
               if (!enterOtp)
                 TextButton(
                   child: Text(
-                    "use my ${method == "email" ? "phone" : "email"}".tr().toString(),
+                    "use my ${method == "email" ? "phone" : "email"}"
+                        .tr()
+                        .toString(),
                     style: TextStyle(color: primaryColor),
                   ),
                   onPressed: () {

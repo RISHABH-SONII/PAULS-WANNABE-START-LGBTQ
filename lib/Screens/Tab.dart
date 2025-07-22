@@ -38,7 +38,9 @@ List likedByList = [];
 class Tabbar extends StatefulWidget {
   final bool? isPaymentSuccess;
   final String? plan;
+
   Tabbar(this.plan, this.isPaymentSuccess);
+
   @override
   TabbarState createState() => TabbarState();
 }
@@ -160,23 +162,23 @@ class TabbarState extends State<Tabbar> with SingleTickerProviderStateMixin {
           var data = event.data;
           if (data != null) {
             var LikedUser = data['LikedUser'];
-             var DislikedUser = data['DislikedUser'];
+            var DislikedUser = data['DislikedUser'];
 
-             if(LikedUser is List){
-               for (var element in LikedUser) {
-                 if (element is Map<String, dynamic>) {
-                   checkedUser.add(userD.User.fromJson(element));
-                 }
-               }
-             }
+            if (LikedUser is List) {
+              for (var element in LikedUser) {
+                if (element is Map<String, dynamic>) {
+                  checkedUser.add(userD.User.fromJson(element));
+                }
+              }
+            }
 
-             if(DislikedUser is List){
-               for (var element in DislikedUser) {
-                 if (element is Map<String, dynamic>) {
-                   checkedUser.add(userD.User.fromJson(element));
-                 }
-               }
-             }
+            if (DislikedUser is List) {
+              for (var element in DislikedUser) {
+                if (element is Map<String, dynamic>) {
+                  checkedUser.add(userD.User.fromJson(element));
+                }
+              }
+            }
           }
         })
         .then((v) async {})
@@ -199,6 +201,7 @@ class TabbarState extends State<Tabbar> with SingleTickerProviderStateMixin {
   int swipecount = 0;
 
   Map items = {};
+
   _getAccessItems() async {
     await getItemsAccess().then((res) async {
       if (res.data != null) {

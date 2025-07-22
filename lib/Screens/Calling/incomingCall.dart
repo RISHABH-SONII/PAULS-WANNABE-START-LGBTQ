@@ -17,6 +17,7 @@ import '../Chat/chatPage.dart';
 
 class Incoming extends StatefulWidget {
   final callInfo;
+
   Incoming(this.callInfo);
 
   @override
@@ -130,12 +131,15 @@ class _IncomingState extends State<Incoming> with TickerProviderStateMixin {
                                             60,
                                           ),
                                           child: CachedNetworkImage(
-                                            imageUrl:
-                                                widget.callInfo['senderPicture'] ?? '',
+                                            imageUrl: widget.callInfo[
+                                                    'senderPicture'] ??
+                                                '',
                                             useOldImageOnUrlChange: true,
-                                            placeholder: (context, url) => loadingImage(),
-                                            errorWidget: (context, url, error) =>
-                                                errorImage(),
+                                            placeholder: (context, url) =>
+                                                loadingImage(),
+                                            errorWidget:
+                                                (context, url, error) =>
+                                                    errorImage(),
                                           ),
                                         ),
                                       ),
@@ -160,8 +164,8 @@ class _IncomingState extends State<Incoming> with TickerProviderStateMixin {
                               highlightColor: Colors.black,
                               child: Text(
                                 el.tr("is calling you ..."),
-                                style:
-                                    TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                                style: TextStyle(
+                                    fontSize: 20, fontWeight: FontWeight.bold),
                               ),
                             ),
                           ],
@@ -180,7 +184,8 @@ class _IncomingState extends State<Incoming> with TickerProviderStateMixin {
                                   color: Colors.white,
                                 ),
                                 onPressed: () async {
-                                  await handleCameraAndMic(widget.callInfo["callType"]);
+                                  await handleCameraAndMic(
+                                      widget.callInfo["callType"]);
 
                                   //1---> initiation de papa 2
                                   cancelNotificationWithTag();

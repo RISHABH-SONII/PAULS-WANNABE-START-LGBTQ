@@ -7,6 +7,7 @@ import 'package:easy_localization/easy_localization.dart';
 
 class ShowGender extends StatefulWidget {
   final Map<String, dynamic> userData;
+
   ShowGender(this.userData);
 
   @override
@@ -18,6 +19,7 @@ class _ShowGenderState extends State<ShowGender> {
   bool woman = false;
   bool eyeryone = false;
   final _scaffoldKey = GlobalKey<ScaffoldState>();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

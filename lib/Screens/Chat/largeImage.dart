@@ -6,6 +6,7 @@ import 'package:ubuntu/utils/colors.dart';
 
 class LargeImage extends StatelessWidget {
   final largeImage;
+
   LargeImage(this.largeImage);
 
   @override

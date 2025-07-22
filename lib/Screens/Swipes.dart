@@ -1,13 +1,16 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:collection/collection.dart';
 import 'package:easy_localization/easy_localization.dart';
+
 // import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_swiper_null_safety/flutter_swiper_null_safety.dart';
 import 'package:nb_utils/nb_utils.dart';
+
 // import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:ubuntu/Screens/Information.dart';
+
 // import 'package:ubuntu/Screens/Payment/subscriptions.dart';
 import 'package:ubuntu/components/CustomRatingWidget.dart';
 import 'package:ubuntu/components/copole.dart';
@@ -43,7 +46,8 @@ class Swipes extends StatefulWidget {
   _SwipesState createState() => _SwipesState();
 }
 
-class _SwipesState extends State<Swipes> with AutomaticKeepAliveClientMixin<Swipes> {
+class _SwipesState extends State<Swipes>
+    with AutomaticKeepAliveClientMixin<Swipes> {
   int startingPositionIndex = 0;
   int position = 0;
   int focusedIndex = 0;
@@ -87,7 +91,8 @@ class _SwipesState extends State<Swipes> with AutomaticKeepAliveClientMixin<Swip
       body: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage('asset/swipes.bg.webp'), // Replace with your image path
+            image: AssetImage('asset/swipes.bg.webp'),
+            // Replace with your image path
             fit: BoxFit.fitHeight, // Adjust the image's scaling behavior
           ),
         ),
@@ -119,7 +124,9 @@ class _SwipesState extends State<Swipes> with AutomaticKeepAliveClientMixin<Swip
                                             fit: BoxFit.contain,
                                           )),
                                       Text(
-                                        "There's no one new around you.".tr().toString(),
+                                        "There's no one new around you."
+                                            .tr()
+                                            .toString(),
                                         textAlign: TextAlign.center,
                                         style: TextStyle(
                                             color: black,
@@ -132,30 +139,36 @@ class _SwipesState extends State<Swipes> with AutomaticKeepAliveClientMixin<Swip
                                 )
                               : SwipeStack(
                                   key: swipeKey,
-                                  children: widget.users.mapIndexed((index, useryousee) {
+                                  children: widget.users
+                                      .mapIndexed((index, useryousee) {
                                     var theres = useryousee.images![0];
                                     var isVideo = isVideofed("${theres}"),
-                                        thecorectUrl =
-                                            isVideo ? theres : imageUrl(theres)!;
+                                        thecorectUrl = isVideo
+                                            ? theres
+                                            : imageUrl(theres)!;
                                     myprint(thecorectUrl);
-                                    if (isVideo && !controllers.containsKey(theres)) {
-                                      controllers[theres] = VideoPlayerController
-                                          .networkUrl(Uri.parse(videoUrl(theres)!))
-                                        ..setLooping(true);
+                                    if (isVideo &&
+                                        !controllers.containsKey(theres)) {
+                                      controllers[theres] =
+                                          VideoPlayerController.networkUrl(
+                                              Uri.parse(videoUrl(theres)!))
+                                            ..setLooping(true);
                                     }
 
                                     return SwiperItem(builder:
-                                        (SwiperPosition position, double progress) {
+                                        (SwiperPosition position,
+                                            double progress) {
                                       return Material(
                                           elevation: 5,
-                                          borderRadius:
-                                              BorderRadius.all(Radius.circular(30)),
+                                          borderRadius: BorderRadius.all(
+                                              Radius.circular(30)),
                                           child: Container(
                                             child: Stack(
                                               children: <Widget>[
                                                 ClipRRect(
-                                                  borderRadius: BorderRadius.all(
-                                                      Radius.circular(30)),
+                                                  borderRadius:
+                                                      BorderRadius.all(
+                                                          Radius.circular(30)),
                                                   child: Swiper(
                                                     customLayoutOption:
                                                         CustomLayoutOption(
@@ -165,32 +178,41 @@ class _SwipesState extends State<Swipes> with AutomaticKeepAliveClientMixin<Swip
                                                     key: UniqueKey(),
                                                     physics:
                                                         NeverScrollableScrollPhysics(),
-                                                    itemBuilder: (BuildContext context,
-                                                        int index2) {
+                                                    itemBuilder:
+                                                        (BuildContext context,
+                                                            int index2) {
                                                       return Container(
-                                                        decoration: BoxDecoration(
-                                                          image: DecorationImage(
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          image:
+                                                              DecorationImage(
                                                             image: AssetImage(
                                                                 'asset/hookup4u-Logo-BW.png'),
                                                             fit: BoxFit.cover,
                                                           ),
                                                         ),
-                                                        height: MediaQuery.of(context)
+                                                        height: MediaQuery.of(
+                                                                    context)
                                                                 .size
                                                                 .height *
                                                             .78,
-                                                        width: MediaQuery.of(context)
+                                                        width: MediaQuery.of(
+                                                                context)
                                                             .size
                                                             .width,
                                                         child: isVideo
                                                             ? ItemVideo(
-                                                                videoUrl: thecorectUrl,
+                                                                videoUrl:
+                                                                    thecorectUrl,
                                                                 videoPlayerController:
-                                                                    controllers[useryousee
-                                                                        .images![0]])
+                                                                    controllers[
+                                                                        useryousee
+                                                                            .images![0]])
                                                             : CachedNetworkImage(
-                                                                imageUrl: thecorectUrl,
-                                                                fit: BoxFit.cover,
+                                                                imageUrl:
+                                                                    thecorectUrl,
+                                                                fit: BoxFit
+                                                                    .cover,
                                                                 useOldImageOnUrlChange:
                                                                     true,
                                                                 placeholder: (context,
@@ -199,8 +221,10 @@ class _SwipesState extends State<Swipes> with AutomaticKeepAliveClientMixin<Swip
                                                                   radius: 20,
                                                                 ),
                                                                 errorWidget: (context,
-                                                                        url, error) =>
-                                                                    Icon(Icons.error),
+                                                                        url,
+                                                                        error) =>
+                                                                    Icon(Icons
+                                                                        .error),
                                                               ),
                                                       );
                                                     },
@@ -209,7 +233,8 @@ class _SwipesState extends State<Swipes> with AutomaticKeepAliveClientMixin<Swip
                                                   ),
                                                 ),
                                                 Padding(
-                                                  padding: const EdgeInsets.all(48.0),
+                                                  padding: const EdgeInsets.all(
+                                                      48.0),
                                                   child: position.toString() ==
                                                           "SwiperPosition.Left"
                                                       ? likeIt(type: 'nope')
@@ -220,20 +245,25 @@ class _SwipesState extends State<Swipes> with AutomaticKeepAliveClientMixin<Swip
                                                 ),
                                                 Padding(
                                                   padding:
-                                                      const EdgeInsets.only(bottom: 10),
+                                                      const EdgeInsets.only(
+                                                          bottom: 10),
                                                   child: Align(
-                                                      alignment: Alignment.bottomLeft,
+                                                      alignment:
+                                                          Alignment.bottomLeft,
                                                       child: Column(
                                                         mainAxisAlignment:
-                                                            MainAxisAlignment.end,
+                                                            MainAxisAlignment
+                                                                .end,
                                                         children: [
                                                           ListTile(
                                                               onTap: () {
                                                                 showDialog(
                                                                     barrierDismissible:
                                                                         false,
-                                                                    context: context,
-                                                                    builder: (context) {
+                                                                    context:
+                                                                        context,
+                                                                    builder:
+                                                                        (context) {
                                                                       return Info(
                                                                           useryousee
                                                                               as User,
@@ -251,26 +281,29 @@ class _SwipesState extends State<Swipes> with AutomaticKeepAliveClientMixin<Swip
                                                                     getEllipsisText(
                                                                         "${useryousee.name}, ${getAge(useryousee.dob!)}"),
                                                                     style: TextStyle(
-                                                                        color:
-                                                                            Colors.white,
-                                                                        fontSize: 25,
+                                                                        color: Colors
+                                                                            .white,
+                                                                        fontSize:
+                                                                            25,
                                                                         fontWeight:
-                                                                            FontWeight
-                                                                                .bold),
+                                                                            FontWeight.bold),
                                                                   ),
                                                                   5.width,
                                                                   "asset/icons/verified.png"
                                                                       .iconImage2(
-                                                                          size: 20,
-                                                                          color: Color(
-                                                                              0xFF1D9BF0))
+                                                                          size:
+                                                                              20,
+                                                                          color:
+                                                                              Color(0xFF1D9BF0))
                                                                 ],
                                                               ),
                                                               subtitle: Text(
                                                                 getEllipsisText(
                                                                     "${useryousee.about}"),
-                                                                style: TextStyle(
-                                                                  color: Colors.white,
+                                                                style:
+                                                                    TextStyle(
+                                                                  color: Colors
+                                                                      .white,
                                                                   fontSize: 16,
                                                                 ),
                                                               )),
@@ -285,10 +318,14 @@ class _SwipesState extends State<Swipes> with AutomaticKeepAliveClientMixin<Swip
                                                           CustomRatingWidget(
                                                             initialRating:
                                                                 3.5, // Set the initial rating
-                                                            onRatingChanged: (value) {
-                                                              currentRating = value;
-                                                              ratethePost(theres,
-                                                                  value: currentRating);
+                                                            onRatingChanged:
+                                                                (value) {
+                                                              currentRating =
+                                                                  value;
+                                                              ratethePost(
+                                                                  theres,
+                                                                  value:
+                                                                      currentRating);
                                                             },
                                                           ),
                                                         ],
@@ -306,12 +343,14 @@ class _SwipesState extends State<Swipes> with AutomaticKeepAliveClientMixin<Swip
                                   stackFrom: StackFrom.Top,
                                   translationInterval: 5,
                                   scaleInterval: 0.08,
-                                  onSwipe: (int index, SwiperPosition position) async {
+                                  onSwipe: (int index,
+                                      SwiperPosition position) async {
                                     // _adsCheck(countswipe);
-                                    User? next =
-                                        getPrevElement(widget.users.cast<User>(), index);
+                                    User? next = getPrevElement(
+                                        widget.users.cast<User>(), index);
 
-                                    if (next != null && isVideofed(next.images![0])) {
+                                    if (next != null &&
+                                        isVideofed(next.images![0])) {
                                       _playNext(next.images![0]);
                                     }
 
@@ -320,8 +359,10 @@ class _SwipesState extends State<Swipes> with AutomaticKeepAliveClientMixin<Swip
                                     if (position == SwiperPosition.Left) {
                                       likeUnlike(widget.users[index] as User,
                                           value: "unlike");
-                                    } else if (position == SwiperPosition.Right) {
-                                      if (likedByList.contains(widget.users[index].id)) {}
+                                    } else if (position ==
+                                        SwiperPosition.Right) {
+                                      if (likedByList
+                                          .contains(widget.users[index].id)) {}
 
                                       likeUnlike(widget.users[index] as User,
                                           value: "like");
@@ -336,7 +377,8 @@ class _SwipesState extends State<Swipes> with AutomaticKeepAliveClientMixin<Swip
                                     }
                                     currentRating = 0;
                                   },
-                                  onRewind: (int index, SwiperPosition position) {
+                                  onRewind:
+                                      (int index, SwiperPosition position) {
                                     swipeKey.currentContext!
                                         .dependOnInheritedWidgetOfExactType();
                                     widget.users.insert(index, userRemoved[0]);
@@ -427,9 +469,11 @@ class _SwipesState extends State<Swipes> with AutomaticKeepAliveClientMixin<Swip
                                   borderRadius: BorderRadius.circular(20)),
                               backgroundColor: Colors.white,
                               child: Container(
-                                height: MediaQuery.of(context).size.height * .55,
+                                height:
+                                    MediaQuery.of(context).size.height * .55,
                                 child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
                                     Icon(

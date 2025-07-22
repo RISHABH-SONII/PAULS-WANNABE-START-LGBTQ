@@ -1006,7 +1006,8 @@ Future getImageMessage(ImageSource source, BuildContext context, bool isProfileP
           }
         }
       }
-    } else {
+    }
+    else {
       // For camera
       final image = await picker.pickImage(source: source);
       if (image != null) {

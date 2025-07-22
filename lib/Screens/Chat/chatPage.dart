@@ -3,7 +3,6 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
-import 'package:flutter_paypal_checkout/flutter_paypal_checkout.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:ubuntu/Screens/Information.dart';
 import 'package:ubuntu/Screens/Payment/build_transection_json.dart';
@@ -75,7 +74,7 @@ class _ChatPageState extends State<ChatPage> {
     var req = {"counterpart": widget.second.iid};
     if (widget.room != null) {
       appController.room.value = widget.room;
-      if(widget.room!.lastMessage != null){
+      if (widget.room!.lastMessage != null) {
         appController.messages.value = [widget.room!.lastMessage!];
       }
       appController.getMessages();
@@ -560,7 +559,8 @@ class _ChatPageState extends State<ChatPage> {
                               });
                             },
                             decoration: new InputDecoration.collapsed(
-                                floatingLabelBehavior: FloatingLabelBehavior.auto,
+                                floatingLabelBehavior:
+                                    FloatingLabelBehavior.auto,
                                 hintText: el.tr("Send a message...")),
                           ),
                         ),
@@ -590,36 +590,34 @@ class _ChatPageState extends State<ChatPage> {
                               } finally {
                                 setState(() => _isPickingMedia = false);
                               }
-                            }
-
-                        ),
+                            }),
                         IconButton(
-                            icon: Icon(
-                              Icons.photo_camera,
-                              color: black,
-                            ),
-                            onPressed: () async {
-                              if (_isPickingMedia) return;
-                              setState(() => _isPickingMedia = true);
+                          icon: Icon(
+                            Icons.photo_camera,
+                            color: black,
+                          ),
+                          onPressed: () async {
+                            if (_isPickingMedia) return;
+                            setState(() => _isPickingMedia = true);
 
-                              try {
-                                await getImageMessage(
-                                  ImageSource.camera,
-                                  context,
-                                  false,
-                                  callback: (file, type) {
-                                    setState(() {
-                                      f_conten = file;
-                                      _isWritting = true;
-                                    });
-                                  },
-                                );
-                              } catch (e) {
-                                print("Media picking failed: $e");
-                              } finally {
-                                setState(() => _isPickingMedia = false);
-                              }
-                            },
+                            try {
+                              await getImageMessage(
+                                ImageSource.camera,
+                                context,
+                                false,
+                                callback: (file, type) {
+                                  setState(() {
+                                    f_conten = file;
+                                    _isWritting = true;
+                                  });
+                                },
+                              );
+                            } catch (e) {
+                              print("Media picking failed: $e");
+                            } finally {
+                              setState(() => _isPickingMedia = false);
+                            }
+                          },
                         ),
                       ],
                     ),
@@ -648,7 +646,7 @@ class _ChatPageState extends State<ChatPage> {
     print("File ID: ${file ?? 'none'}");
     print("==========================================");
 
-    if(appController.room.value != null){
+    if (appController.room.value != null) {
       var req = {
         'sender_id': widget.sender.id,
         'receiver_id': widget.second.id,
@@ -667,8 +665,8 @@ class _ChatPageState extends State<ChatPage> {
             _isWritting = false;
           });
           appController.messages.insert(0, res.message!);
-          appController.typinrooms
-              .removeWhere((element) => element == appController.room.value!.id);
+          appController.typinrooms.removeWhere(
+              (element) => element == appController.room.value!.id);
           appController.getMatches();
 
           // createroom();

@@ -18,6 +18,7 @@ import 'package:ubuntu/utils/model_keys.dart';
 
 class ProfilePicSet extends StatefulWidget {
   final userData;
+
   ProfilePicSet({Key? key, this.userData}) : super(key: key);
 
   @override
@@ -27,6 +28,7 @@ class ProfilePicSet extends StatefulWidget {
 class _ProfilePicSetState extends State<ProfilePicSet> {
   String? imgUrl = '';
   bool isImageUploaded = false;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

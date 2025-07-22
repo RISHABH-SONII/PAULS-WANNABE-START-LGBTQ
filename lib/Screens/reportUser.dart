@@ -19,6 +19,7 @@ class ReportUser extends StatefulWidget {
 class _ReportUserState extends State<ReportUser> {
   TextEditingController reasonCtlr = TextEditingController();
   bool other = false;
+
   @override
   Widget build(BuildContext context) {
     return CupertinoAlertDialog(

@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:ubuntu/Screens/profilePicSet.dart';
+
 // import 'package:ubuntu/Screens/ShowGender.dart';
 import 'package:ubuntu/utils/colors.dart';
 import 'package:ubuntu/utils/constant.dart';
@@ -11,6 +12,7 @@ import 'package:nb_utils/nb_utils.dart';
 
 class UserInterests extends StatefulWidget {
   final Map<String, dynamic> userData;
+
   UserInterests(this.userData);
 
   @override

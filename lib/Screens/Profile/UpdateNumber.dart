@@ -8,6 +8,7 @@ import 'package:easy_localization/easy_localization.dart';
 
 class UpdateNumber extends StatelessWidget {
   final User currentUser;
+
   UpdateNumber(this.currentUser);
 
   @override

@@ -18,6 +18,7 @@ import 'UpdateLocation.dart';
 
 class AllowLocation extends StatelessWidget {
   final Map<String, dynamic> userData;
+
   AllowLocation(this.userData);
 
   @override

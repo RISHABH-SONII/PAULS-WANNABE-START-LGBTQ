@@ -69,20 +69,22 @@ class RecentChats extends StatelessWidget {
                                         child: ClipRRect(
                                           borderRadius:
                                               BorderRadius.circular(90),
-                                          child: (theOther.imageUrl?.isNotEmpty ?? false)
-                                          ? CachedNetworkImage(
-                                            fit: BoxFit.cover,
-                                            imageUrl: imageUrl(
-                                                    theOther.imageUrl!.first) ??
-                                                '',
-                                            useOldImageOnUrlChange: true,
-                                            placeholder: (context, url) =>
-                                                loadingImage(),
-                                            errorWidget:
-                                                (context, url, error) =>
-                                                    errorImage(),
-                                          )
-                                          : Icon(Icons.person, size: 30),
+                                          child: (theOther
+                                                      .imageUrl?.isNotEmpty ??
+                                                  false)
+                                              ? CachedNetworkImage(
+                                                  fit: BoxFit.cover,
+                                                  imageUrl: imageUrl(theOther
+                                                          .imageUrl!.first) ??
+                                                      '',
+                                                  useOldImageOnUrlChange: true,
+                                                  placeholder: (context, url) =>
+                                                      loadingImage(),
+                                                  errorWidget:
+                                                      (context, url, error) =>
+                                                          errorImage(),
+                                                )
+                                              : Icon(Icons.person, size: 30),
                                         ),
                                       ),
                                       Positioned(

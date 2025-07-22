@@ -10,6 +10,7 @@ import 'package:easy_localization/easy_localization.dart';
 
 class UserAbout extends StatefulWidget {
   final Map<String, dynamic> userData;
+
   UserAbout(this.userData);
 
   @override
@@ -69,10 +70,10 @@ class _UserAboutState extends State<UserAbout> {
                 child: Container(
                   child: TextFormField(
                     maxLines: null,
-                    keyboardType:
-                        TextInputType.multiline, // Allows multiline input
-                    textInputAction:
-                        TextInputAction.newline, // Add a new line with "Enter"
+                    keyboardType: TextInputType.multiline,
+                    // Allows multiline input
+                    textInputAction: TextInputAction.newline,
+                    // Add a new line with "Enter"
                     style: TextStyle(
                       fontSize: 14,
                     ),
@@ -113,9 +114,10 @@ class _UserAboutState extends State<UserAbout> {
                             Navigator.push(
                               context,
                               CupertinoPageRoute(
-                                  builder: (context) => SelectInterest(widget.userData)
-                                      // UserInterests(widget.userData)
-                              ),
+                                  builder: (context) =>
+                                      SelectInterest(widget.userData),
+                                  // UserInterests(widget.userData)
+                                  ),
                             );
                           }
                         : null, // Disable the button if the username is empty

@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 
 class University extends StatefulWidget {
   final Map<String, dynamic> userData;
+
   University(this.userData);
 
   @override

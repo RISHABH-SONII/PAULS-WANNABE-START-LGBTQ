@@ -80,23 +80,27 @@ class Matches extends StatelessWidget {
                       scrollDirection: Axis.horizontal,
                       itemCount: matches.length,
                       itemBuilder: (BuildContext context, int index) {
-
                         final people = matches[index].people;
 
                         // Skip if invalid
-                        if (people == null || people.length < 2) return const SizedBox();
+                        if (people == null || people.length < 2)
+                          return const SizedBox();
 
                         final secondPerson = people.firstWhere(
-                              (user) => user.id != currentUser.id,
-                          orElse: () => people[1], // fallback to first if logic fails
+                          (user) => user.id != currentUser.id,
+                          orElse: () =>
+                              people[1], // fallback to first if logic fails
                         );
-                        print('Second person in match $index: ${secondPerson.name} (${secondPerson.id})');
+                        print(
+                            'Second person in match $index: ${secondPerson.name} (${secondPerson.id})');
 
                         final imageUrlList = secondPerson.imageUrl;
                         final secondPersonNameList = secondPerson.name;
-                        final hasImage = imageUrlList != null && imageUrlList.isNotEmpty;
+                        final hasImage =
+                            imageUrlList != null && imageUrlList.isNotEmpty;
 
-                        print("___${hasImage ? imageUrl(imageUrlList[0]) : 'No image'}");
+                        print(
+                            "___${hasImage ? imageUrl(imageUrlList[0]) : 'No image'}");
 
                         return GestureDetector(
                           onTap: () => Navigator.push(
@@ -104,7 +108,7 @@ class Matches extends StatelessWidget {
                             CupertinoPageRoute(
                               builder: (_) => ChatPage(
                                 sender: currentUser,
-                                second: secondPerson,
+                                second: matches[index].people[1],
                                 room: matches[index],
                               ),
                             ),
@@ -117,15 +121,17 @@ class Matches extends StatelessWidget {
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(90),
                                   child: CachedNetworkImage(
-                                          imageUrl: hasImage ? imageUrl(imageUrlList[0]) ?? '' : '',
-                                          useOldImageOnUrlChange: true,
-                                          placeholder: (context, url) =>
-                                              CupertinoActivityIndicator(
-                                            radius: 15,
-                                          ),
-                                          errorWidget: (context, url, error) =>
-                                              Icon(Icons.error),
-                                        ),
+                                    imageUrl: hasImage
+                                        ? imageUrl(imageUrlList[0]) ?? ''
+                                        : '',
+                                    useOldImageOnUrlChange: true,
+                                    placeholder: (context, url) =>
+                                        CupertinoActivityIndicator(
+                                      radius: 15,
+                                    ),
+                                    errorWidget: (context, url, error) =>
+                                        Icon(Icons.error),
+                                  ),
                                 ),
                               ),
                               SizedBox(height: 6.0),

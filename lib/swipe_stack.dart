@@ -80,6 +80,7 @@ class SwipeStackState extends State<SwipeStack>
   bool _isLeft = false;
 
   int _animationType = 0;
+
   // 0 None, 1 move, 2 manuel, 3 rewind
 
   late BoxConstraints _baseContainerConstraints;

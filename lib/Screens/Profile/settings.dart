@@ -23,6 +23,7 @@ class Settings extends StatefulWidget {
   final User currentUser;
   final bool isPurchased;
   final Map items;
+
   Settings(this.currentUser, this.isPurchased, this.items);
 
   @override
@@ -35,6 +36,7 @@ class _SettingsState extends State<Settings> {
   late RangeValues ageRange;
   var _showMe;
   late int distance;
+
   // Ads _ads = new Ads();
   // late BannerAd _ad;
   final BannerAd myBanner = BannerAd(
@@ -46,6 +48,7 @@ class _SettingsState extends State<Settings> {
   late AdWidget adWidget;
 
   final AdSize adSize = AdSize(height: 300, width: 50);
+
   @override
   void dispose() {
     // _ads.disable(_ad);
@@ -86,11 +89,15 @@ class _SettingsState extends State<Settings> {
       });
     } catch (e) {}
     final user = User(
-      coordinates: editInfo.containsKey("coordinates") ? editInfo["coordinates"] : null,
+      coordinates:
+          editInfo.containsKey("coordinates") ? editInfo["coordinates"] : null,
       gender: editInfo.containsKey("gender") ? editInfo["gender"] : null,
-      showGender: editInfo.containsKey("showGender") ? editInfo["showGender"] : null,
-      ageRange: editInfo.containsKey("age_range") ? editInfo["age_range"] : null,
-      maxDistance: editInfo.containsKey("maxDistance") ? editInfo["maxDistance"] : null,
+      showGender:
+          editInfo.containsKey("showGender") ? editInfo["showGender"] : null,
+      ageRange:
+          editInfo.containsKey("age_range") ? editInfo["age_range"] : null,
+      maxDistance:
+          editInfo.containsKey("maxDistance") ? editInfo["maxDistance"] : null,
     );
 
     await editsettings(user.toJson()).then((value) async {
@@ -118,13 +125,18 @@ class _SettingsState extends State<Settings> {
 
     super.initState();
     myBanner.load();
-    freeR = widget.items['free_radius'] != null ? (widget.items['free_radius']) : 400;
-    paidR = widget.items['paid_radius'] != null ? (widget.items['paid_radius']) : 400;
+    freeR = widget.items['free_radius'] != null
+        ? (widget.items['free_radius'])
+        : 400;
+    paidR = widget.items['paid_radius'] != null
+        ? (widget.items['paid_radius'])
+        : 400;
     setState(() {
       if (!widget.isPurchased && widget.currentUser.maxDistance! > freeR) {
         widget.currentUser.maxDistance = freeR.round();
         editInfo.addAll({'maxDistance': freeR.round()});
-      } else if (widget.isPurchased && widget.currentUser.maxDistance! >= paidR) {
+      } else if (widget.isPurchased &&
+          widget.currentUser.maxDistance! >= paidR) {
         widget.currentUser.maxDistance = paidR.round();
         editInfo.addAll({'maxDistance': paidR.round()});
       }
@@ -207,7 +219,8 @@ class _SettingsState extends State<Settings> {
                       children: [
                         Text(
                           "Current location : ".tr().toString(),
-                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                              fontSize: 18, fontWeight: FontWeight.bold),
                         ),
                         10.width,
                         Expanded(
@@ -296,7 +309,9 @@ class _SettingsState extends State<Settings> {
                 ),
               ),
               Text(
-                "Change your location to see members in other city".tr().toString(),
+                "Change your location to see members in other city"
+                    .tr()
+                    .toString(),
                 style: TextStyle(color: Colors.black54),
               ).paddingOnly(left: 22),
               10.height,
@@ -307,7 +322,9 @@ class _SettingsState extends State<Settings> {
                   title: Text(
                     "Maximum distance".tr().toString(),
                     style: TextStyle(
-                        fontSize: 18, color: blackColor, fontWeight: FontWeight.w500),
+                        fontSize: 18,
+                        color: blackColor,
+                        fontWeight: FontWeight.w500),
                   ).paddingOnly(top: 18),
                   trailing: Text(
                     "$distance Km.",
@@ -333,7 +350,9 @@ class _SettingsState extends State<Settings> {
                   title: Text(
                     "Age range".tr().toString(),
                     style: TextStyle(
-                        fontSize: 18, color: blackColor, fontWeight: FontWeight.w500),
+                        fontSize: 18,
+                        color: blackColor,
+                        fontWeight: FontWeight.w500),
                   ).paddingOnly(top: 18),
                   trailing: Text(
                     "${ageRange.start.round()}-${ageRange.end.round()}",
@@ -346,8 +365,8 @@ class _SettingsState extends State<Settings> {
                       max: 100.0,
                       divisions: 25,
                       activeColor: blackColor,
-                      labels: RangeLabels(
-                          '${ageRange.start.round()}', '${ageRange.end.round()}'),
+                      labels: RangeLabels('${ageRange.start.round()}',
+                          '${ageRange.end.round()}'),
                       onChanged: (val) {
                         editInfo.addAll({
                           'age_range': {
@@ -423,20 +442,23 @@ class _SettingsState extends State<Settings> {
                                   Padding(
                                     padding: EdgeInsets.all(8.0),
                                     child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
                                       children: [
                                         TextButton(
                                           child: Text(
                                             "English".tr().toString(),
-                                            style: TextStyle(color: Colors.pink),
+                                            style:
+                                                TextStyle(color: Colors.pink),
                                           ),
                                           onPressed: () async {
                                             showDialog(
                                               context: context,
                                               builder: (BuildContext context) {
                                                 return AlertDialog(
-                                                  title: Text(
-                                                      "Change Language".tr().toString()),
+                                                  title: Text("Change Language"
+                                                      .tr()
+                                                      .toString()),
                                                   content: Text(
                                                       'Do you want to change the language to English?'
                                                           .tr()
@@ -446,20 +468,25 @@ class _SettingsState extends State<Settings> {
                                                       onPressed: () =>
                                                           Navigator.of(context)
                                                               .pop(false),
-                                                      child: Text('No'.tr().toString()),
+                                                      child: Text(
+                                                          'No'.tr().toString()),
                                                     ),
                                                     TextButton(
                                                       onPressed: () {
-                                                        EasyLocalization.of(context)!
-                                                            .setLocale(
-                                                                Locale('en', 'US'));
+                                                        EasyLocalization.of(
+                                                                context)!
+                                                            .setLocale(Locale(
+                                                                'en', 'US'));
                                                         Navigator.push(
                                                             context,
                                                             MaterialPageRoute(
                                                                 builder: (context) =>
-                                                                    Tabbar(null, false)));
+                                                                    Tabbar(null,
+                                                                        false)));
                                                       },
-                                                      child: Text('Yes'.tr().toString()),
+                                                      child: Text('Yes'
+                                                          .tr()
+                                                          .toString()),
                                                     ),
                                                   ],
                                                 );
@@ -470,15 +497,17 @@ class _SettingsState extends State<Settings> {
                                         TextButton(
                                           child: Text(
                                             "Spanish".tr().toString(),
-                                            style: TextStyle(color: Colors.pink),
+                                            style:
+                                                TextStyle(color: Colors.pink),
                                           ),
                                           onPressed: () async {
                                             showDialog(
                                               context: context,
                                               builder: (BuildContext context) {
                                                 return AlertDialog(
-                                                  title: Text(
-                                                      "Change Language".tr().toString()),
+                                                  title: Text("Change Language"
+                                                      .tr()
+                                                      .toString()),
                                                   content: Text(
                                                       'Do you want to change the language to Spanish?'
                                                           .tr()
@@ -488,21 +517,26 @@ class _SettingsState extends State<Settings> {
                                                       onPressed: () =>
                                                           Navigator.of(context)
                                                               .pop(false),
-                                                      child: Text('No'.tr().toString()),
+                                                      child: Text(
+                                                          'No'.tr().toString()),
                                                     ),
                                                     TextButton(
                                                       onPressed: () {
-                                                        EasyLocalization.of(context)!
-                                                            .setLocale(
-                                                                Locale('es', 'ES'));
+                                                        EasyLocalization.of(
+                                                                context)!
+                                                            .setLocale(Locale(
+                                                                'es', 'ES'));
                                                         Navigator.push(
                                                             context,
                                                             MaterialPageRoute(
                                                                 builder: (context) =>
-                                                                    Tabbar(null, false)));
+                                                                    Tabbar(null,
+                                                                        false)));
                                                         //                _ads.disable(_ad);
                                                       },
-                                                      child: Text('Yes'.tr().toString()),
+                                                      child: Text('Yes'
+                                                          .tr()
+                                                          .toString()),
                                                     ),
                                                   ],
                                                 );
@@ -538,7 +572,8 @@ class _SettingsState extends State<Settings> {
                     ),
                     onTap: () {
                       Share.share(
-                          'check out my website https://thenastycollectorsnastycollection.com', //Replace with your dynamic link and msg for invite users
+                          'check out my website https://thenastycollectorsnastycollection.com',
+                          //Replace with your dynamic link and msg for invite users
                           subject: 'Look what I made!'.tr().toString());
                     },
                   ),
@@ -600,7 +635,9 @@ class _SettingsState extends State<Settings> {
                         Text(
                           "Delete Account".tr().toString(),
                           style: TextStyle(
-                              color: redColor, fontSize: 15, fontWeight: FontWeight.w500),
+                              color: redColor,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500),
                         ),
                       ],
                     ),
@@ -612,10 +649,13 @@ class _SettingsState extends State<Settings> {
                             return AlertDialog(
                               title: Text('Delete Account'.tr().toString()),
                               content: Text(
-                                  'Do you want to delete your account?'.tr().toString()),
+                                  'Do you want to delete your account?'
+                                      .tr()
+                                      .toString()),
                               actions: <Widget>[
                                 TextButton(
-                                  onPressed: () => Navigator.of(context).pop(false),
+                                  onPressed: () =>
+                                      Navigator.of(context).pop(false),
                                   child: Text('No'.tr().toString()),
                                 ),
                                 TextButton(
@@ -719,8 +759,8 @@ class _SettingsState extends State<Settings> {
                 ),
                 ElevatedButton(
                   style: ButtonStyle(
-                    backgroundColor:
-                        MaterialStateProperty.all(Colors.white), // Set background color
+                    backgroundColor: MaterialStateProperty.all(
+                        Colors.white), // Set background color
                   ),
                   child: Text(
                     "Confirm".tr().toString(),
@@ -734,7 +774,8 @@ class _SettingsState extends State<Settings> {
                         builder: (_) {
                           Future.delayed(Duration(seconds: 3), () {
                             setState(() {
-                              widget.currentUser.address = _address['PlaceName'];
+                              widget.currentUser.address =
+                                  _address['PlaceName'];
                             });
                             simulateScreenTap();
                           });
