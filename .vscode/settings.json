@@ -6,5 +6,5 @@
     "**/.factorypath": true
   },
   "java.configuration.updateBuildConfiguration": "interactive",
-  "dart.flutterSdkPath": ".fvm/versions/3.24.0"
+  "dart.flutterSdkPath": "/Users/developer/fvm/versions/3.24.0"
 }

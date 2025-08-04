@@ -61,12 +61,12 @@ class SuperSecretFunPage extends StatelessWidget {
       "url": "https://thenastycollectorsnastycollection.com/the-dressing-room/"
     },
     {
-      'text': 'Tales Of The Shitty',
+      'text': 'Tales Of The Sh*tty',
       'emoji': '📚',
       "url": "https://www.youtube.com/@talesoftheshitty"
     },
     {
-      'text': 'Tales Of The Shitty Merch',
+      'text': 'Tales Of The Sh*tty Merch',
       'emoji': '🛍️',
       "url":
           "https://www.redbubble.com/people/this-is-a-copy/shop?artistUserName=this-is-a-copy&asc=u&collections=3435183&iaCode=u-decor"

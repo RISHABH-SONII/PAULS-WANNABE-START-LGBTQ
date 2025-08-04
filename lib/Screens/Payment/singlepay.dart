@@ -5,7 +5,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_paypal_checkout/flutter_paypal_checkout.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
@@ -141,36 +140,6 @@ class _SinglePaymentState extends State<SinglePayment> {
           transaction: transaction, // if you need this later
         ),
       ));
-
-      // Navigator.of(context).push(MaterialPageRoute(
-      //   builder: (BuildContext context) => PaypalCheckout(
-      //     sandboxMode: true,
-      //     clientId:
-      //         "ATgQIC48zU9YSw8bkbo_dQ6FgoZilRg7xDK0eJFXofwUF0sFAUjCkbTWaZkYM7gD2bALBY0gUfnho9Za",
-      //     secretKey:
-      //         "EE14nX17oICVyUgn0nsIjJB2bB9BkUzmExVWivgNPjdcKjF5Uk0fEbCFcdjRnglvgyOv6-cd7d4SqGo6",
-      //     returnURL: "com.porn.star.wannabe://paypal/return",
-      //     cancelURL: "com.porn.star.wannabe://paypal/return",
-      //     transactions: [transaction],
-      //     note: "PAYMENT_NOTE",
-      //     onSuccess: (Map params) async {
-      //       ScaffoldMessenger.of(context)
-      //           .showSnackBar(SnackBar(content: Text(params.toString())));
-      //       print("onSuccess: $params");
-      //     },
-      //     onError: (error) {
-      //       print("onError: $error");
-      //       ScaffoldMessenger.of(context )
-      //           .showSnackBar(SnackBar(content: Text(error.toString())));
-      //       Navigator.pop(context);
-      //     },
-      //     onCancel: () {
-      //       print('cancelled:');
-      //       ScaffoldMessenger.of(context)
-      //           .showSnackBar(SnackBar(content: Text("cancelled")));
-      //     },
-      //   ),
-      // ));
     }
 
     return Scaffold(

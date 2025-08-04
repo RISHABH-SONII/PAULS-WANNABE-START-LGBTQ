@@ -214,7 +214,7 @@ class _WelcomeState extends State<Welcome> {
                           color: white),
                     ),
                     subtitle: Text(
-                      "All purchases, tips, and private album unlocks are handled securely via PayPal or Google Play Store.\nAll sales are final. If you got blocked after paying—well, that’s on you."
+                      "All purchases, tips, and private album unlocks are handled securely via paymentWall.\nAll sales are final. If you got blocked after paying—well, that’s on you."
                           .tr()
                           .toString(),
                       style: TextStyle(
@@ -303,7 +303,7 @@ class _WelcomeState extends State<Welcome> {
                                 style: TextStyle(color: white, fontSize: 17)),
                           )),
                           TextSpan(
-                            text: "Email:",
+                            text: "Email: ",
                             style: TextStyle(color: white, fontSize: 17),
                           ),
                           TextSpan(
@@ -320,6 +320,29 @@ class _WelcomeState extends State<Welcome> {
                               },
                             text: "Pornstarwannabedating@gmail.com",
                             style: TextStyle(
+                                color: deepSkyBlue,
+                                fontSize: 17,
+                                overflow: TextOverflow.clip),
+                          ),
+                          TextSpan(
+                            text: "\n\nPrivacy-policy: ",
+                            style: TextStyle(color: white, fontSize: 17),
+                          ),
+                          TextSpan(
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () async {
+                                final Uri email = Uri.parse(
+                                    "https://sites.google.com/view/prawn-star-wannabe/home");
+                                if (await canLaunchUrl(email)) {
+                                  await launchUrl(email,
+                                      mode: LaunchMode.externalApplication);
+                                } else {
+                                  print("Could not launch privacy-policy");
+                                }
+                              },
+                            text: "Click-here",
+                            style: TextStyle(
+                              decoration: TextDecoration.underline,
                                 color: deepSkyBlue,
                                 fontSize: 17,
                                 overflow: TextOverflow.clip),
