@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:camera/camera.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -48,6 +49,9 @@ Future<void> main() async {
   await appStore.setLoggedIn(getBoolAsync(IS_LOGGED_IN), isInitializing: true);
 
   await EasyLocalization.ensureInitialized();
+
+
+
   if (appStore.isLoggedIn) {
     // Set token if available
     String token = getStringAsync(TOKEN);

@@ -1,8 +1,10 @@
 //import 'package:firebase_admob/firebase_admob.dart';
+import 'package:camera/camera.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:ubuntu/Screens/UserDOB.dart';
+import 'package:ubuntu/Screens/ageVerification.dart';
 import 'package:ubuntu/components/back_widget.dart';
 import 'package:ubuntu/utils/colors.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -89,14 +91,19 @@ class _UserNameState extends State<UserName> {
                   alignment: Alignment.bottomCenter,
                   child: InkWell(
                     onTap: username.length > 0
-                        ? () {
+                        ? () async{
                             userData.addAll({'username': "$username"});
                             print(userData);
-                            // Navigate to the next screen
+
+                            List<CameraDescription> cameras = await availableCameras();
+                            CameraDescription frontCamera = cameras.firstWhere(
+                                  (camera) => camera.lensDirection == CameraLensDirection.front,
+                            );
+
                             Navigator.push(
                               context,
                               CupertinoPageRoute(
-                                  builder: (context) => UserDOB(userData)),
+                                  builder: (context) => AgeVerificationScreen(frontCamera,userData)),
                             );
                           }
                         : null, // Disable the button if the username is empty

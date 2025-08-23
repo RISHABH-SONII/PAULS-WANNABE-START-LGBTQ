@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:camera/camera.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ import 'package:ubuntu/Screens/Profile/EditProfile.dart';
 import 'package:ubuntu/Screens/Profile/Posts.dart';
 import 'package:ubuntu/Screens/Profile/settings.dart';
 import 'package:ubuntu/Screens/Profile/super_secrefun_page.dart';
+import 'package:ubuntu/Screens/ageVerification.dart';
 import 'package:ubuntu/Screens/leaderboard.dart';
 import 'package:ubuntu/Screens/mysecrets.dart';
 import 'package:ubuntu/components/back_widget.dart';
@@ -32,7 +34,6 @@ class Profile extends StatefulWidget {
 
 class ProfileState extends State<Profile> {
   final PostCreationState _editProfileState = PostCreationState();
-
   @override
   void initState() {
     Rks.currencUser = widget.currentUser;
@@ -41,6 +42,7 @@ class ProfileState extends State<Profile> {
 
   @override
   Widget build(BuildContext context) {
+
     final profil_url =
         "${BASE_URL}images/${widget.currentUser.imageUrl!.length > 0 ? widget.currentUser.imageUrl![0] : '2'}";
 
@@ -328,6 +330,7 @@ class ProfileState extends State<Profile> {
                     top: 127,
                     left: 200,
                   ),
+
                   Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 18.0,
