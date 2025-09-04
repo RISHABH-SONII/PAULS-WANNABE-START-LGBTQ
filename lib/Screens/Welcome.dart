@@ -310,7 +310,7 @@ class _WelcomeState extends State<Welcome> {
                             recognizer: TapGestureRecognizer()
                               ..onTap = () async {
                                 final Uri email = Uri.parse(
-                                    "mailto:pornstarwannabedating@gmail.com");
+                                    "mailto:helpline@prawnstarwannabe.com");
                                 if (await canLaunchUrl(email)) {
                                   await launchUrl(email,
                                       mode: LaunchMode.externalApplication);
@@ -318,7 +318,7 @@ class _WelcomeState extends State<Welcome> {
                                   print("Could not launch email app");
                                 }
                               },
-                            text: "Pornstarwannabedating@gmail.com",
+                            text: "helpline@prawnstarwannabe.com",
                             style: TextStyle(
                                 color: deepSkyBlue,
                                 fontSize: 17,
