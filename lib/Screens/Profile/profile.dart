@@ -18,6 +18,7 @@ import 'package:ubuntu/models/user_model.dart';
 import 'package:ubuntu/utils/colors.dart';
 import 'package:ubuntu/utils/common.dart';
 import 'package:ubuntu/utils/configs.dart';
+import 'package:ubuntu/utils/low_score_dialogue.dart';
 import 'package:ubuntu/utils/model_keys.dart';
 import 'package:ubuntu/utils/string_extensions.dart';
 
@@ -312,7 +313,6 @@ class ProfileState extends State<Profile> {
                               .iconImage2(size: 30, color: black),
                           onPressed: () async {
                             // commonLaunchUrl(DOMAIN_URL);
-
                             Navigator.push(context,
                                 CupertinoPageRoute(builder: (context) => MyWallet()));
                           },

@@ -28,6 +28,7 @@ const ONESIGNAL_CHANNEL_DESCRIPTION = "Roar Beauty channel";
 
 const TERMS_CONDITION_URL =
     'https://thenastycollectorsnastycollection.com/next-gen-dates-app/';
+const UPDATED_PRIVACY_POLICY_URL = "https://thenastycollectorsnastycollection.com/next-gen-dates-policies/";
 const PRIVACY_POLICY_URL =
     'https://thenastycollectorsnastycollection.com/next-gen-dates-app/';
 const HELP_SUPPORT_URL = 'https://iqonic.desky.support/';

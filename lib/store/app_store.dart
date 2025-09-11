@@ -9,6 +9,7 @@ part 'app_store.g.dart';
 class AppStore = _AppStore with _$AppStore;
 
 abstract class _AppStore with Store {
+
   @observable
   bool isLoggedIn = false;
 
@@ -157,6 +158,9 @@ abstract class _AppStore with Store {
 
   @observable
   int? lastOnline;
+
+  @observable
+  String? totalScore;
 
   @action
   Future<void> setUseMaterialYouTheme(bool val,
@@ -457,5 +461,11 @@ abstract class _AppStore with Store {
       appButtonBackgroundColorGlobal = Colors.white;
       shadowColorGlobal = Colors.black12;
     }
+  }
+
+  @action
+  Future<void> setTotalScore(String? val) async {
+    totalScore = val;
+    await setValue(TOTAL_SCORE, val);
   }
 }

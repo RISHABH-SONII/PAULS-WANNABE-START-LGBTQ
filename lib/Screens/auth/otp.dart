@@ -185,12 +185,12 @@ class _OTPState extends State<OTP> {
               !widget.updateNumber
                   ? ListTile(
                       title: Text(
-                        "Ready to slay?".tr().toString(),
+                        "Almost there".tr().toString(),
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 27, fontWeight: FontWeight.bold),
                       ),
                       subtitle: Text(
-                        "Verify your phone or email and step into the spotlight! 💃📱📧"
+                        "Verify your email and step into the spotlight! 💃📱📧"
                             .tr()
                             .toString(),
                         textAlign: TextAlign.center,
@@ -204,7 +204,7 @@ class _OTPState extends State<OTP> {
                         style: TextStyle(fontSize: 27, fontWeight: FontWeight.bold),
                       ),
                       subtitle: Text(
-                        "Verify your phone or email and step into the spotlight! 💃📱📧"
+                        "Verify your email and step into the spotlight! 💃📱📧"
                             .tr()
                             .toString(),
                         textAlign: TextAlign.center,
@@ -374,19 +374,20 @@ class _OTPState extends State<OTP> {
                               },
                             )),
               if (!enterOtp && !widget.updateNumber)
-                TextButton(
-                  child: Text(
-                    "use my ${method == "email" ? "phone" : "email"}".tr().toString(),
-                    style: TextStyle(color: primaryColor),
-                  ),
-                  onPressed: () {
-                    phoneNumController.text = "";
-                    cont = false;
-                    setState(() {
-                      method = method == "email" ? "phone" : "email";
-                    });
-                  },
-                ),
+                SizedBox(height: 40),
+                // TextButton(
+                //   child: Text(
+                //     "use my ${method == "email" ? "phone" : "email"}".tr().toString(),
+                //     style: TextStyle(color: primaryColor),
+                //   ),
+                //   onPressed: () {
+                //     phoneNumController.text = "";
+                //     cont = false;
+                //     setState(() {
+                //       method = method == "email" ? "phone" : "email";
+                //     });
+                //   },
+                // ),
               if (!enterOtp)
                 appStore.isLoading
                     ? SpinKitChasingDots(

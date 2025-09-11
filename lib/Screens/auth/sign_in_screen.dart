@@ -122,7 +122,7 @@ class _SignInScreenState extends State<SignInScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Welcome to p0rn st@r wannabe...".tr().toString(),
+                "Welcome to Pr@wn St@r W@nn@be...".tr().toString(),
                 style: boldTextStyle(
                   size: 18,
                   color: white,
@@ -279,7 +279,7 @@ class _SignInScreenState extends State<SignInScreen> {
               style: secondaryTextStyle(color: primaryColor, size: 11),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
-                  commonLaunchUrl(PRIVACY_POLICY_URL,
+                  commonLaunchUrl(UPDATED_PRIVACY_POLICY_URL,
                       launchMode: LaunchMode.externalApplication);
                 },
             ),

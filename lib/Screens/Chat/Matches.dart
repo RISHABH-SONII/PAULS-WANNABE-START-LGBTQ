@@ -31,7 +31,7 @@ class Matches extends StatelessWidget {
       return Column(
         children: <Widget>[
           Row(
-            mainAxisAlignment: MainAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
               Row(
                 children: [
@@ -63,7 +63,7 @@ class Matches extends StatelessWidget {
                     ).paddingOnly(left: 6),
                 ],
               ),
-              SizedBox(width: 220),
+              // SizedBox(width: 160),
               GestureDetector(
                 child: Icon(
                   Icons.more_horiz,

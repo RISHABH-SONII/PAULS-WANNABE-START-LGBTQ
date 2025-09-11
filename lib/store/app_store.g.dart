@@ -797,6 +797,22 @@ mixin _$AppStore on _AppStore, Store {
     });
   }
 
+  late final _$totalScoreAtom =
+      Atom(name: '_AppStore.totalScore', context: context);
+
+  @override
+  String? get totalScore {
+    _$totalScoreAtom.reportRead();
+    return super.totalScore;
+  }
+
+  @override
+  set totalScore(String? value) {
+    _$totalScoreAtom.reportWrite(value, super.totalScore, () {
+      super.totalScore = value;
+    });
+  }
+
   late final _$setUseMaterialYouThemeAsyncAction =
       AsyncAction('_AppStore.setUseMaterialYouTheme', context: context);
 
@@ -1176,6 +1192,14 @@ mixin _$AppStore on _AppStore, Store {
     return _$setDarkModeAsyncAction.run(() => super.setDarkMode(val));
   }
 
+  late final _$setTotalScoreAsyncAction =
+      AsyncAction('_AppStore.setTotalScore', context: context);
+
+  @override
+  Future<void> setTotalScore(String? val) {
+    return _$setTotalScoreAsyncAction.run(() => super.setTotalScore(val));
+  }
+
   late final _$_AppStoreActionController =
       ActionController(name: '_AppStore', context: context);
 
@@ -1264,7 +1288,8 @@ favorites: ${favorites},
 images: ${images},
 privates: ${privates},
 imageUrl: ${imageUrl},
-lastOnline: ${lastOnline}
+lastOnline: ${lastOnline},
+totalScore: ${totalScore}
     ''';
   }
 }

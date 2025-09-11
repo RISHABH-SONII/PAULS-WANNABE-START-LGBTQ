@@ -17,10 +17,10 @@ class SuperSecretFunPage extends StatelessWidget {
           "https://www.redbubble.com/people/this-is-a-copy/shop?artistUserName=this-is-a-copy&asc=u&collections=861187&iaCode=w-dresses"
     },
     {
-      'text': 'Lilibet\'s Wardrobe',
-      'emoji': '👗',
+      'text': 'Expensive Stuff For Him',
+      'emoji': '⌚',
       "url":
-          "https://www.redbubble.com/people/this-is-genuine/shop?artistUserName=this-is-genuine&asc=u&collections=2743558&iaCode=w-dresses"
+      "https://www.redbubble.com/people/this-is-genuine/shop?artistUserName=this-is-genuine&asc=u&collections=860814&iaCode=u-tees"
     },
     {
       'text': 'Expensive Stuff For Her',
@@ -29,10 +29,10 @@ class SuperSecretFunPage extends StatelessWidget {
           "https://www.redbubble.com/people/this-is-genuine/shop?artistUserName=this-is-genuine&asc=u&collections=860814&iaCode=w-dresses&sortOrder=top%20selling"
     },
     {
-      'text': 'Expensive Stuff For Him',
-      'emoji': '⌚',
+      'text': 'Lilibet\'s Wardrobe',
+      'emoji': '👗',
       "url":
-          "https://www.redbubble.com/people/this-is-genuine/shop?artistUserName=this-is-genuine&asc=u&collections=860814&iaCode=u-tees"
+      "https://www.redbubble.com/people/this-is-genuine/shop?artistUserName=this-is-genuine&asc=u&collections=2743558&iaCode=w-dresses"
     },
     {
       'text': 'ROAR Merch',
