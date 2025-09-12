@@ -263,6 +263,8 @@ Future<void> saveUserData(User data, {String? token}) async {
   // Add this line to save totalScore
   await appStore.setTotalScore(data.totalScore.validate());
 
+  await appStore.setIsDocumentVerified(data.isDocumentVerified.validate());
+
   // Coordinates
   if (data.coordinates != null) {
     final rawCoordinates = data.coordinates as Map<dynamic, dynamic>;

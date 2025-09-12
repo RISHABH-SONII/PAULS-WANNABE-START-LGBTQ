@@ -229,7 +229,7 @@ class _SinglePaymentState extends State<SinglePayment> {
                   ),
                   InkWell(
                     onTap: () {
-                      _showCurrencyDialog(context,"11" ,"10.0", "EUR");
+                      _showCurrencyDialog(context,"10" ,"10.0", "EUR");
                     },
                     child: Container(
                       alignment: Alignment.center,
@@ -240,7 +240,7 @@ class _SinglePaymentState extends State<SinglePayment> {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
-                        'Buy 11 token £10',
+                        'Buy 10 token £10',
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
@@ -254,7 +254,7 @@ class _SinglePaymentState extends State<SinglePayment> {
                   ),
                   InkWell(
                     onTap: () {
-                      _showCurrencyDialog(context,"25" ,"20.0", "EUR");
+                      _showCurrencyDialog(context,"20" ,"20.0", "EUR");
                     },
                     child: Container(
                       alignment: Alignment.center,
@@ -265,7 +265,7 @@ class _SinglePaymentState extends State<SinglePayment> {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
-                        '25 token £20',
+                        '20 token £20',
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,

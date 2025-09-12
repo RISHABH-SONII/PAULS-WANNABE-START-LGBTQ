@@ -162,6 +162,9 @@ abstract class _AppStore with Store {
   @observable
   String? totalScore;
 
+  @observable
+  bool? isDocumentVerified;
+
   @action
   Future<void> setUseMaterialYouTheme(bool val,
       {bool isInitializing = false}) async {
@@ -468,4 +471,11 @@ abstract class _AppStore with Store {
     totalScore = val;
     await setValue(TOTAL_SCORE, val);
   }
+
+  @action
+  Future<void> setIsDocumentVerified(bool? val) async {
+    isDocumentVerified = val;
+    await setValue(IS_DOCUMENT_VERIFIED, val);
+  }
 }
+

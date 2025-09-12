@@ -67,6 +67,7 @@ const LAST_ONLINE = 'LAST_ONLINE';
 //endregion
 //region SHARED PREFERENCES KEYS
 // In constants.dart
+const IS_DOCUMENT_VERIFIED = 'IS_DOCUMENT_VERIFIED';
 const TOTAL_SCORE = 'TOTAL_SCORE';
 const IS_FIRST_TIME = 'IsFirstTime';
 const IS_LOGGED_IN = 'IS_LOGGED_IN';

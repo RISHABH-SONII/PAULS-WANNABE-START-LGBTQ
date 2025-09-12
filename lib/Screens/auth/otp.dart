@@ -46,8 +46,10 @@ class _OTPState extends State<OTP> {
   void initState() {
     super.initState();
     method = widget.updateNumber ? "phone" : "email";
-    phoneNumController.text =
-        (method == 'email' ? widget.userData.email : widget.userData.phoneNumber) ?? "";
+    phoneNumController.text = (method == 'email'
+            ? widget.userData.email
+            : widget.userData.phoneNumber) ??
+        "";
 
     Rks.toastcolor = {"b": primaryColor, "c": whiteColor};
   }
@@ -70,7 +72,11 @@ class _OTPState extends State<OTP> {
       phoneNumber = countryCode + phoneNumber.toString();
     } else {}
     thething = phoneNumber;
-    var request = {"thething": phoneNumber, "method": method, "id": widget.userData.id};
+    var request = {
+      "thething": phoneNumber,
+      "method": method,
+      "id": widget.userData.id
+    };
 
     await verifyCredential(request).then((res) async {
       if (res.data["result"] == "sent") {
@@ -117,11 +123,14 @@ class _OTPState extends State<OTP> {
         barrierDismissible: true,
         context: context,
         builder: (_) {
-          Future.delayed(Duration(seconds: 2), () async {
-            Navigator.pop(context);
-            Navigator.pushReplacement(
-                context, MaterialPageRoute(builder: (context) => Welcome()));
-          });
+          Future.delayed(
+            Duration(seconds: 2),
+            () async {
+              Navigator.pop(context);
+              Navigator.pushReplacement(
+                  context, MaterialPageRoute(builder: (context) => Welcome()));
+            },
+          );
 
           return Center(
               child: Container(
@@ -134,7 +143,8 @@ class _OTPState extends State<OTP> {
                   child: Column(
                     children: <Widget>[
                       16.height,
-                      "asset/icons/ic_ok.png".iconImage2(size: 30, color: primaryColor),
+                      "asset/icons/ic_ok.png"
+                          .iconImage2(size: 30, color: primaryColor),
                       Text(
                         "verification\n Successfully".tr().toString(),
                         textAlign: TextAlign.center,
@@ -187,28 +197,32 @@ class _OTPState extends State<OTP> {
                       title: Text(
                         "Almost there".tr().toString(),
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 27, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                            fontSize: 27, fontWeight: FontWeight.bold),
                       ),
                       subtitle: Text(
                         "Verify your email and step into the spotlight! 💃📱📧"
                             .tr()
                             .toString(),
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 15, fontWeight: FontWeight.w400),
+                        style: TextStyle(
+                            fontSize: 15, fontWeight: FontWeight.w400),
                       ),
                     )
                   : ListTile(
                       title: Text(
                         "Modify your Phone number".tr().toString(),
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 27, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                            fontSize: 27, fontWeight: FontWeight.bold),
                       ),
                       subtitle: Text(
                         "Verify your email and step into the spotlight! 💃📱📧"
                             .tr()
                             .toString(),
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 15, fontWeight: FontWeight.w400),
+                        style: TextStyle(
+                            fontSize: 15, fontWeight: FontWeight.w400),
                       ),
                     ),
               Padding(
@@ -220,20 +234,24 @@ class _OTPState extends State<OTP> {
                           children: <Widget>[
                             RichText(
                               text: TextSpan(
-                                  text: "Enter the code sent to ".tr().toString(),
+                                  text:
+                                      "Enter the code sent to ".tr().toString(),
                                   children: [
                                     TextSpan(
                                         text: thething,
                                         style: TextStyle(
                                             fontStyle: FontStyle.italic,
-                                            textBaseline: TextBaseline.alphabetic,
+                                            textBaseline:
+                                                TextBaseline.alphabetic,
                                             fontSize: 15)),
                                   ],
-                                  style: TextStyle(color: Colors.black54, fontSize: 15)),
+                                  style: TextStyle(
+                                      color: Colors.black54, fontSize: 15)),
                               textAlign: TextAlign.center,
                             ),
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 50),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 50),
                               child: PinCodeTextField(
                                 keyboardType: TextInputType.number,
                                 length: 6,
@@ -259,8 +277,11 @@ class _OTPState extends State<OTP> {
                             RichText(
                               textAlign: TextAlign.center,
                               text: TextSpan(
-                                  text: "Didn't receive the code? ".tr().toString(),
-                                  style: TextStyle(color: Colors.black54, fontSize: 15),
+                                  text: "Didn't receive the code? "
+                                      .tr()
+                                      .toString(),
+                                  style: TextStyle(
+                                      color: Colors.black54, fontSize: 15),
                                   children: [
                                     TextSpan(
                                       text: _isButtonEnabled
@@ -314,20 +335,27 @@ class _OTPState extends State<OTP> {
                                         child: Container(
                                             decoration: BoxDecoration(
                                                 shape: BoxShape.rectangle,
-                                                borderRadius: BorderRadius.circular(25),
+                                                borderRadius:
+                                                    BorderRadius.circular(25),
                                                 gradient: LinearGradient(
                                                     begin: Alignment.topRight,
                                                     end: Alignment.bottomLeft,
                                                     colors: [
-                                                      primaryColor.withOpacity(.5),
-                                                      primaryColor.withOpacity(.8),
+                                                      primaryColor
+                                                          .withOpacity(.5),
+                                                      primaryColor
+                                                          .withOpacity(.8),
                                                       primaryColor,
                                                       primaryColor
                                                     ])),
-                                            height:
-                                                MediaQuery.of(context).size.height * .065,
-                                            width:
-                                                MediaQuery.of(context).size.width * .75,
+                                            height: MediaQuery.of(context)
+                                                    .size
+                                                    .height *
+                                                .065,
+                                            width: MediaQuery.of(context)
+                                                    .size
+                                                    .width *
+                                                .75,
                                             child: Center(
                                                 child: Text(
                                               "VERIFY".tr().toString(),
@@ -373,21 +401,20 @@ class _OTPState extends State<OTP> {
                                 });
                               },
                             )),
-              if (!enterOtp && !widget.updateNumber)
-                SizedBox(height: 40),
-                // TextButton(
-                //   child: Text(
-                //     "use my ${method == "email" ? "phone" : "email"}".tr().toString(),
-                //     style: TextStyle(color: primaryColor),
-                //   ),
-                //   onPressed: () {
-                //     phoneNumController.text = "";
-                //     cont = false;
-                //     setState(() {
-                //       method = method == "email" ? "phone" : "email";
-                //     });
-                //   },
-                // ),
+              if (!enterOtp && !widget.updateNumber) SizedBox(height: 40),
+              // TextButton(
+              //   child: Text(
+              //     "use my ${method == "email" ? "phone" : "email"}".tr().toString(),
+              //     style: TextStyle(color: primaryColor),
+              //   ),
+              //   onPressed: () {
+              //     phoneNumController.text = "";
+              //     cont = false;
+              //     setState(() {
+              //       method = method == "email" ? "phone" : "email";
+              //     });
+              //   },
+              // ),
               if (!enterOtp)
                 appStore.isLoading
                     ? SpinKitChasingDots(

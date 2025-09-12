@@ -247,17 +247,6 @@ class _UserNameState extends State<UserName> {
                         ? () async{
                       userData.addAll({'username': "$username"});
                       print(userData);
-
-                      List<CameraDescription> cameras = await availableCameras();
-                      CameraDescription frontCamera = cameras.firstWhere(
-                            (camera) => camera.lensDirection == CameraLensDirection.front,
-                      );
-
-                      // Navigator.push(
-                      //   context,
-                      //   CupertinoPageRoute(
-                      //       builder: (context) => AgeVerificationScreen(frontCamera,userData)),
-                      // );
                       Navigator.push(
                         context,
                         CupertinoPageRoute(

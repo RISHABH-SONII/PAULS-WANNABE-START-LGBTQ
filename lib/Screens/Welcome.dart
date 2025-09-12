@@ -431,6 +431,7 @@
 //   }
 // }
 
+import 'package:camera/camera.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
@@ -438,6 +439,7 @@ import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:ubuntu/Screens/Tab.dart';
 import 'package:ubuntu/Screens/UserName.dart';
+import 'package:ubuntu/Screens/ageVerification.dart';
 import 'package:ubuntu/Screens/components/bulletPointMaker.dart';
 import 'package:ubuntu/Screens/components/custom_divider.dart';
 import 'package:ubuntu/main.dart';
@@ -468,7 +470,7 @@ class _WelcomeState extends State<Welcome> {
               children: <Widget>[
                 ListTile(
                   contentPadding:
-                  EdgeInsets.only(bottom: 8, left: 8, right: 8, top: 8),
+                      EdgeInsets.only(bottom: 8, left: 8, right: 8, top: 8),
                   title: Text(
                     "Welcome to\nPr@wn St@r W@nn@be \n– the irreverent, unapologetic, and outrageously cheeky app for influencers, exhibitionists, and digital flirts. Before you unleash your saucy side, there are a few non-negotiables you need to know. We’re a fun-first platform, but we’ve still got boundaries—because no one likes a creep."
                         .tr()
@@ -734,11 +736,11 @@ class _WelcomeState extends State<Welcome> {
                       children: [
                         WidgetSpan(
                             child: Padding(
-                              padding: const EdgeInsets.only(bottom: 4.0),
-                              child: Text(
-                                  "Questions? Complaints? Or just want to say something cheeky?",
-                                  style: TextStyle(color: white, fontSize: 17)),
-                            )),
+                          padding: const EdgeInsets.only(bottom: 4.0),
+                          child: Text(
+                              "Questions? Complaints? Or just want to say something cheeky?",
+                              style: TextStyle(color: white, fontSize: 17)),
+                        )),
                         TextSpan(
                           text: "Email: ",
                           style: TextStyle(color: white, fontSize: 17),
@@ -765,11 +767,11 @@ class _WelcomeState extends State<Welcome> {
                           children: [
                             WidgetSpan(
                                 child: Align(
-                                  heightFactor: 0.5,
-                                  alignment: Alignment.center,
-                                  child: Text("\n---- or ----\n",
-                                      style: TextStyle(color: white, fontSize: 17)),
-                                ))
+                              heightFactor: 0.5,
+                              alignment: Alignment.center,
+                              child: Text("\n---- or ----\n",
+                                  style: TextStyle(color: white, fontSize: 17)),
+                            ))
                           ],
                         ),
                         TextSpan(
@@ -780,7 +782,7 @@ class _WelcomeState extends State<Welcome> {
                           recognizer: TapGestureRecognizer()
                             ..onTap = () async {
                               final Uri email =
-                              Uri.parse("mailto: nextgendates@gmail.com");
+                                  Uri.parse("mailto: nextgendates@gmail.com");
                               if (await canLaunchUrl(email)) {
                                 await launchUrl(email,
                                     mode: LaunchMode.externalApplication);
@@ -870,25 +872,44 @@ class _WelcomeState extends State<Welcome> {
                           width: MediaQuery.of(context).size.width * .75,
                           child: Center(
                               child: Text(
-                                "GOT IT".tr().toString(),
-                                style: TextStyle(
-                                    fontSize: 15,
-                                    color: textColor,
-                                    fontWeight: FontWeight.bold),
-                              ))),
+                            "GOT IT".tr().toString(),
+                            style: TextStyle(
+                                fontSize: 15,
+                                color: textColor,
+                                fontWeight: FontWeight.bold),
+                          ))),
                       onTap: () async {
-                        String displayName = '${appStore.userName.validate()}';
-                        if (displayName != "") {
-                          Navigator.push(
+                        bool isVerified =
+                            appStore.isDocumentVerified.validate();
+                        if (isVerified) {
+                          String displayName =
+                              '${appStore.userName.validate()}';
+                          if (displayName != "") {
+                            Navigator.push(
                               context,
                               CupertinoPageRoute(
                                 builder: (context) => Tabbar(null, null),
-                              ));
-                        } else {
-                          Navigator.push(
+                              ),
+                            );
+                          } else {
+                            Navigator.push(
                               context,
                               CupertinoPageRoute(
-                                  builder: (context) => UserName()));
+                                builder: (context) => UserName(),
+                              ),
+                            );
+                          }
+                        } else {
+                          List<CameraDescription> cameras = await availableCameras();
+                          CameraDescription frontCamera = cameras.firstWhere(
+                                (camera) => camera.lensDirection == CameraLensDirection.front,
+                          );
+                          Navigator.push(
+                            context,
+                            CupertinoPageRoute(
+                              builder: (context) => AgeVerificationScreen(frontCamera),
+                            ),
+                          );
                         }
                       },
                     ),
@@ -902,4 +923,3 @@ class _WelcomeState extends State<Welcome> {
     );
   }
 }
-

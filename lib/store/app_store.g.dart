@@ -813,6 +813,22 @@ mixin _$AppStore on _AppStore, Store {
     });
   }
 
+  late final _$isDocumentVerifiedAtom =
+      Atom(name: '_AppStore.isDocumentVerified', context: context);
+
+  @override
+  bool? get isDocumentVerified {
+    _$isDocumentVerifiedAtom.reportRead();
+    return super.isDocumentVerified;
+  }
+
+  @override
+  set isDocumentVerified(bool? value) {
+    _$isDocumentVerifiedAtom.reportWrite(value, super.isDocumentVerified, () {
+      super.isDocumentVerified = value;
+    });
+  }
+
   late final _$setUseMaterialYouThemeAsyncAction =
       AsyncAction('_AppStore.setUseMaterialYouTheme', context: context);
 
@@ -1200,6 +1216,15 @@ mixin _$AppStore on _AppStore, Store {
     return _$setTotalScoreAsyncAction.run(() => super.setTotalScore(val));
   }
 
+  late final _$setIsDocumentVerifiedAsyncAction =
+      AsyncAction('_AppStore.setIsDocumentVerified', context: context);
+
+  @override
+  Future<void> setIsDocumentVerified(bool? val) {
+    return _$setIsDocumentVerifiedAsyncAction
+        .run(() => super.setIsDocumentVerified(val));
+  }
+
   late final _$_AppStoreActionController =
       ActionController(name: '_AppStore', context: context);
 
@@ -1289,7 +1314,8 @@ images: ${images},
 privates: ${privates},
 imageUrl: ${imageUrl},
 lastOnline: ${lastOnline},
-totalScore: ${totalScore}
+totalScore: ${totalScore},
+isDocumentVerified: ${isDocumentVerified}
     ''';
   }
 }
