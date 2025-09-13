@@ -594,6 +594,7 @@ import 'package:nb_utils/nb_utils.dart';
 import 'package:ubuntu/Screens/IdVerification.dart';
 import 'package:ubuntu/Screens/UserDOB.dart';
 import 'package:ubuntu/Screens/auth/sign_in_screen.dart';
+import 'package:ubuntu/network/rest_apis.dart';
 import 'package:ubuntu/services/ageEstimator.dart';
 import 'dart:math' as math;
 
@@ -645,16 +646,16 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
     _faceDetectionTimer?.cancel();
     _faceDetectionTimer =
         Timer.periodic(const Duration(milliseconds: 700), (timer) {
-      if (_controller.value.isInitialized &&
-          !_faceDetectionPaused &&
-          !_isDetectingFaces &&
-          !_isCapturing &&
-          !_isProcessing &&
-          !_controller.value.isTakingPicture) {
-        // extra guard (available on camera >=0.10)
-        _detectFacesInFrame();
-      }
-    });
+          if (_controller.value.isInitialized &&
+              !_faceDetectionPaused &&
+              !_isDetectingFaces &&
+              !_isCapturing &&
+              !_isProcessing &&
+              !_controller.value.isTakingPicture) {
+            // extra guard (available on camera >=0.10)
+            _detectFacesInFrame();
+          }
+        });
   }
 
   Future<void> _detectFacesInFrame() async {
@@ -748,7 +749,7 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
       final cx = (mirrored.left + mirrored.right) / 2.0;
       final cy = (mirrored.top + mirrored.bottom) / 2.0;
       final side =
-          (math.max(mirrored.width, mirrored.height) * (1 + 2 * pad)).toInt();
+      (math.max(mirrored.width, mirrored.height) * (1 + 2 * pad)).toInt();
 
       final half = (side / 2).floor();
       int x0 = (cx - half).floor();
@@ -757,17 +758,17 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
       y0 = y0.clamp(0, flipped.height - side);
 
       final cropped =
-          img.copyCrop(flipped, x: x0, y: y0, width: side, height: side);
+      img.copyCrop(flipped, x: x0, y: y0, width: side, height: side);
 
       final ageRange = _ageEstimator.predictAgeRange(cropped);
       final approxAge =
-          _ageEstimator.predictApproximateAge(cropped); // <-- add this
+      _ageEstimator.predictApproximateAge(cropped); // <-- add this
 
       if (!mounted) return;
       setState(() {
         predictedAgeRange = ageRange;
         _estimatedAge =
-            approxAge >= 0 ? approxAge : null; // -1 means "Unable to determine"
+        approxAge >= 0 ? approxAge : null; // -1 means "Unable to determine"
       });
     } catch (e) {
       print("Error during age estimation: $e");
@@ -861,7 +862,7 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
                       : null,
                   style: ElevatedButton.styleFrom(
                     backgroundColor:
-                        _faces.isNotEmpty ? Colors.blue : Colors.grey,
+                    _faces.isNotEmpty ? Colors.blue : Colors.grey,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(
                         horizontal: 32, vertical: 16),
@@ -870,7 +871,7 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
                   child: _isProcessing
                       ? const CircularProgressIndicator(color: Colors.white)
                       : const Text('Estimate Age',
-                          style: TextStyle(fontSize: 18)),
+                      style: TextStyle(fontSize: 18)),
                 ),
                 const SizedBox(height: 16),
                 if (predictedAgeRange != null) ...[
@@ -897,7 +898,7 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
                       style: TextStyle(
                         fontSize: 16,
                         color:
-                            (_estimatedAge! < 21) ? Colors.red : Colors.green,
+                        (_estimatedAge! < 21) ? Colors.red : Colors.green,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -909,7 +910,7 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
                       style: TextStyle(
                         fontSize: 14,
                         color:
-                            (_estimatedAge! < 21) ? Colors.red : Colors.green,
+                        (_estimatedAge! < 21) ? Colors.red : Colors.green,
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -928,219 +929,7 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
                       ),
                       InkWell(
                         onTap: () {
-                          showDialog(
-                            context: context,
-                            barrierDismissible: false,
-                            // user cannot dismiss by tapping outside
-                            builder: (BuildContext context) {
-                              return AlertDialog(
-                                titlePadding: EdgeInsets.symmetric(
-                                    horizontal: 0.0, vertical: 0.0),
-                                title: Container(
-                                  padding: EdgeInsets.symmetric(vertical: 16.0),
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.only(
-                                      topLeft: Radius.circular(25),
-                                      topRight: Radius.circular(25),
-                                    ),
-                                    gradient: LinearGradient(
-                                      colors: [
-                                        Color(0xFF2196F3), // Blue
-                                        Color(0xFF21CBF3), // Cyan
-                                      ],
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                    ),
-                                  ),
-                                  child: const Text(
-                                    "Age Verification Required",
-                                    style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w500,
-                                        fontFamily: "Poppins-Regular"),
-                                  ),
-                                  width: double.infinity,
-                                ),
-                                contentPadding: EdgeInsets.symmetric(
-                                    vertical: 16.0, horizontal: 16.0),
-                                content: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      "To continue using this app, you must verify your age.",
-                                      style: TextStyle(
-                                          color: Colors.black,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w400,
-                                          fontFamily: "Poppins-Regular"),
-                                    ),
-                                    SizedBox(height: 8.0),
-                                    Text(
-                                      "Please send us a selfie holding your government-issued ID to one of the following email addresses:",
-                                      style: TextStyle(
-                                          color: Colors.black,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w400,
-                                          fontFamily: "Poppins-Regular"),
-                                    ),
-                                    SizedBox(height: 8.0),
-                                    InkWell(
-                                      onTap: () async {
-                                        final Uri email = Uri.parse(
-                                            "mailto: helpdesk@prawnstarwammabe.com");
-                                        if (await canLaunchUrl(email)) {
-                                          await launchUrl(email,
-                                              mode: LaunchMode
-                                                  .externalApplication);
-                                        } else {
-                                          print("Could not launch email app");
-                                        }
-                                      },
-                                      child: Text(
-                                        "helpdesk@prawnstarwammabe.com",
-                                        style: TextStyle(
-                                            decoration:
-                                                TextDecoration.underline,
-                                            color: Colors.blueAccent,
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w500,
-                                            fontFamily: "Poppins-Regular"),
-                                      ),
-                                    ),
-                                    Align(
-                                      alignment: Alignment.center,
-                                      child: Text(
-                                        "---- OR -----",
-                                        style: TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w400,
-                                            fontFamily: "Poppins-Regular"),
-                                      ),
-                                    ),
-                                    InkWell(
-                                      onTap: () async {
-                                        final Uri email = Uri.parse(
-                                            "mailto: nextgendates@gmail.com");
-                                        if (await canLaunchUrl(email)) {
-                                          await launchUrl(email,
-                                              mode: LaunchMode
-                                                  .externalApplication);
-                                        } else {
-                                          print("Could not launch email app");
-                                        }
-                                      },
-                                      child: Text(
-                                        "nextgendates@gmail.com",
-                                        style: TextStyle(
-                                            decoration:
-                                                TextDecoration.underline,
-                                            color: Colors.blueAccent,
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w500,
-                                            fontFamily: "Poppins-Regular"),
-                                      ),
-                                    ),
-                                    SizedBox(height: 8.0),
-                                    Text(
-                                      "Our team will manually review your submission.",
-                                      style: TextStyle(
-                                          color: Colors.black,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w400,
-                                          fontFamily: "Poppins-Regular"),
-                                    ),
-                                    SizedBox(height: 8.0),
-                                    Text(
-                                      "After successful verification, please log in again after the specified review period to access the app.",
-                                      style: TextStyle(
-                                          color: Colors.black,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w400,
-                                          fontFamily: "Poppins-Regular"),
-                                    ),
-                                    SizedBox(height: 8.0),
-                                    Text(
-                                      "You cannot enter the app until your age has been verified.",
-                                      style: TextStyle(
-                                          color: Colors.black,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w400,
-                                          fontFamily: "Poppins-Regular"),
-                                    )
-                                  ],
-                                ),
-                                actionsPadding: EdgeInsets.zero,
-                                actions: <Widget>[
-                                  SizedBox(
-                                    width: double.infinity,
-                                    child: Row(
-                                      children: [
-                                        Expanded(
-                                          child: TextButton(
-                                            onPressed: () {
-                                              Navigator.push(
-                                                  context,
-                                                  CupertinoPageRoute(
-                                                      builder: (context) => SignInScreen()));
-                                            },
-                                            style: TextButton.styleFrom(
-                                              backgroundColor: Colors.blueAccent,
-                                              foregroundColor: Colors.white,
-                                              padding: const EdgeInsets.symmetric(
-                                                  vertical: 14), // taller button
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius: BorderRadius.only(
-                                                    bottomLeft: Radius.circular(25),
-                                                    bottomRight: Radius.circular(25)),
-                                              ),
-                                            ),
-                                            child: const Text(
-                                              "Back To Login",
-                                              style: TextStyle(
-                                                  color: Colors.white,
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.w500,
-                                                  fontFamily: "Poppins-Regular"),
-                                            ),
-                                          ),
-                                        ),
-                                        Expanded(
-                                          child: TextButton(
-                                            onPressed: () {
-                                              Navigator.of(context).pop();
-                                            },
-                                            style: TextButton.styleFrom(
-                                              backgroundColor: Colors.blueAccent,
-                                              foregroundColor: Colors.white,
-                                              padding: const EdgeInsets.symmetric(
-                                                  vertical: 14), // taller button
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius: BorderRadius.only(
-                                                    bottomLeft: Radius.circular(25),
-                                                    bottomRight: Radius.circular(25)),
-                                              ),
-                                            ),
-                                            child: const Text(
-                                              "OK",
-                                              style: TextStyle(
-                                                  color: Colors.white,
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.w500,
-                                                  fontFamily: "Poppins-Regular"),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  )
-                                ],
-                              );
-                            },
-                          );
+                          _showAlertDialogue();
                         },
                         child: Container(
                           decoration: BoxDecoration(
@@ -1151,11 +940,11 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
                               end: Alignment.bottomLeft,
                               colors: predictedAgeRange != null
                                   ? [
-                                      primaryColor.withOpacity(.5),
-                                      primaryColor.withOpacity(.8),
-                                      primaryColor,
-                                      primaryColor,
-                                    ]
+                                primaryColor.withOpacity(.5),
+                                primaryColor.withOpacity(.8),
+                                primaryColor,
+                                primaryColor,
+                              ]
                                   : [white, white],
                             ), // No gradient if username is empty
                             color: predictedAgeRange == null
@@ -1195,6 +984,220 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
   }
 
 // ...
+
+  Future<void> _showAlertDialogue() {
+    return showDialog(
+      context: context,
+      barrierDismissible: false,
+      // user cannot dismiss by tapping outside
+      builder: (BuildContext context) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(10),
+              topRight: Radius.circular(10),
+              bottomLeft: Radius.circular(10),
+              bottomRight: Radius.circular(10),
+            ),
+          ),
+          titlePadding: EdgeInsets.symmetric(horizontal: 0.0, vertical: 0.0),
+          title: Container(
+            padding: EdgeInsets.symmetric(vertical: 16.0),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(10),
+                topRight: Radius.circular(10),
+              ),
+              gradient: LinearGradient(
+                colors: [
+                  Color(0xFF2196F3), // Blue
+                  Color(0xFF21CBF3), // Cyan
+                ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+            ),
+            child: const Text(
+              "Age Verification Required",
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  fontFamily: "Poppins-Regular"),
+            ),
+            width: double.infinity,
+          ),
+          contentPadding:
+          EdgeInsets.symmetric(vertical: 16.0, horizontal: 16.0),
+          content: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                "To continue using this app, you must verify your age.",
+                style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: "Poppins-Regular"),
+              ),
+              SizedBox(height: 8.0),
+              Text(
+                "Please send us a selfie holding your government-issued ID to one of the following email addresses:",
+                style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: "Poppins-Regular"),
+              ),
+              SizedBox(height: 8.0),
+              InkWell(
+                onTap: () async {
+                  final Uri email =
+                  Uri.parse("mailto: helpline@prawnstarwannabe.com");
+                  if (await canLaunchUrl(email)) {
+                    await launchUrl(email,
+                        mode: LaunchMode.externalApplication);
+                  } else {
+                    print("Could not launch email app");
+                  }
+                },
+                child: Text(
+                  "helpline@prawnstarwannabe.com",
+                  style: TextStyle(
+                      decoration: TextDecoration.underline,
+                      color: Colors.blueAccent,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: "Poppins-Regular"),
+                ),
+              ),
+              Align(
+                alignment: Alignment.center,
+                child: Text(
+                  "---- OR -----",
+                  style: TextStyle(
+                      color: Colors.black,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                      fontFamily: "Poppins-Regular"),
+                ),
+              ),
+              InkWell(
+                onTap: () async {
+                  final Uri email = Uri.parse("mailto: nextgendates@gmail.com");
+                  if (await canLaunchUrl(email)) {
+                    await launchUrl(email,
+                        mode: LaunchMode.externalApplication);
+                  } else {
+                    print("Could not launch email app");
+                  }
+                },
+                child: Text(
+                  "nextgendates@gmail.com",
+                  style: TextStyle(
+                      decoration: TextDecoration.underline,
+                      color: Colors.blueAccent,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: "Poppins-Regular"),
+                ),
+              ),
+              SizedBox(height: 8.0),
+              Text(
+                "Our team will manually review your submission.",
+                style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: "Poppins-Regular"),
+              ),
+              SizedBox(height: 8.0),
+              Text(
+                "After successful verification, please log in again after the specified review period to access the app.",
+                style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: "Poppins-Regular"),
+              ),
+              SizedBox(height: 8.0),
+              Text(
+                "You cannot enter the app until your age has been verified.",
+                style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: "Poppins-Regular"),
+              )
+            ],
+          ),
+          actionsPadding: EdgeInsets.zero,
+          actions: <Widget>[
+            SizedBox(
+              width: double.infinity,
+              child: Padding(
+                padding: EdgeInsets.only(bottom: 16, left: 16, right: 16),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Expanded(
+                      child: InkWell(
+                        child: Container(
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: Colors.blueAccent,
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          child: const Text(
+                            "Back To Login",
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
+                                fontFamily: "Poppins-Regular"),
+                          ),
+                        ),
+                        onTap: () async {
+                          await logout(context).whenComplete(() {});
+                        },
+                      ),
+                    ),
+                    SizedBox(width: 8),
+                    Expanded(
+                      child: InkWell(
+                        child: Container(
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: Colors.blueAccent,
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          child: const Text(
+                            "OK",
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
+                                fontFamily: "Poppins-Regular"),
+                          ),
+                        ),
+                        onTap: () {
+                          Navigator.of(context).pop();
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          ],
+        );
+      },
+    );
+  }
 
   Widget _cameraWithOverlay() {
     if (!_controller.value.isInitialized) {
@@ -1256,3 +1259,4 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
     );
   }
 }
+

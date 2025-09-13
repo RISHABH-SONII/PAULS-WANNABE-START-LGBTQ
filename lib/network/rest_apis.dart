@@ -331,6 +331,11 @@ Future<void> clearPreferences() async {
   await appStore.setLastName('');
   await appStore.setUserId(0);
   await appStore.setUserName('');
+
+  await appStore.setTotalScore('');
+
+  await appStore.setIsDocumentVerified(false);
+
   await appStore.setUId('');
   await appStore.setLatitude(0.0);
   await appStore.setLongitude(0.0);

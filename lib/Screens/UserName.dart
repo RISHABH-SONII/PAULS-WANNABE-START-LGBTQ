@@ -226,9 +226,9 @@ class _UserNameState extends State<UserName> {
                       focusedBorder: UnderlineInputBorder(
                           borderSide: BorderSide(color: primaryColor)),
                       helperText:
-                      "This is how it will appear in App.".tr().toString(),
+                          "This is how it will appear in App.".tr().toString(),
                       helperStyle:
-                      TextStyle(color: secondryColor, fontSize: 15),
+                          TextStyle(color: secondryColor, fontSize: 15),
                     ),
                     onChanged: (value) {
                       setState(() {

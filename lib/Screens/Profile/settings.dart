@@ -15,6 +15,7 @@ import 'package:ubuntu/models/user_model.dart';
 import 'package:ubuntu/network/rest_apis.dart';
 import 'package:ubuntu/utils/colors.dart';
 import 'package:ubuntu/utils/common.dart';
+import 'package:ubuntu/utils/constant.dart';
 import 'package:ubuntu/utils/model_keys.dart';
 import 'package:ubuntu/utils/string_extensions.dart';
 import 'package:ubuntu/utils/utls.dart';
@@ -590,7 +591,16 @@ class _SettingsState extends State<Settings> {
                       ),
                     ),
                     onTap: () async {
-                      await logout(context).whenComplete(() {});
+                      await logout(context).whenComplete(() {
+
+                        void resetInterestList() {
+                          for (var interest in interestList) {
+                            interest["ontap"] = false;
+                          }
+                        }
+
+                        resetInterestList();
+                      });
                       //           _ads.disable(_ad);
                     },
                   ),
