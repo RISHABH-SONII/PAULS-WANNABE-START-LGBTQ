@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:ubuntu/Screens/Tab.dart';
 import 'package:ubuntu/Screens/UserName.dart';
+import 'package:ubuntu/Screens/ageVerification.dart';
 import 'package:ubuntu/Screens/components/bulletPointMaker.dart';
 import 'package:ubuntu/Screens/components/custom_divider.dart';
 import 'package:ubuntu/main.dart';
