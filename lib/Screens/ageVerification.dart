@@ -599,6 +599,7 @@ import 'package:ubuntu/services/ageEstimator.dart';
 import 'dart:math' as math;
 
 import 'package:ubuntu/utils/colors.dart';
+import 'package:ubuntu/utils/constant.dart';
 import 'package:ubuntu/utils/snackbar.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -1161,7 +1162,15 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
                           ),
                         ),
                         onTap: () async {
-                          await logout(context).whenComplete(() {});
+                          await logout(context).whenComplete(() {
+                            void resetInterestList() {
+                              for (var interest in interestList) {
+                                interest["ontap"] = false;
+                              }
+                            }
+
+                            resetInterestList();
+                          });
                         },
                       ),
                     ),
