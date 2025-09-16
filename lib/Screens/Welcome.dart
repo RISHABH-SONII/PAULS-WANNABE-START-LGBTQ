@@ -58,7 +58,7 @@ class _WelcomeState extends State<Welcome> {
                         color: white),
                   ),
                   subtitle: Text(
-                    "Pr@wn Star Wannabe is a playful, adult-themed app designed to help you show off, glow up, and get noticed. We’re a little spicy—but we are not a pr@wn platform. Think teasing, not full frontal."
+                    "Pr@wn St@r W@nn@be is a playful, adult-themed app designed to help you show off, glow up, and get noticed. We’re a little spicy—but we are not a pr@wn platform. Think teasing, not full frontal."
                         .tr()
                         .toString(),
                     style: TextStyle(fontSize: 17, color: white),

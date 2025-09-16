@@ -956,7 +956,7 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
                           width: MediaQuery.of(context).size.width * .35,
                           child: Center(
                             child: Text(
-                              "CONTINUE".tr().toString(),
+                              "Email It To Us".tr().toString(),
                               style: TextStyle(
                                 fontSize: 15,
                                 color: predictedAgeRange != null
