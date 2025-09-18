@@ -9,6 +9,7 @@ import 'package:ubuntu/Screens/UserName.dart';
 import 'package:ubuntu/Screens/ageVerification.dart';
 import 'package:ubuntu/Screens/components/bulletPointMaker.dart';
 import 'package:ubuntu/Screens/components/custom_divider.dart';
+import 'package:ubuntu/components/mail_opener.dart';
 import 'package:ubuntu/main.dart';
 import 'package:ubuntu/utils/colors.dart';
 import 'package:ubuntu/utils/common.dart';
@@ -37,7 +38,7 @@ class _WelcomeState extends State<Welcome> {
               children: <Widget>[
                 ListTile(
                   contentPadding:
-                  EdgeInsets.only(bottom: 8, left: 8, right: 8, top: 8),
+                      EdgeInsets.only(bottom: 8, left: 8, right: 8, top: 8),
                   title: Text(
                     "Welcome to\nPr@wn St@r W@nn@be \n– the irreverent, unapologetic, and outrageously cheeky app for influencers, exhibitionists, and digital flirts. Before you unleash your saucy side, there are a few non-negotiables you need to know. We’re a fun-first platform, but we’ve still got boundaries—because no one likes a creep."
                         .tr()
@@ -109,6 +110,7 @@ class _WelcomeState extends State<Welcome> {
                         color: white),
                   ),
                   subtitle: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         "We welcome bold, beautiful, suggestive, and risqué content—but we do not allow:"
@@ -153,6 +155,7 @@ class _WelcomeState extends State<Welcome> {
                         color: white),
                   ),
                   subtitle: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         "Private albums cost £1 to unlock. This helps:"
@@ -303,27 +306,22 @@ class _WelcomeState extends State<Welcome> {
                       children: [
                         WidgetSpan(
                             child: Padding(
-                              padding: const EdgeInsets.only(bottom: 4.0),
-                              child: Text(
-                                  "Questions? Complaints? Or just want to say something cheeky?",
-                                  style: TextStyle(color: white, fontSize: 17)),
-                            )),
+                          padding: const EdgeInsets.only(bottom: 4.0),
+                          child: Text(
+                              "Questions? Complaints? Or just want to say something cheeky?",
+                              style: TextStyle(color: white, fontSize: 17)),
+                        )),
                         TextSpan(
-                          text: "Email: ",
+                          text: "\nEmail: ",
                           style: TextStyle(color: white, fontSize: 17),
                         ),
                         TextSpan(
                           recognizer: TapGestureRecognizer()
-                            ..onTap = () async {
-                              final Uri email = Uri.parse(
-                                  "mailto:helpline@prawnstarwannabe.com");
-                              if (await canLaunchUrl(email)) {
-                                await launchUrl(email,
-                                    mode: LaunchMode.externalApplication);
-                              } else {
-                                print("Could not launch email app");
-                              }
-                            },
+                            ..onTap = () => MailOpener.openGmailCompose(
+                                  email: "helpline@prawnstarwannabe.com",
+                                  subject: "Support Request",
+                                  body: "Hello, I need help with...",
+                                ),
                           text: "helpline@prawnstarwannabe.com",
                           style: TextStyle(
                               color: deepSkyBlue,
@@ -334,11 +332,11 @@ class _WelcomeState extends State<Welcome> {
                           children: [
                             WidgetSpan(
                                 child: Align(
-                                  heightFactor: 0.5,
-                                  alignment: Alignment.center,
-                                  child: Text("\n---- or ----\n",
-                                      style: TextStyle(color: white, fontSize: 17)),
-                                ))
+                              heightFactor: 0.5,
+                              alignment: Alignment.center,
+                              child: Text("\n---- or ----\n",
+                                  style: TextStyle(color: white, fontSize: 17)),
+                            ))
                           ],
                         ),
                         TextSpan(
@@ -347,16 +345,12 @@ class _WelcomeState extends State<Welcome> {
                         ),
                         TextSpan(
                           recognizer: TapGestureRecognizer()
-                            ..onTap = () async {
-                              final Uri email =
-                              Uri.parse("mailto: nextgendates@gmail.com");
-                              if (await canLaunchUrl(email)) {
-                                await launchUrl(email,
-                                    mode: LaunchMode.externalApplication);
-                              } else {
-                                print("Could not launch email app");
-                              }
-                            },
+                            ..onTap = () => MailOpener.openGmailCompose(
+                                  email: "nextgendates@gmail.com",
+                                  subject: "Support Request",
+                                  body: "Hello, I need help with...",
+
+                                ),
                           text: " nextgendates@gmail.com",
                           style: TextStyle(
                               color: deepSkyBlue,
@@ -467,14 +461,18 @@ class _WelcomeState extends State<Welcome> {
                             );
                           }
                         } else {
-                          List<CameraDescription> cameras = await availableCameras();
+                          List<CameraDescription> cameras =
+                              await availableCameras();
                           CameraDescription frontCamera = cameras.firstWhere(
-                                (camera) => camera.lensDirection == CameraLensDirection.front,
+                            (camera) =>
+                                camera.lensDirection ==
+                                CameraLensDirection.front,
                           );
                           Navigator.push(
                             context,
                             CupertinoPageRoute(
-                              builder: (context) => AgeVerificationScreen(frontCamera),
+                              builder: (context) =>
+                                  AgeVerificationScreen(frontCamera),
                             ),
                           );
                         }
@@ -490,4 +488,3 @@ class _WelcomeState extends State<Welcome> {
     );
   }
 }
-

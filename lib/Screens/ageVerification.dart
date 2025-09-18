@@ -584,6 +584,7 @@
 
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:camera/camera.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
@@ -591,9 +592,12 @@ import 'package:flutter/material.dart';
 import 'package:google_mlkit_face_detection/google_mlkit_face_detection.dart';
 import 'package:image/image.dart' as img;
 import 'package:nb_utils/nb_utils.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:screenshot/screenshot.dart';
 import 'package:ubuntu/Screens/IdVerification.dart';
 import 'package:ubuntu/Screens/UserDOB.dart';
 import 'package:ubuntu/Screens/auth/sign_in_screen.dart';
+import 'package:ubuntu/components/mail_opener.dart';
 import 'package:ubuntu/network/rest_apis.dart';
 import 'package:ubuntu/services/ageEstimator.dart';
 import 'dart:math' as math;
@@ -613,6 +617,7 @@ class AgeVerificationScreen extends StatefulWidget {
 }
 
 class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
+  ScreenshotController screenshotController = ScreenshotController();
   late CameraController _controller;
   late Future<void> _initializeControllerFuture;
   final AgeEstimator _ageEstimator = AgeEstimator();
@@ -647,16 +652,16 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
     _faceDetectionTimer?.cancel();
     _faceDetectionTimer =
         Timer.periodic(const Duration(milliseconds: 700), (timer) {
-          if (_controller.value.isInitialized &&
-              !_faceDetectionPaused &&
-              !_isDetectingFaces &&
-              !_isCapturing &&
-              !_isProcessing &&
-              !_controller.value.isTakingPicture) {
-            // extra guard (available on camera >=0.10)
-            _detectFacesInFrame();
-          }
-        });
+      if (_controller.value.isInitialized &&
+          !_faceDetectionPaused &&
+          !_isDetectingFaces &&
+          !_isCapturing &&
+          !_isProcessing &&
+          !_controller.value.isTakingPicture) {
+        // extra guard (available on camera >=0.10)
+        _detectFacesInFrame();
+      }
+    });
   }
 
   Future<void> _detectFacesInFrame() async {
@@ -750,7 +755,7 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
       final cx = (mirrored.left + mirrored.right) / 2.0;
       final cy = (mirrored.top + mirrored.bottom) / 2.0;
       final side =
-      (math.max(mirrored.width, mirrored.height) * (1 + 2 * pad)).toInt();
+          (math.max(mirrored.width, mirrored.height) * (1 + 2 * pad)).toInt();
 
       final half = (side / 2).floor();
       int x0 = (cx - half).floor();
@@ -759,17 +764,17 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
       y0 = y0.clamp(0, flipped.height - side);
 
       final cropped =
-      img.copyCrop(flipped, x: x0, y: y0, width: side, height: side);
+          img.copyCrop(flipped, x: x0, y: y0, width: side, height: side);
 
       final ageRange = _ageEstimator.predictAgeRange(cropped);
       final approxAge =
-      _ageEstimator.predictApproximateAge(cropped); // <-- add this
+          _ageEstimator.predictApproximateAge(cropped); // <-- add this
 
       if (!mounted) return;
       setState(() {
         predictedAgeRange = ageRange;
         _estimatedAge =
-        approxAge >= 0 ? approxAge : null; // -1 means "Unable to determine"
+            approxAge >= 0 ? approxAge : null; // -1 means "Unable to determine"
       });
     } catch (e) {
       print("Error during age estimation: $e");
@@ -790,208 +795,231 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Age Verification',
-            style: TextStyle(color: Colors.black)),
-        // backgroundColor: Colors.blue,
-        // foregroundColor: Colors.white,
-      ),
-      body: Column(
-        children: [
-          SizedBox(height: 8),
-          Text(
-            "You may need to try a few times",
-            style: TextStyle(
-                color: Colors.orange,
-                fontWeight: FontWeight.w700,
-                fontSize: 22),
-          ),
-          Expanded(
-            child: Center(
-              child: Container(
-                width: MediaQuery.of(context).size.width * 0.8,
-                height: MediaQuery.of(context).size.width * 0.8,
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.grey, width: 2),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  child: FutureBuilder<void>(
-                    future: _initializeControllerFuture,
-                    builder: (context, snapshot) {
-                      if (snapshot.connectionState == ConnectionState.done) {
-                        return _cameraWithOverlay();
-                      } else {
-                        return const Center(child: CircularProgressIndicator());
-                      }
-                    },
+    return Screenshot(
+      controller: screenshotController,
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Age Verification',
+              style: TextStyle(color: Colors.black)),
+          // backgroundColor: Colors.blue,
+          // foregroundColor: Colors.white,
+        ),
+        body: Column(
+          children: [
+            SizedBox(height: 8),
+            Text(
+              "You may need to try a few times",
+              style: TextStyle(
+                  color: Colors.orange,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 22),
+            ),
+            Expanded(
+              child: Center(
+                child: Container(
+                  width: MediaQuery.of(context).size.width * 0.8,
+                  height: MediaQuery.of(context).size.width * 0.8,
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.grey, width: 2),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: FutureBuilder<void>(
+                      future: _initializeControllerFuture,
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState == ConnectionState.done) {
+                          return _cameraWithOverlay();
+                        } else {
+                          return const Center(
+                              child: CircularProgressIndicator());
+                        }
+                      },
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
-              children: [
-                if (_faces.isEmpty)
-                  Text(
-                    "Please position your face in the frame",
-                    style: TextStyle(
-                      color: Colors.orange,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                if (_faces.isNotEmpty)
-                  Text(
-                    "Face detected! Ready to estimate age",
-                    style: TextStyle(
-                      color: Colors.green,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                const SizedBox(height: 16),
-                ElevatedButton(
-                  onPressed: _modelLoaded && !_isProcessing && _faces.isNotEmpty
-                      ? _captureAndEstimate
-                      : null,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor:
-                    _faces.isNotEmpty ? Colors.blue : Colors.grey,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 32, vertical: 16),
-                    minimumSize: Size(200, 50),
-                  ),
-                  child: _isProcessing
-                      ? const CircularProgressIndicator(color: Colors.white)
-                      : const Text('Estimate Age',
-                      style: TextStyle(fontSize: 18)),
-                ),
-                const SizedBox(height: 16),
-                if (predictedAgeRange != null) ...[
-                  Text(
-                    'Predicted Age Range:',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.grey[700],
-                    ),
-                  ),
-                  Text(
-                    predictedAgeRange!,
-                    style: const TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.blue,
-                    ),
-                  ),
-                  if (_estimatedAge != null) ...[
-                    const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                children: [
+                  if (_faces.isEmpty)
                     Text(
-                      'Estimated: $_estimatedAge',
+                      "Please position your face in the frame",
                       style: TextStyle(
+                        color: Colors.orange,
                         fontSize: 16,
-                        color:
-                        (_estimatedAge! < 21) ? Colors.red : Colors.green,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      (_estimatedAge! < 21)
-                          ? 'Under 21 estimated — official ID required.'
-                          : '21+ estimated — you can continue.',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color:
-                        (_estimatedAge! < 21) ? Colors.red : Colors.green,
+                        fontWeight: FontWeight.bold,
                       ),
                       textAlign: TextAlign.center,
                     ),
-                  ],
-                  const SizedBox(height: 16),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      ElevatedButton(
-                        onPressed: _captureAndEstimate,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.blue,
-                          foregroundColor: Colors.white,
-                        ),
-                        child: const Text('Try Again'),
+                  if (_faces.isNotEmpty)
+                    Text(
+                      "Face detected! Ready to estimate age",
+                      style: TextStyle(
+                        color: Colors.green,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
                       ),
-                      InkWell(
-                        onTap: () {
-                          _showAlertDialogue();
-                        },
-                        child: Container(
-                          decoration: BoxDecoration(
-                            shape: BoxShape.rectangle,
-                            borderRadius: BorderRadius.circular(25),
-                            gradient: LinearGradient(
-                              begin: Alignment.topRight,
-                              end: Alignment.bottomLeft,
-                              colors: predictedAgeRange != null
-                                  ? [
-                                primaryColor.withOpacity(.5),
-                                primaryColor.withOpacity(.8),
-                                primaryColor,
-                                primaryColor,
-                              ]
-                                  : [white, white],
-                            ), // No gradient if username is empty
-                            color: predictedAgeRange == null
-                                ? secondryColor
-                                : primaryColor, // Fallback color for empty username
+                      textAlign: TextAlign.center,
+                    ),
+                  const SizedBox(height: 16),
+                  ElevatedButton(
+                    onPressed:
+                        _modelLoaded && !_isProcessing && _faces.isNotEmpty
+                            ? _captureAndEstimate
+                            : null,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor:
+                          _faces.isNotEmpty ? Colors.blue : Colors.grey,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 32, vertical: 16),
+                      minimumSize: Size(200, 50),
+                    ),
+                    child: _isProcessing
+                        ? const CircularProgressIndicator(color: Colors.white)
+                        : const Text('Estimate Age',
+                            style: TextStyle(fontSize: 18)),
+                  ),
+                  const SizedBox(height: 16),
+                  if (predictedAgeRange != null) ...[
+                    Text(
+                      'Predicted Age Range:',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.grey[700],
+                      ),
+                    ),
+                    Text(
+                      predictedAgeRange!,
+                      style: const TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.blue,
+                      ),
+                    ),
+                    if (_estimatedAge != null) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        'Estimated: $_estimatedAge',
+                        style: TextStyle(
+                          fontSize: 16,
+                          color:
+                              (_estimatedAge! < 21) ? Colors.red : Colors.green,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        (_estimatedAge! < 21)
+                            ? 'Under 21 estimated — official ID required.'
+                            : '21+ estimated — you can continue.',
+                        style: TextStyle(
+                          fontSize: 14,
+                          color:
+                              (_estimatedAge! < 21) ? Colors.red : Colors.green,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                    const SizedBox(height: 16),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        ElevatedButton(
+                          onPressed: _captureAndEstimate,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.blue,
+                            foregroundColor: Colors.white,
                           ),
-                          height: MediaQuery.of(context).size.height * .052,
-                          width: MediaQuery.of(context).size.width * .35,
-                          child: Center(
-                            child: Text(
-                              "Email It To Us".tr().toString(),
-                              style: TextStyle(
-                                fontSize: 15,
-                                color: predictedAgeRange != null
-                                    ? white
-                                    : secondryColor,
-                                fontWeight: FontWeight.bold,
+                          child: const Text('Try Again'),
+                        ),
+                        InkWell(
+                          onTap: () async {
+                            final imageFile =
+                                await screenshotController.capture();
+                            if (imageFile != null) {
+                              final directory =
+                                  await getApplicationDocumentsDirectory();
+                              final imagePath =
+                                  '${directory.path}/age_verification.png';
+                              final file = File(imagePath);
+                              await file.writeAsBytes(imageFile);
+                              print('Screenshot saved at $imagePath');
+                              _showAlertDialogue(file, imageFile);
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                    content:
+                                        Text("Failed to capture screenshot.")),
+                              );
+                            }
+                          },
+                          child: Container(
+                            decoration: BoxDecoration(
+                              shape: BoxShape.rectangle,
+                              borderRadius: BorderRadius.circular(25),
+                              gradient: LinearGradient(
+                                begin: Alignment.topRight,
+                                end: Alignment.bottomLeft,
+                                colors: predictedAgeRange != null
+                                    ? [
+                                        primaryColor.withOpacity(.5),
+                                        primaryColor.withOpacity(.8),
+                                        primaryColor,
+                                        primaryColor,
+                                      ]
+                                    : [white, white],
+                              ), // No gradient if username is empty
+                              color: predictedAgeRange == null
+                                  ? secondryColor
+                                  : primaryColor, // Fallback color for empty username
+                            ),
+                            height: MediaQuery.of(context).size.height * .052,
+                            width: MediaQuery.of(context).size.width * .35,
+                            child: Center(
+                              child: Text(
+                                "Email It To Us".tr().toString(),
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  color: predictedAgeRange != null
+                                      ? white
+                                      : secondryColor,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
+                      ],
+                    ),
+                  ],
+                  if (!_modelLoaded)
+                    const Text(
+                      "Loading age model...",
+                      style: TextStyle(color: Colors.orange),
+                    ),
                 ],
-                if (!_modelLoaded)
-                  const Text(
-                    "Loading age model...",
-                    style: TextStyle(color: Colors.orange),
-                  ),
-              ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 
 // ...
 
-  Future<void> _showAlertDialogue() {
+  Future<void> _showAlertDialogue(File file, Uint8List imageFile) {
     return showDialog(
       context: context,
       barrierDismissible: false,
       // user cannot dismiss by tapping outside
       builder: (BuildContext context) {
+        String? selectedEmail; // Track which email is selected
         return AlertDialog(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.only(
@@ -1030,7 +1058,7 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
             width: double.infinity,
           ),
           contentPadding:
-          EdgeInsets.symmetric(vertical: 16.0, horizontal: 16.0),
+              EdgeInsets.symmetric(vertical: 16.0, horizontal: 16.0),
           content: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -1053,15 +1081,20 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
                     fontFamily: "Poppins-Regular"),
               ),
               SizedBox(height: 8.0),
+
               InkWell(
-                onTap: () async {
-                  final Uri email =
-                  Uri.parse("mailto: helpline@prawnstarwannabe.com");
-                  if (await canLaunchUrl(email)) {
-                    await launchUrl(email,
-                        mode: LaunchMode.externalApplication);
-                  } else {
-                    print("Could not launch email app");
+                onTap: () {
+                  print("DEBUG AgeVerification onTap ::: ${file.absolute.path}");
+
+                  selectedEmail = "helpline@prawnstarwannabe.com";
+
+                  if (file.path != null) {
+                    MailOpener.openGmailCompose(
+                      email: selectedEmail!, // Pass the selected email
+                      subject: "Age Verification",
+                      body: "Please find my age verification screenshot attached with other documents",
+                      attachmentPath: file.path,
+                    );
                   }
                 },
                 child: Text(
@@ -1085,14 +1118,17 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
                       fontFamily: "Poppins-Regular"),
                 ),
               ),
+
               InkWell(
-                onTap: () async {
-                  final Uri email = Uri.parse("mailto: nextgendates@gmail.com");
-                  if (await canLaunchUrl(email)) {
-                    await launchUrl(email,
-                        mode: LaunchMode.externalApplication);
-                  } else {
-                    print("Could not launch email app");
+                onTap: () {
+                  selectedEmail = "nextgendates@gmail.com";
+                  if (file.path != null) {
+                    MailOpener.openGmailCompose(
+                      email: selectedEmail!, // Pass the selected email
+                      subject: "Age Verification",
+                      body: "Please find my age verification screenshot attached with other documents",
+                      attachmentPath: file.path,
+                    );
                   }
                 },
                 child: Text(
@@ -1268,4 +1304,3 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
     );
   }
 }
-

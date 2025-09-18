@@ -1,3 +1,4 @@
+import 'package:android_intent_plus/android_intent.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:ubuntu/Screens/auth/sign_in_screen.dart';
 import 'package:ubuntu/Screens/auth/sign_up_screen.dart';
+import 'package:ubuntu/components/mail_opener.dart';
 import 'package:ubuntu/main.dart';
 import 'package:ubuntu/models/user_model.dart';
 import 'package:ubuntu/network/rest_apis.dart';
@@ -63,29 +65,17 @@ class Login extends StatelessWidget {
                   //   ),
                   // ),
                   Container(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        children: <Widget>[
-                          SizedBox(
-                            height: 15,
-                          ),
-                          Image.asset(
-                            "asset/tharky.png",
-                            fit: BoxFit.contain,
-                          ).paddingAll(50),
-                        ],
-                      ),
-                    ),
-                    width: double.infinity,
-                    height: 300,
+                    child: Image.asset(
+                      "asset/tharky.png",
+                      fit: BoxFit.contain,
+                    ).paddingOnly(left: 50, right: 50, top: 5, bottom: 5),
+                    width: MediaQuery.of(context).size.width,
+                    height: MediaQuery.of(context).size.height / 3,
                     decoration: BoxDecoration(color: Colors.black),
                   ),
                 ],
               ),
               Column(children: <Widget>[
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * .02,
-                ),
                 Container(
                   child: Text(
                     "By tapping 'Log in', you agree with our \n Terms.Learn how we process your data in \n our Privacy Policy and Cookies Policy."
@@ -255,7 +245,11 @@ class Login extends StatelessWidget {
               Center(
                 child: GestureDetector(
                   onTap: () {
-                    openGmail("nextgendates@gmail.com");
+                    MailOpener.openGmailCompose(
+                      email: "nextgendates@gmail.com",
+                      subject: "Support Request",
+                      body: "Hello, I need help with...",
+                    );
                   },
                   child: Text(
                     "nextgendates@gmail.com",
@@ -274,7 +268,11 @@ class Login extends StatelessWidget {
               Center(
                 child: GestureDetector(
                   onTap: () {
-                    openGmail("helpline@prawnstarwannabe.com");
+                    MailOpener.openGmailCompose(
+                      email: "helpline@prawnstarwannabe.com",
+                      subject: "Support Request",
+                      body: "Hello, I need help with...",
+                    );
                   },
                   child: Text(
                     "helpline@prawnstarwannabe.com",
@@ -300,50 +298,52 @@ class Login extends StatelessWidget {
     );
   }
 
-
-  Future<void> openGmail(String emailID) async {
-    String email = emailID;
-
-    // First try Gmail app (Android/iOS default email client)
-    final Uri gmailUri = Uri(
-      scheme: 'mailto',
-      path: email,
-      query: encodeQueryParameters(<String, String>{
-        'subject': 'Support Request',
-      }),
-    );
-
-    if (await canLaunchUrl(gmailUri)) {
-      try {
-        await launchUrl(
-          gmailUri,
-          mode: LaunchMode.externalApplication, // Try to open Gmail app
-        );
-        return; // stop here if Gmail opened
-      } catch (e) {
-        print("Error opening Gmail app: $e");
-      }
-    }
-
-    // If Gmail app not available → Open Gmail in browser
-    final Uri browserUri = Uri.parse("https://mail.google.com/mail/?view=cm&fs=1&to=$email");
-    if (await canLaunchUrl(browserUri)) {
-      await launchUrl(
-        browserUri,
-        mode: LaunchMode.externalApplication,
-      );
-    } else {
-      throw 'Could not open Gmail or Browser';
-    }
-  }
+  // Future<void> openGmail(String emailID) async {
+  //   String email = emailID;
+  //
+  //   // First try Gmail app (Android/iOS default email client)
+  //   final Uri gmailUri = Uri(
+  //     scheme: 'mailto',
+  //     path: email,
+  //     query: encodeQueryParameters(<String, String>{
+  //       'subject': 'Support Request',
+  //     }),
+  //   );
+  //
+  //   if (await canLaunchUrl(gmailUri)) {
+  //     try {
+  //       await launchUrl(
+  //         gmailUri,
+  //         mode: LaunchMode.externalApplication, // Try to open Gmail app
+  //       );
+  //       return; // stop here if Gmail opened
+  //     } catch (e) {
+  //       print("Error opening Gmail app: $e");
+  //     }
+  //   }
+  //   https://mail.google.com/mail/?view=cm&fs=1&to=EMAIL&su=SUBJECT&body=BODY&cc=CC&bcc=BCC
+  //
+  //   final subject = Uri.encodeComponent("Support Request");
+  //   final body = Uri.encodeComponent("Hello, I need help with...");
+  //   // If Gmail app not available → Open Gmail in browser
+  //   // final Uri browserUri = Uri.parse("https://mail.google.com/mail/?view=cm&fs=1&to=$email");
+  //   final Uri browserUri = Uri.parse("https://mail.google.com/mail/?view=cm&fs=1&to=$email&su=$subject&body=$body");
+  //   if (await canLaunchUrl(browserUri)) {
+  //     await launchUrl(
+  //       browserUri,
+  //       mode: LaunchMode.externalApplication,
+  //     );
+  //   } else {
+  //     throw 'Could not open Gmail or Browser';
+  //   }
+  // }
 
   String? encodeQueryParameters(Map<String, String> params) {
     return params.entries
         .map((e) =>
-    '${Uri.encodeComponent(e.key)}=${Uri.encodeComponent(e.value)}')
+            '${Uri.encodeComponent(e.key)}=${Uri.encodeComponent(e.value)}')
         .join('&');
   }
-
 
   Future<User> handleFacebookLogin(context) async {
     late User user;

@@ -15,6 +15,7 @@ class AppController extends GetxController {
   var isLoading = true.obs;
   var typinrooms = <String>[].obs;
   var isAuth = false.obs;
+  var isDocumentVerified = false.obs;
   var isRegistered = false.obs;
   var messageloading = false.obs;
   var callanswer = "calling".obs;
@@ -41,25 +42,72 @@ class AppController extends GetxController {
     getMatches();
   }
 
+  // Future<void> checkAuth() async {
+  //   int? userId = getIntAsync(USER_ID, defaultValue: 0);
+  //   String? fullName = getStringAsync(USERNAME, defaultValue: "");
+  //   bool isDocVerified = getBoolAsync(IS_DOCUMENT_VERIFIED,defaultValue: false);
+  //
+  //   if (userId != 0) {
+  //     isLoading.value = true;
+  //     await getUser(userId: '$userId').then((res) async {
+  //       if (res.firstName != null) {
+  //         await saveUserData(res);
+  //         // initSocket(appStore);
+  //       }
+  //     });
+  //     isRegistered.value = true;
+  //     isLoading.value = false;
+  //   }
+  //   isLoading.value = false;
+  //
+  //   if (fullName != " " && isDocVerified != false) {
+  //     isAuth.value = true;
+  //   }
+  // }
+
   Future<void> checkAuth() async {
-    int? userId = getIntAsync(USER_ID, defaultValue: 0);
-    String? fullName = getStringAsync(USERNAME, defaultValue: "");
-
-    if (userId != 0) {
+    try {
+      // Set loading to true at the start
       isLoading.value = true;
-      await getUser(userId: '$userId').then((res) async {
-        if (res.firstName != null) {
-          await saveUserData(res);
-          // initSocket(appStore);
-        }
-      });
-      isRegistered.value = true;
-      isLoading.value = false;
-    }
-    isLoading.value = false;
 
-    if (fullName != " ") {
-      isAuth.value = true;
+      // Fetch stored user data
+      int? userId = await getIntAsync(USER_ID, defaultValue: 0);
+      String? fullName = await getStringAsync(USERNAME, defaultValue: "");
+      bool isDocVerified = await getBoolAsync(IS_DOCUMENT_VERIFIED, defaultValue: false);
+
+      // Check if user is potentially authorized
+      if (userId != 0) {
+        try {
+          // Fetch user data from API
+          final res = await getUser(userId: '$userId');
+          if (res.firstName != null) {
+            await saveUserData(res);
+            // initSocket(appStore); // Uncomment if needed
+            isRegistered.value = true;
+            isDocumentVerified.value = isDocVerified;
+            isAuth.value = fullName.isNotEmpty && isDocVerified;
+          } else {
+            // User data invalid, treat as unauthorized
+            isRegistered.value = false;
+            isAuth.value = false;
+          }
+        } catch (e) {
+          print('Error fetching user data: $e');
+          isRegistered.value = false;
+          isAuth.value = false;
+        }
+      } else {
+        // No user ID, user is unauthorized
+        isRegistered.value = false;
+        isAuth.value = false;
+      }
+    } catch (e) {
+      print('Error in checkAuth: $e');
+      isRegistered.value = false;
+      isAuth.value = false;
+    } finally {
+      // Always set loading to false to prevent splash screen hang
+      isLoading.value = false;
     }
   }
   // Reactive lists for matches and new matches

@@ -377,14 +377,14 @@ class _SinglePaymentState extends State<SinglePayment> {
                   "Privacy Policy".tr().toString(),
                   style: TextStyle(color: primaryColor),
                 ),
-                onTap: () => launchUrl(Uri.parse(TERMS_CONDITION_URL)),
+                onTap: () => launchUrl(Uri.parse(UPDATED_PRIVACY_POLICY_URL)),
               ),
               GestureDetector(
                 child: Text(
                   "Terms & Conditions".tr().toString(),
                   style: TextStyle(color: primaryColor),
                 ),
-                onTap: () => launchUrl(Uri.parse(TERMS_CONDITION_URL)),
+                onTap: () => launchUrl(Uri.parse(UPDATED_PRIVACY_POLICY_URL)),
               ),
             ],
           ).paddingAll(8),

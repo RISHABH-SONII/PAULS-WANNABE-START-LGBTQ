@@ -11,13 +11,6 @@ class Splash extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // return Scaffold(
-    //   body: Center(
-    //     child: Container(
-    //       child: Text("Splash Screen"),
-    //     ),
-    //   ),
-    // );
     return Obx(() {
       if (appController.isLoading.value) {
         print("under first condition ::::::");
@@ -34,7 +27,7 @@ class Splash extends StatelessWidget {
             ));
       } else if (!appController.isRegistered.value) {
         return Login();
-      } else if (!appController.isAuth.value) {
+      } else if (!appController.isAuth.value ) {
         return Welcome();
       } else {
         return Tabbar(null, null);
