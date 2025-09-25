@@ -1,37 +1,41 @@
 import 'dart:io';
-import 'package:flutter/cupertino.dart';
+
+import 'package:flutter/material.dart';
 import 'package:flutter_mailer/flutter_mailer.dart';
-import 'package:share/share.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class MailOpener {
-  static void openGmailCompose({
+  static Future<void> openGmailCompose({
     required String email,
     required String subject,
     required String body,
     String? attachmentPath,
-  }) {
+  }) async {
     try {
-      const GMAIL_SCHEMA = 'com.google.android.gm';
-
+      final List<String> attachments = [];
       if (attachmentPath != null && File(attachmentPath).existsSync()) {
-        final MailOptions mailOptions = MailOptions(
-          body: body,
-          subject: subject,
-          recipients: [email],
-          isHTML: true,
-          attachments: [attachmentPath ],
-          appSchema: GMAIL_SCHEMA
-        );
-        FlutterMailer.send(mailOptions);
-      } else {
-        // Share without attachment
-        Share.share(
-          'To: $email\n\n$body',
-          subject: subject,
-        );
+        attachments.add(attachmentPath);
       }
+
+      final MailOptions mailOptions = MailOptions(
+        body: body,
+        subject: subject,
+        recipients: [email],
+        isHTML: true,
+        attachments: attachments,
+      );
+
+      await FlutterMailer.send(mailOptions);
     } catch (e) {
-      debugPrint('Error opening email: $e');
+      debugPrint('FlutterMailer failed, falling back: $e');
+
+      final Uri params = Uri(
+        scheme: 'mailto',
+        path: email,
+        query: 'subject=${Uri.encodeComponent(subject)}&body=${Uri.encodeComponent(body)}',
+      );
+      await launchUrl(params); // from url_launcher
     }
   }
+
 }

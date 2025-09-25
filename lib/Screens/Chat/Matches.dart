@@ -63,7 +63,6 @@ class Matches extends StatelessWidget {
                     ).paddingOnly(left: 6),
                 ],
               ),
-              // SizedBox(width: 160),
               GestureDetector(
                 child: Icon(
                   Icons.more_horiz,

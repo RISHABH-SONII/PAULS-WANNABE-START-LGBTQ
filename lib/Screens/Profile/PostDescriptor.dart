@@ -80,6 +80,10 @@ class _PostDescriptorState extends State<PostDescriptor> {
 
   @override
   Widget build(BuildContext context) {
+
+    final height = MediaQuery.of(context).size.height;
+    final width = MediaQuery.of(context).size.width;
+
     return Scaffold(
       appBar: AppBar(
         title: Text('Editing'),
@@ -199,13 +203,12 @@ class _PostDescriptorState extends State<PostDescriptor> {
                   title: "Tags",
                   type: "widget",
                   widget: SizedBox(
-                    height: 200,
+                    height: height/4.25,
                     child: InterestHorizontalListc(
                       interests: updateInterestList(interestList, interests),
                       onInterestToggle: (Map<String, dynamic> interest) {
                         setState(() {
                           interest['ontap'] = !interest['ontap'];
-
                           if (interest['ontap']) {
                             if (interests.length < MAXIMUM_INTERESTS) {
                               if (!interests.contains(interest['name'])) {

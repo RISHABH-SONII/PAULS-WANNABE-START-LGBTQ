@@ -400,7 +400,7 @@ class EditProfileState extends State<EditProfile> {
                       // ),
                       // 10.height,
                       SizedBox(
-                        height: 200,
+                        height: MediaQuery.of(context).size.height/4,
                         child: InterestHorizontalListc(
                           interests: updateInterestList(
                               interestList, widget.currentUser.interests ?? []),

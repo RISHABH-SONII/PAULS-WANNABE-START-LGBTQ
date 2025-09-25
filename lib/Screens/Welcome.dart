@@ -366,14 +366,6 @@ class _WelcomeState extends State<Welcome> {
                             ..onTap = () async {
                               commonLaunchUrl(UPDATED_PRIVACY_POLICY_URL,
                                   launchMode: LaunchMode.externalApplication);
-                              // final Uri email = Uri.parse(
-                              //     "https://sites.google.com/view/prawn-star-wannabe/home");
-                              // if (await canLaunchUrl(email)) {
-                              //   await launchUrl(email,
-                              //       mode: LaunchMode.externalApplication);
-                              // } else {
-                              //   print("Could not launch privacy-policy");
-                              // }
                             },
                           text: "Click-here",
                           style: TextStyle(
@@ -401,16 +393,6 @@ class _WelcomeState extends State<Welcome> {
                     ),
                   ),
                 ),
-                // SizedBox(
-                //   height: 10,
-                // ),
-                // Text(
-                //   "Maybe we cpuod do this? Opinion? A one-screen \"Rules Summary\" version users must accept on sign-up too? That’s a great idea for compliance and helps reduce reports.",
-                //   style: TextStyle(
-                //     color: white,
-                //     fontSize: 17,
-                //   ),
-                // ),
                 Padding(
                   padding: const EdgeInsets.only(bottom: 40, top: 50),
                   child: Align(

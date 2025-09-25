@@ -751,8 +751,8 @@ class InterestCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 75,
-        height: 75,
+        width: MediaQuery.of(context).size.width/6,
+        height: MediaQuery.of(context).size.height/10,
         margin: EdgeInsets.all(8),
         decoration: BoxDecoration(
           color: interest['ontap'] == true

@@ -338,13 +338,6 @@ class Login extends StatelessWidget {
   //   }
   // }
 
-  String? encodeQueryParameters(Map<String, String> params) {
-    return params.entries
-        .map((e) =>
-            '${Uri.encodeComponent(e.key)}=${Uri.encodeComponent(e.value)}')
-        .join('&');
-  }
-
   Future<User> handleFacebookLogin(context) async {
     late User user;
 

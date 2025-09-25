@@ -134,8 +134,8 @@ class _OTPState extends State<OTP> {
 
           return Center(
               child: Container(
-                  width: 150.0,
-                  height: 100.0,
+                  width: MediaQuery.of(context).size.width/2.5,
+                  height: MediaQuery.of(context).size.height/7,
                   decoration: BoxDecoration(
                       color: Colors.white,
                       shape: BoxShape.rectangle,
