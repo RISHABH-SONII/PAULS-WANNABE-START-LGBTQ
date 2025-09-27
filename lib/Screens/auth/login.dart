@@ -25,6 +25,8 @@ class Login extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final height = MediaQuery.of(context).size.height;
+    final width = MediaQuery.of(context).size.width;
     return PopScope(
       canPop: false,
       child: Scaffold(
@@ -231,7 +233,7 @@ class Login extends StatelessWidget {
               ),
               //Spacer(),
               Container(
-                height: 80,
+                height: 150,
                 width: double.infinity,
                 padding: EdgeInsets.symmetric(horizontal: 25),
                 child: Image.asset(
@@ -240,7 +242,7 @@ class Login extends StatelessWidget {
                 ),
               ),
               SizedBox(
-                height: 10,
+                height: height/44,
               ),
               Center(
                 child: GestureDetector(

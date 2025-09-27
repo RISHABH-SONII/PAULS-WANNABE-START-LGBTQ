@@ -1,4 +1,4 @@
-package com.porn.star.wannabe
+package com.prawn.star.wannabe
 
 import androidx.annotation.NonNull;
 import io.flutter.embedding.android.FlutterActivity

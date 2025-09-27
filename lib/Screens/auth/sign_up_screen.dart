@@ -332,7 +332,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   Widget _buildTcAcceptWidget() {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         RichTextWidget(
           list: [
