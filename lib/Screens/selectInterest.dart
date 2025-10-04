@@ -180,7 +180,7 @@ class _SelectInterestState extends State<SelectInterest> {
             ),
           ).paddingTop(110),
           Padding(
-            padding: const EdgeInsets.only(bottom: 100.0, left: 10),
+            padding: const EdgeInsets.only(bottom: 125.0, left: 10),
             child: Align(
               alignment: Alignment.bottomCenter,
               child: ListTile(

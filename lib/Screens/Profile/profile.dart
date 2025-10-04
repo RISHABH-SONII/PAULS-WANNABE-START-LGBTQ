@@ -44,6 +44,9 @@ class ProfileState extends State<Profile> {
   @override
   Widget build(BuildContext context) {
 
+    final height = MediaQuery.of(context).size.height;
+    final width = MediaQuery.of(context).size.width;
+
     final profil_url =
         "${BASE_URL}images/${widget.currentUser.imageUrl!.length > 0 ? widget.currentUser.imageUrl![0] : '2'}";
 
@@ -138,7 +141,7 @@ class ProfileState extends State<Profile> {
               style: TextStyle(color: black, fontWeight: FontWeight.w400, fontSize: 15),
             ),
             Container(
-              height: MediaQuery.of(context).size.height * .45,
+              height: height * .40,
               child: Stack(
                 children: <Widget>[
                   Align(
@@ -340,8 +343,8 @@ class ProfileState extends State<Profile> {
                       child: Container(
                           decoration:
                               BoxDecoration(borderRadius: BorderRadius.circular(10)),
-                          height: 110,
-                          width: MediaQuery.of(context).size.width * .85,
+                          height: height/8,
+                          width: width * .85,
                           child: Container(
                             decoration: boxDecorationDefault(color: blackColor),
                             child: Image.asset(
