@@ -476,7 +476,7 @@ class _CallPageState extends State<CallPage> {
     );
   }
 
-  Widget _audioToolbar({String type: "audio"}) {
+  Widget _audioToolbar({String type = "audio"}) {
     double iconSize = 36;
     if (type == "video") {
       iconSize = 24;
